@@ -1,5 +1,5 @@
 // Mon espace rider : garde l'appli disponible sans connexion. La page est toujours reprise en ligne quand le réseau répond.
-const VERSION = 'txr-rider-e1e6cfad25e3';
+const VERSION = 'txr-rider-3659b84a566d';
 const POLICES = 'txr-rider-polices';
 const COQUILLE = ['./', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png', 'icone-maskable-512.png'];
 
@@ -16,6 +16,7 @@ self.addEventListener('fetch', (e) => {
   if (r.method !== 'GET') return;
   const url = new URL(r.url);
   if (r.mode === 'navigate' && url.origin === self.location.origin) e.respondWith(page(r));
+  else if (url.origin === self.location.origin && url.pathname.endsWith('/team.json')) e.respondWith(contacts(r));
   else if (url.origin === self.location.origin) e.respondWith(caches.match(r, { ignoreSearch: true }).then((m) => m || fetch(r)));
   else if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') e.respondWith(police(r));
 });
@@ -28,6 +29,17 @@ async function page(r) {
     return await Promise.race([reseau, new Promise((ok) => setTimeout(ok, 4000)).then(async () => (await cache.match('./')) || reseau)]);
   } catch (err) {
     return (await cache.match('./')) || Response.error();
+  }
+}
+// contacts de la team : la version en ligne d'abord, la dernière gardée hors connexion
+async function contacts(r) {
+  const cache = await caches.open(VERSION);
+  try {
+    const res = await fetch(r);
+    if (res && res.ok) cache.put('team.json', res.clone());
+    return res;
+  } catch (err) {
+    return (await cache.match('team.json')) || Response.error();
   }
 }
 async function police(r) {
