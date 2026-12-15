@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon espace rider · Team X-Riders</title>
+<meta name="claude:search" content="Mon espace rider Team X-Riders : application personnelle d'un jeune cycliste de l'association, sans compte. Ouverture du fichier envoyé par l'entraîneur (plan des 4 semaines, plan de saison, bilans, courses visées), plan affiché semaine par semaine avec les sorties réalisées en face, import des sorties FIT, GPX, TCX et de l'archive Strava ou Garmin, intensité et ressenti à noter, envoi du fichier de séances au club par WhatsApp ou e-mail. Fond bleu nuit aux couleurs aurore. Données gardées sur l'appareil.">
+<meta name="theme-color" content="#0E1640">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mon espace rider">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" crossorigin rel="stylesheet">
+<style>:root{color-scheme:dark;--bg:#0E1640;--pan:#151E52;--pan2:#1C2762;--creux:#0B1236;--ink:#F4F2FC;--ink2:#BBB7DE;--ink3:#9490C2;--trait:rgba(255,255,255,.10);--grille:rgba(255,255,255,.09);--axe:rgba(255,255,255,.28);--menthe:#4FE0B4;--magenta:#E8509E;--lavande:#C8B6F2;--r:20px;--f:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;--fd:'Unbounded','Jost',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(18px,2vw,21px)}h3{font-size:16px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:transparent;color:var(--ink);font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{background:rgba(255,255,255,.07)}button:disabled{opacity:.45;cursor:default}
+.prim{background:var(--menthe);border-color:var(--menthe);color:#0E1640;font-weight:600}.prim:hover{background:#86EDCF}
+.danger{border-color:rgba(232,80,158,.7);color:#F9B3D6}.lien{border:0;min-height:36px;padding:0 6px;color:var(--lavande);text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--lavande);outline-offset:2px}
+input,select,textarea{min-height:44px;font-size:16px;background:var(--creux);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 12px;width:100%}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0;accent-color:var(--menthe)}textarea{min-height:88px;resize:vertical}
+label{display:grid;gap:6px;font-size:14px;color:var(--ink2)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.pan{background:var(--pan);border-radius:var(--r);padding:clamp(16px,2.4vw,26px)}
+.muet{color:var(--ink2)}.petit{font-size:14px}.scroll{overflow-x:auto}[hidden]{display:none!important}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--trait);vertical-align:middle}th{font-weight:500;color:var(--ink2);font-size:14px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--trait)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}}
+.tete{background:radial-gradient(55% 150% at 6% -55%,rgba(232,80,158,.34),transparent 70%),radial-gradient(45% 130% at 52% -70%,rgba(200,182,242,.24),transparent 70%),radial-gradient(42% 150% at 100% -45%,rgba(79,224,180,.30),transparent 70%);padding-top:max(10px,env(safe-area-inset-top))}
+.tete .wrap{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding-top:10px}
+.marque{display:block;line-height:0;padding-block:6px;border-radius:8px}
+.logo{display:block;height:clamp(40px,5.4vw,58px);width:auto;max-width:100%}
+.logo-txt{font-family:var(--fd);font-weight:800;font-size:26px;font-style:italic;color:var(--ink);line-height:1.2}
+.onglets{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.onglets a{flex:none;display:block;padding:12px 14px 10px;color:var(--ink2);text-decoration:none;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+.onglets a:hover{color:var(--ink)}.onglets a[aria-current=page]{color:var(--ink);border-bottom-color:var(--menthe)}
+claude-share{flex:none}
+@media(max-width:760px){.onglets{margin-left:-10px;width:calc(100% + 10px)}.onglets a{padding-inline:10px}}
+.barre{border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);background:rgba(11,18,54,.55)}
+.barre .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-block:12px}
+.puces{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto}
+.puce{min-height:40px;padding:0 14px;font-size:15px;border-color:rgba(255,255,255,.18)}
+.puce i,.pastille{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c,#fff);flex:none}
+.puce[aria-pressed=true]{background:var(--ink);color:#0E1640;border-color:var(--ink);font-weight:600}
+.selects{display:flex;gap:10px;flex-wrap:wrap}
+.selects label{display:flex;align-items:center;gap:8px;font-size:14px}.selects select{width:auto;min-height:40px;padding:4px 10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+@media(max-width:600px){.barre .selects{flex:1 1 100%}.selects label{flex:1}.selects select{width:100%}.selects .lib{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.barre .actions{flex:1 1 100%}.barre .actions button{flex:1;padding:0 10px}}
+.bandeaux{display:grid;gap:10px;padding-top:14px}.bandeaux:empty{display:none}
+.bandeau{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 16px;border-radius:14px;background:rgba(232,80,158,.12);border:1px solid rgba(232,80,158,.35)}
+.bandeau.info{background:rgba(200,182,242,.10);border-color:rgba(200,182,242,.3)}
+.bandeau p{flex:1 1 280px}.bandeau button{min-height:40px}
+.vue{padding-bottom:64px}
+.fiche-tete{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding-top:26px}
+.fiche-id{display:flex;align-items:center;gap:16px;flex:1 1 460px;min-width:0}.fiche-cote{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-left:auto}
+.fiche-id .pastille{width:22px;height:22px}
+.rider-nom{font-family:var(--fd);font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.05;overflow-wrap:anywhere}
+.rider-meta{color:var(--ink2);margin-top:6px}
+.prochaine{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--pan);color:var(--ink)}
+.prochaine b{color:var(--menthe);font-weight:600}
+@media(max-width:600px){.prochaine{flex-direction:column;align-items:flex-start;gap:2px;width:100%}.fiche-cote{align-items:flex-start;width:100%;margin-left:0}}
+.tetebord{padding-block:24px 8px;display:grid;gap:10px}
+.tetebord h1{font-size:clamp(25px,3.4vw,40px);max-width:30ch;line-height:1.08}
+.contexte{display:flex;align-items:center;gap:8px;color:var(--ink2);font-weight:500}
+.evol{color:var(--ink2);font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 0;margin-top:14px;border-top:1px solid var(--trait)}
+.kpi{padding:14px 18px 6px 0}
+.kpi+.kpi{padding-left:18px;border-left:1px solid var(--trait)}
+.kpi span{display:block;font-size:14px;color:var(--ink2)}
+.kpi b{display:block;font-size:clamp(24px,2.8vw,32px);font-weight:600;line-height:1.2;margin-top:2px}
+.kpi small{display:block;font-size:13px;color:var(--ink3);margin-top:2px}
+@media(max-width:520px){.kpi+.kpi{border-left:0;padding-left:0}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pile{display:grid;gap:16px;margin-top:18px}
+.grille2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.pan-tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:8px}
+.seg{display:inline-flex;background:var(--creux);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{min-height:38px;padding:0 14px;border:0;font-size:15px}
+@media(max-width:600px){.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}.seg button{padding:0 4px;font-size:14px}}
+.seg button[aria-checked=true]{background:var(--pan2);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.legende{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink2);margin-bottom:4px}
+.legende span{display:inline-flex;align-items:center;gap:6px}.legende i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.graph{position:relative;width:100%;touch-action:pan-y}.graph svg{display:block;width:100%;overflow:visible}
+.graph text{font-family:var(--f);font-size:13px;fill:var(--ink2)}
+.tip{position:absolute;z-index:4;pointer-events:none;background:#0A1033;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;box-shadow:0 10px 28px rgba(0,0,0,.4);min-width:150px;max-width:270px}
+.tip p{display:flex;align-items:center;gap:6px;color:var(--ink2)}.tip p b{color:var(--ink);font-size:15px;font-weight:600;margin-left:auto;padding-left:12px}
+.tip .t{color:var(--ink);font-weight:600;margin-bottom:4px}.tip i{display:inline-block;width:12px;height:3px;border-radius:2px;background:var(--c);flex:none}
+.note{font-size:14px;color:var(--ink3);margin-top:6px}
+details.donnees{margin-top:10px}details.donnees summary{cursor:pointer;color:var(--lavande);font-size:14px;min-height:36px;display:flex;align-items:center;width:max-content}
+.barres{display:grid;gap:10px;margin-top:10px}
+.barres div{display:grid;grid-template-columns:minmax(96px,30%) 1fr;align-items:center;gap:12px;font-size:15px}
+.barres em{font-style:normal;display:flex;align-items:center;gap:10px}
+.barres em s{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--c);text-decoration:none;min-width:3px}
+.barres em b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.liste{display:grid;margin-top:8px}
+.ligne{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 4px;border-bottom:1px solid var(--trait);cursor:pointer;border-radius:10px}
+.ligne:hover{background:rgba(255,255,255,.04)}.ligne:last-child{border-bottom:0}
+.ligne small{grid-column:1/-1;color:var(--ink3);font-size:13px;display:block}.ligne small .pastille{margin-right:6px;vertical-align:-1px}
+.ligne b{font-weight:600;font-variant-numeric:tabular-nums}.ligne span{color:var(--ink2)}
+.badge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:500;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--ink2);white-space:nowrap}
+.badge.alerte{background:rgba(232,80,158,.18);color:#FBC3DF}
+.vide-bord{display:grid;gap:14px;justify-items:start;padding-block:28px}
+.ia{margin-top:16px}
+.ia-choix{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:14px}
+.ia-carte{display:grid;gap:10px;align-content:space-between;background:var(--creux);border-radius:16px;padding:16px}
+.ia-carte h3{font-family:var(--f);font-weight:600;font-size:17px;letter-spacing:0}
+.ia-carte p{font-size:14px;color:var(--ink2)}
+.ia-carte select{min-height:40px;padding:4px 10px;font-size:15px}
+.ia-cours{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(79,224,180,.10);border:1px solid rgba(79,224,180,.35)}
+.ia-cours p{flex:1 1 240px}
+.ia-liste{display:grid;gap:14px;margin-top:16px}
+.ia-res{background:var(--creux);border-radius:18px;padding:clamp(16px,2.2vw,22px);display:grid;gap:12px}
+.ia-res header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:flex-start}
+.ia-res h3{font-size:18px}
+.ia-res .quand{font-size:14px;color:var(--ink3);margin-top:4px}
+.ia-res ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.ia-res h4{margin:4px 0 0;font-size:15px;color:var(--lavande);font-weight:600}
+.ia-res .msg{border-left:3px solid var(--menthe);padding:6px 12px;font-weight:500}
+.ia-chiffres{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2)}.ia-chiffres b{color:var(--ink)}
+.plan-sem{border-top:1px solid var(--trait);padding-top:10px;display:grid;gap:8px}
+.plan-sem h4{color:var(--ink)}.plan-sem h4 span{color:var(--ink2);font-weight:400}
+.plan-s{display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:2px 14px;padding:8px 0}
+.plan-s .d{color:var(--menthe);font-weight:600;font-size:15px}.plan-s .q{font-size:14px;color:var(--ink2)}
+.plan-s p{grid-column:2}
+@media(max-width:520px){.plan-s{grid-template-columns:1fr}.plan-s p{grid-column:1}}
+.blocs{display:grid;gap:8px}
+.bloc{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:4px 14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04)}
+.bloc .d{font-size:14px;color:var(--ink2)}
+@media(max-width:520px){.bloc{grid-template-columns:1fr}}
+.fiche-pan dl{display:grid;gap:10px;margin:8px 0 0}.fiche-pan dt{font-size:13px;color:var(--ink2)}.fiche-pan dd{margin:0}
+.courses{display:grid;gap:8px;margin-top:8px}
+.course-l{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--creux)}
+.course-l .prio{font-weight:700;color:#0E1640;background:var(--menthe);border-radius:8px;padding:2px 8px;font-size:13px}
+.course-l .prio.B{background:var(--lavande)}.course-l .prio.C{background:#8B8FB5}
+.course-l small{grid-column:2/-1;color:var(--ink3)}
+.contact-l{padding:10px 0;border-bottom:1px solid var(--trait)}.contact-l:last-child{border-bottom:0}
+.contact-l a{color:var(--lavande);text-underline-offset:3px}
+.accueil{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center;gap:28px;padding-block:28px 40px}
+.accueil h1{font-size:clamp(28px,4vw,46px);line-height:1.08;margin-bottom:14px}
+.accueil p{font-size:17px;max-width:52ch;color:var(--ink2)}
+.accueil .actions{margin:22px 0 0;justify-content:flex-start}
+.paysage{width:100%;height:auto;border-radius:24px;display:block}
+.tete-vue{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;padding-block:28px 16px}
+.tete-vue h1{font-size:clamp(28px,4vw,40px)}
+.outils{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:14px}
+.outils input[type=search]{flex:1 1 280px;width:auto}
+.bascule{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);min-height:44px;cursor:pointer}
+#t-journal tbody tr{cursor:pointer}#t-journal tbody tr:hover{background:rgba(255,255,255,.04)}
+#t-journal td:first-child{white-space:nowrap}
+.rid{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.plus{display:flex;justify-content:center;margin-top:14px}
+.cartes{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.carte-rider{display:grid;gap:14px;align-content:start}
+.carte-rider header{display:flex;align-items:center;gap:12px}
+.carte-rider header i{width:18px;height:18px;border-radius:50%;background:var(--c);flex:none}
+.carte-rider h2{font-size:22px}.carte-rider header p{font-size:14px;color:var(--ink2);margin-top:4px}
+.carte-rider dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0}
+.carte-rider dt{font-size:13px;color:var(--ink2)}.carte-rider dd{margin:0;font-weight:600;font-size:17px}
+.carte-rider .contacts{font-size:15px;display:grid;gap:6px;border-top:1px solid var(--trait);padding-top:12px}
+.carte-rider .contacts a{color:var(--lavande);text-underline-offset:3px}
+.carte-rider .actions{margin:0}
+.sv{display:grid;gap:12px;align-content:start}
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:4px 0}
+.chiffres div{background:var(--creux);border-radius:14px;padding:12px 14px}
+.chiffres dt{font-size:13px;color:var(--ink2)}.chiffres dd{margin:0;font-size:22px;font-weight:600}
+.rang{display:flex;flex-wrap:wrap;gap:10px}
+.etat-ok{color:#8FF0D2}.etat-alerte{color:#FBC3DF}
+dialog.dlg{border:0;border-radius:22px;background:var(--pan);color:var(--ink);padding:0;width:min(680px,calc(100vw - 20px));max-height:calc(100dvh - 20px);box-shadow:0 24px 80px rgba(0,0,0,.5)}
+dialog.dlg.large{width:min(1000px,calc(100vw - 20px))}dialog.dlg.etroit{width:min(480px,calc(100vw - 20px))}
+dialog::backdrop{background:rgba(4,7,28,.72)}
+@media(max-width:600px){dialog.dlg,dialog.dlg.large,dialog.dlg.etroit{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}}
+.dlg form,.dlg .corps{display:grid;gap:16px;padding:clamp(18px,3vw,28px)}
+.dlg-tete{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dlg-tete h2{font-size:clamp(20px,2.6vw,26px)}
+.fermer{min-width:44px;padding:0;border-color:transparent;font-size:22px;line-height:1}
+.champs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix label{display:block;position:relative}
+.choix input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.choix span{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:var(--ink);font-size:15px}
+.choix input:checked+span{background:var(--ink);color:#0E1640;border-color:var(--ink);font-weight:600}
+.choix input:focus-visible+span{outline:2px solid var(--lavande);outline-offset:2px}
+.choix.rond span{padding:0;width:44px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:14px;color:var(--ink2);padding:0;margin-bottom:6px}
+.aide{font-size:14px;color:var(--ink3)}
+.pied{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding-top:4px}
+.pied .gauche{margin-right:auto}
+.duree{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+details.plus-champs summary{cursor:pointer;color:var(--lavande);min-height:40px;display:flex;align-items:center;width:max-content}
+.section-form{display:grid;gap:14px;padding-top:16px;border-top:1px solid var(--trait)}
+.section-form h3{font-family:var(--f);font-weight:600;font-size:16px;color:var(--lavande);letter-spacing:0}
+.lignes-dyn{display:grid;gap:10px}
+.course,.contact{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr)) 44px;align-items:end;padding:12px;border-radius:14px;background:var(--creux)}
+.course input,.course select,.contact input,.contact select{background:var(--pan)}
+.retirer{min-width:44px;padding:0;font-size:20px}
+.depot{display:grid;place-items:center;gap:8px;text-align:center;padding:26px 16px;border:2px dashed rgba(200,182,242,.4);border-radius:18px;background:var(--creux);cursor:pointer}
+.depot.survol{border-color:var(--menthe);background:rgba(79,224,180,.08)}
+.depot b{font-size:18px}
+.lot{display:grid;gap:8px}
+.fic{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--creux)}
+.fic .nom{font-weight:500;overflow-wrap:anywhere}.fic .det{grid-column:2/-1;font-size:14px;color:var(--ink2)}
+.fic select{width:auto;min-height:38px;padding:2px 8px;font-size:15px}
+.fic.erreur .det{color:#FBC3DF}
+.jauge{height:10px;border-radius:999px;background:var(--creux);overflow:hidden}.jauge i{display:block;height:100%;width:0;background:var(--menthe);border-radius:999px}
+.bilan-archive{display:grid;gap:10px;padding:14px 16px;border-radius:14px;background:var(--creux)}
+.bilan-archive ul{margin:0;padding-left:20px;display:grid;gap:2px}
+details.aide-export summary{cursor:pointer;color:var(--lavande);min-height:40px;display:flex;align-items:center;width:max-content}
+details.aide-export div{display:grid;gap:8px;font-size:14px;color:var(--ink2);padding-top:4px}
+.det-tete{display:grid;gap:6px}
+.det-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--ink2);align-items:center}
+.mesures{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 18px;padding:14px 0;border-block:1px solid var(--trait)}
+.mesures span{display:block;font-size:13px;color:var(--ink2)}.mesures b{font-size:22px;font-weight:600}.mesures small{display:block;color:var(--ink3);font-size:13px}
+.det-traces{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start}
+.carte{position:relative;background:var(--creux);border-radius:16px;overflow:hidden}
+.carte svg{display:block;width:100%}
+.det-notes{white-space:pre-wrap;background:var(--creux);border-radius:14px;padding:14px 16px}
+.e-bloc{display:grid;gap:10px;padding-block:6px 14px;border-bottom:1px solid var(--trait)}.e-bloc:last-of-type{border-bottom:0}.e-bloc h3{margin:0;font-size:17px}
+.e-liste{display:grid;gap:8px}.e-ligne{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--creux);cursor:pointer}
+.e-ligne input{width:20px;height:20px;margin-top:2px}.e-ligne small{display:block;color:var(--ink3);font-size:13px;margin-top:2px}
+.toasts{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;gap:8px;z-index:50;width:min(560px,calc(100vw - 24px))}
+.toast{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 18px;border-radius:16px;background:#F4F2FC;color:#0E1640;box-shadow:0 12px 32px rgba(0,0,0,.45);font-weight:500}
+.toast p{flex:1}.toast button{min-height:38px;color:#0E1640;border-color:rgba(14,22,64,.35);font-weight:600}</style>
+<style>
+.etroite{max-width:840px}
+.tete .wrap{flex-wrap:nowrap}
+.moi{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.moi .pastille{width:14px;height:14px}
+.moi b{display:block;font-family:var(--fd);font-weight:600;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.moi small{display:block;color:var(--ink2);font-size:13px;white-space:nowrap}
+.onglets .compte{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--magenta);color:#fff;font-size:12px;font-weight:600;margin-left:4px;vertical-align:1px}
+@media(max-width:760px){.tete .wrap{flex-wrap:wrap}.moi{margin-right:0;margin-left:auto}.onglets{flex:1 1 100%;margin-left:-10px}.onglets a{flex:1 1 0;text-align:center;padding-inline:6px}}
+.vue{display:grid;gap:18px;padding-block:22px 120px}
+.tetevue{display:grid;gap:6px;padding-top:4px}
+.tetevue h1,.accueil h1{font-family:var(--fd);font-weight:800;font-size:clamp(26px,5vw,40px);line-height:1.08}
+.sur{color:var(--lavande);font-weight:500;font-size:14px;letter-spacing:.02em}
+.accueil{display:grid;gap:16px;padding-top:5vh;max-width:640px}
+.accueil .intro{font-size:18px;color:var(--ink2)}
+.vide{display:grid;gap:10px}
+.pied-vue{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.note-alerte{padding:12px 14px;border-radius:14px;background:rgba(232,80,158,.12);border:1px solid rgba(232,80,158,.4);color:#F9D3E7}
+.h-pan{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
+.pan{display:grid;gap:10px}
+.kpis{margin-top:0}
+.semaine{display:grid;gap:10px}
+.semaine>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.semaine>header h2{font-size:18px}
+.semaine>header span{color:var(--ink2);font-size:14px}
+.semaine.courante{outline:1px solid rgba(79,224,180,.45)}
+.ps{display:grid;grid-template-columns:104px 1fr;gap:4px 16px;padding:14px 16px;border-radius:16px;background:var(--creux);border-left:4px solid rgba(255,255,255,.14)}
+.ps.faite{border-left-color:var(--menthe)}.ps.auj{border-left-color:var(--lavande)}.ps.manquee{border-left-color:rgba(232,80,158,.6)}
+.ps-d{display:grid;gap:6px;align-content:start}.ps-d b{font-weight:600}
+.etiq{justify-self:start;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--ink2);white-space:nowrap}
+.faite .etiq{background:rgba(79,224,180,.16);color:var(--menthe)}.auj .etiq{background:rgba(200,182,242,.18);color:var(--lavande)}.manquee .etiq{background:rgba(232,80,158,.16);color:#FBC3DF}
+.ps-c{display:grid;gap:6px}.ps-c h3{font-family:var(--f);font-size:17px;font-weight:600}.ps-c .q{font-size:14px;color:var(--ink2)}
+.ps-fait{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:15px;color:var(--menthe)}
+.ps-c .rang button{min-height:40px}
+@media(max-width:560px){.ps{grid-template-columns:1fr}.ps-d{grid-auto-flow:column;justify-content:start;align-items:center;gap:10px}}
+.progres{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink2)}
+.progres i{flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.progres i s{display:block;height:100%;background:var(--menthe);border-radius:999px}
+.courses-r{display:grid;gap:8px}
+details.pan>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details.pan>summary::-webkit-details-marker{display:none}
+details.pan>summary::after{content:"+";font-size:22px;color:var(--ink2)}details.pan[open]>summary::after{content:"−"}
+details.pan>summary h2{font-size:18px}
+.infos{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}.infos dt{color:var(--ink2)}.infos dd{margin:0}
+.envoi{gap:14px}
+.duree{display:flex;align-items:center;gap:8px}.duree input{width:5.5em}.duree span{color:var(--ink2)}
+.champs.trois{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.pied .espace{flex:1}
+.installer{display:grid;gap:10px;margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,rgba(232,80,158,.18),rgba(200,182,242,.12) 50%,rgba(79,224,180,.16));border:1px solid rgba(200,182,242,.35)}
+.etapes{margin:0;padding-left:22px;display:grid;gap:4px}
+@media(max-width:560px){#s-semaines div{grid-template-columns:1fr;gap:4px}#s-semaines span{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="tete">
+  <div class="wrap">
+    <a class="marque" href="#plan"><img class="logo" id="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9ImltZyIgd2lkdGg9IjEyNzEuNSIgaGVpZ2h0PSIzMjQuNTUiIHZpZXdCb3g9Ii01MS4xMyAtMTAwLjg5IDEyNzEuNSAzMjQuNTUiPjx0aXRsZT5UZWFtIFgtUmlkZXJzPC90aXRsZT48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InRiIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRTg1MDlFIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNDOEI2RjIiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0RkUwQjQiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9InRmIiB4PSItNjAlIiB5PSItNjAlIiB3aWR0aD0iMjIwJSIgaGVpZ2h0PSIyMjAlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI0MC4wNSI+PC9mZUdhdXNzaWFuQmx1cj48L2ZpbHRlcj48Y2xpcFBhdGggaWQ9InRjIj48cGF0aCBkPSJNMTExLjIgODhWNTYuMkwxODcuMiAxNTBIMTIzLjhMNzkgOTAuNkgxMDVMNTkuOCAxNTBILTIuOEw3My44IDU2LjJWODhMMSAwSDY1LjZMMTA2IDUzLjRIODBMMTE5LjYgMEgxODMuNFpNMTc5LjIgNjAuNkgyMzUuNlYxMDAuMkgxNzkuMlpNMjkzLjQgNjQuMkgzNDMuOFEzNTEuNCA2NC4yIDM1NS42IDYwLjZRMzU5LjggNTcgMzU5LjggNTAuMlEzNTkuOCA0My40IDM1NS42IDM5LjhRMzUxLjQgMzYuMiAzNDMuOCAzNi4ySDI4Ni4yTDMwOS40IDEzVjE1MEgyNTcuOFYwSDM1MS44UTM2OS44IDAgMzgzLjMgNi4zUTM5Ni44IDEyLjYgNDA0LjMgMjMuOFE0MTEuOCAzNSA0MTEuOCA1MC4yUTQxMS44IDY1IDQwNC4zIDc2LjNRMzk2LjggODcuNiAzODMuMyA5My44UTM2OS44IDEwMCAzNTEuOCAxMDBIMjkzLjRaTTMxMSA3OS44SDM2OEw0MTcuOCAxNTBIMzU4LjhaTTU5My42OSAwUTYyMS4wOSAwIDY0MS41OSA5LjNRNjYyLjA5IDE4LjYgNjczLjQ5IDM1LjRRNjg0Ljg5IDUyLjIgNjg0Ljg5IDc1UTY4NC44OSA5Ny42IDY3My40OSAxMTQuNVE2NjIuMDkgMTMxLjQgNjQxLjU5IDE0MC43UTYyMS4wOSAxNTAgNTkzLjY5IDE1MEg1MTQuMDlWMFpNNTY1LjI5IDEyNyA1NDIuMDkgMTA0SDU5Ny42OVE2MDguNjkgMTA0IDYxNi41OSAxMDAuNVE2MjQuNDkgOTcgNjI4LjY5IDkwLjVRNjMyLjg5IDg0IDYzMi44OSA3NVE2MzIuODkgNjUuOCA2MjguNjkgNTkuNFE2MjQuNDkgNTMgNjE2LjU5IDQ5LjVRNjA4LjY5IDQ2IDU5Ny42OSA0Nkg1NDIuMDlMNTY1LjI5IDIzWk04MzQuODkgNTcuMlY5Mi44SDcyMS44OVY1Ny4yWk03NTcuMjkgNzUgNzQ4LjA5IDEzMC44IDcyOC40OSAxMDkuMkg4NDIuMjlWMTUwSDY5Ny4wOUw3MDguMDkgNzVMNjk3LjA5IDBIODQxLjI5VjQwLjhINzI4LjQ5TDc0OC4wOSAxOS4yWk04OTkuMDkgNjQuMkg5NDkuNDlROTU3LjA5IDY0LjIgOTYxLjI5IDYwLjZROTY1LjQ5IDU3IDk2NS40OSA1MC4yUTk2NS40OSA0My40IDk2MS4yOSAzOS44UTk1Ny4wOSAzNi4yIDk0OS40OSAzNi4ySDg5MS44OUw5MTUuMDkgMTNWMTUwSDg2My40OVYwSDk1Ny40OVE5NzUuNDkgMCA5ODguOTkgNi4zUTEwMDIuNDkgMTIuNiAxMDA5Ljk5IDIzLjhRMTAxNy40OSAzNSAxMDE3LjQ5IDUwLjJRMTAxNy40OSA2NSAxMDA5Ljk5IDc2LjNRMTAwMi40OSA4Ny42IDk4OC45OSA5My44UTk3NS40OSAxMDAgOTU3LjQ5IDEwMEg4OTkuMDlaTTkxNi42OSA3OS44SDk3My42OUwxMDIzLjQ5IDE1MEg5NjQuNDlaTTEwMzIuNDkgMTAwLjZIMTA4NC44OVExMDg1LjY5IDEwNSAxMDg5LjQ5IDEwOC4xUTEwOTMuMjkgMTExLjIgMTA5OS44OSAxMTIuOVExMTA2LjQ5IDExNC42IDExMTUuNjkgMTE0LjZRMTEyNy42OSAxMTQuNiAxMTM0LjM5IDExMi4yUTExNDEuMDkgMTA5LjggMTE0MS4wOSAxMDQuNFExMTQxLjA5IDEwMC44IDExMzcuMjkgOTguM1ExMTMzLjQ5IDk1LjggMTEyMS42OSA5NUwxMDk2Ljg5IDkzLjRRMTA2My4wOSA5MS4yIDEwNDguMDkgNzlRMTAzMy4wOSA2Ni44IDEwMzMuMDkgNDYuOFExMDMzLjA5IDMwIDEwNDIuNjkgMTguOFExMDUyLjI5IDcuNiAxMDY5LjU5IDJRMTA4Ni44OSAtMy42IDExMTAuMDkgLTMuNlExMTMyLjY5IC0zLjYgMTE1MC4xOSAyLjdRMTE2Ny42OSA5IDExNzcuOTkgMjAuNFExMTg4LjI5IDMxLjggMTE4OS4yOSA0N0gxMTM2Ljg5UTExMzYuMjkgNDMuNCAxMTMyLjk5IDQwLjhRMTEyOS42OSAzOC4yIDExMjMuNjkgMzYuOFExMTE3LjY5IDM1LjQgMTEwOS4wOSAzNS40UTEwOTguMDkgMzUuNCAxMDkxLjc5IDM3LjZRMTA4NS40OSAzOS44IDEwODUuNDkgNDQuOFExMDg1LjQ5IDQ4LjIgMTA4OS4xOSA1MC42UTEwOTIuODkgNTMgMTEwMy40OSA1My44TDExMzEuNDkgNTUuNlExMTUzLjQ5IDU3IDExNjcuMDkgNjIuMVExMTgwLjY5IDY3LjIgMTE4Ni45OSA3Ni4yUTExOTMuMjkgODUuMiAxMTkzLjI5IDk4LjRRMTE5My4yOSAxMTUgMTE4My40OSAxMjcuNFExMTczLjY5IDEzOS44IDExNTUuOTkgMTQ2LjdRMTEzOC4yOSAxNTMuNiAxMTE0LjY5IDE1My42UTEwOTAuMjkgMTUzLjYgMTA3MS44OSAxNDdRMTA1My40OSAxNDAuNCAxMDQzLjE5IDEyOC40UTEwMzIuODkgMTE2LjQgMTAzMi40OSAxMDAuNloiIHRyYW5zZm9ybT0ic2tld1goLTkpIj48L3BhdGg+PC9jbGlwUGF0aD48L2RlZnM+PGcgY2xpcC1wYXRoPSJ1cmwoI3RjKSI+PHJlY3QgeD0iLTI3LjEzIiB5PSItMTkuNDYiIHdpZHRoPSIxMjIzLjUiIGhlaWdodD0iMTczLjA2IiBmaWxsPSJ1cmwoI3RiKSI+PC9yZWN0PjxnIGZpbHRlcj0idXJsKCN0ZikiPjxlbGxpcHNlIGN4PSIxOTMuMSIgY3k9IjExMC4zNCIgcng9IjI0NC43IiByeT0iNjkuMjIiIGZpbGw9IiMyQTNGQjAiIGZpbGwtb3BhY2l0eT0iMC43NSIgdHJhbnNmb3JtPSJyb3RhdGUoLTIwIDE5My4xIDExMC4zNCkiPjwvZWxsaXBzZT48ZWxsaXBzZSBjeD0iNDg2Ljc0IiBjeT0iMzIuNDYiIHJ4PSIxOTUuNzYiIHJ5PSI0OC40NiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjg1IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjUgNDg2Ljc0IDMyLjQ2KSI+PC9lbGxpcHNlPjxlbGxpcHNlIGN4PSI3MzEuNDQiIGN5PSIxMTguOTkiIHJ4PSIyMjAuMjMiIHJ5PSI2MC41NyIgZmlsbD0iIzJBM0ZCMCIgZmlsbC1vcGFjaXR5PSIwLjYiIHRyYW5zZm9ybT0icm90YXRlKC0yMCA3MzEuNDQgMTE4Ljk5KSI+PC9lbGxpcHNlPjxlbGxpcHNlIGN4PSI5NTEuNjciIGN5PSIyMy44MSIgcng9IjE3MS4yOSIgcnk9IjUxLjkyIiBmaWxsPSIjRjZCM0Q5IiBmaWxsLW9wYWNpdHk9IjAuOCIgdHJhbnNmb3JtPSJyb3RhdGUoLTE1IDk1MS42NyAyMy44MSkiPjwvZWxsaXBzZT48ZWxsaXBzZSBjeD0iMTEzNS4xOSIgY3k9IjEwMS42OCIgcng9IjE0Ni44MiIgcnk9IjY5LjIyIiBmaWxsPSIjNEZFMEI0IiBmaWxsLW9wYWNpdHk9IjAuOSIgdHJhbnNmb3JtPSJyb3RhdGUoLTE1IDExMzUuMTkgMTAxLjY4KSI+PC9lbGxpcHNlPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJza2V3WCgtOSkiPjxwYXRoIGQ9Ik00MjcuODIgLTE5LjIzIDQyNi42NyAtMTkuMDMgNDI0LjQxIC0xOC40MiA0MjMuMzEgLTE4LjAyIDQyMS4xOSAtMTcuMDMgNDIwLjE4IC0xNi40NSA0MTguMjYgLTE1LjExIDQxNy4zNyAtMTQuMzUgNDE1LjcyIC0xMi43IDQxNC45NiAtMTEuODEgNDEzLjYyIC05Ljg5IDQxMy4wNCAtOC44OCA0MTIuMDUgLTYuNzYgNDExLjY1IC01LjY2IDQxMS4wNCAtMy40IDQxMC44NCAtMi4yNSA0MTAuNjQgMC4wOCA0MTAuNjEgMC42NyA0MTAuNjEgNi44NiA0MTAuNjcgNy43MyA0MTAuODQgOC41OSA0MTEuMTIgOS40MyA0MTEuNTEgMTAuMjEgNDEyIDEwLjk0IDQxMi41OCAxMS42IDQxMy4yNCAxMi4xOCA0MTMuOTcgMTIuNjcgNDE0Ljc1IDEzLjA2IDQxNS41OCAxMy4zNCA0MTYuNDQgMTMuNTEgNDE3LjMyIDEzLjU3IDQxOC4yIDEzLjUxIDQxOS4wNiAxMy4zNCA0MTkuODkgMTMuMDYgNDIwLjY3IDEyLjY3IDQyMS40IDEyLjE4IDQyMi4wNiAxMS42IDQyMi42NCAxMC45NCA0MjMuMTMgMTAuMjEgNDIzLjUyIDkuNDMgNDIzLjggOC41OSA0MjMuOTcgNy43MyA0MjQuMDMgNi44NiA0MjQuMDMgMC45NiA0MjQuMTYgLTAuNDkgNDI0LjQ2IC0xLjYyIDQyNC45NSAtMi42OCA0MjUuNjIgLTMuNjMgNDI2LjQ0IC00LjQ1IDQyNy4zOSAtNS4xMiA0MjguNDUgLTUuNjEgNDI5LjU4IC01LjkxIDQzMS4wMyAtNi4wNCA0NDcuODcgLTYuMDQgNDQ3Ljg3IDI2Ljk0IDQzMS43NyAyNi45NCA0MzEuMTggMjYuOTcgNDI4Ljg1IDI3LjE3IDQyOC4yNyAyNy4yNSA0MjcuNyAyNy4zNyA0MjUuNDQgMjcuOTggNDI0Ljg5IDI4LjE1IDQyNC4zNCAyOC4zOCA0MjIuMjMgMjkuMzcgNDIxLjcxIDI5LjY0IDQyMS4yMSAyOS45NSA0MTkuMyAzMS4yOSA0MTguODMgMzEuNjUgNDE4LjQgMzIuMDQgNDE2Ljc1IDMzLjcgNDE2LjM1IDM0LjEzIDQxNiAzNC41OSA0MTQuNjUgMzYuNTEgNDE0LjM0IDM3IDQxNC4wNyAzNy41MiA0MTMuMDggMzkuNjQgNDEyLjg2IDQwLjE4IDQxMi42OCA0MC43NCA0MTIuMDggNDMgNDExLjk1IDQzLjU3IDQxMS44NyA0NC4xNSA0MTEuNjcgNDYuNDggNDExLjY0IDQ3LjA2IDQxMS42NCA5Mi40NyA0MTAuMSA5Mi40NyA0MDkuNzcgOTIuNDggNDA5LjQ0IDkyLjUxIDQwOS4xMSA5Mi41NyA0MDguNzkgOTIuNjQgNDA4LjQ4IDkyLjc0IDQwOC4xNyA5Mi44NSA0MDcuODcgOTIuOTkgNDA3LjU4IDkzLjE0IDQwNy4zIDkzLjMyIDQwNy4wMyA5My41MSA0MDYuNzggOTMuNzIgNDA2LjU0IDkzLjk0IDQwNi4zMSA5NC4xOCA0MDYuMSA5NC40NCA0MDUuOTEgOTQuNyA0MDUuNzQgOTQuOTggNDA1LjU4IDk1LjI3IDQwNS40NSA5NS41NyA0MDUuMzMgOTUuODggNDA1LjI0IDk2LjIgNDA1LjE2IDk2LjUyIDQwNS4xMSA5Ni44NCA0MDUuMDggOTcuMTcgNDA1LjA3IDk3LjUgNDA1LjA4IDk3LjgzIDQwNS4xMSA5OC4xNiA0MDUuMTYgOTguNDggNDA1LjI0IDk4LjggNDA1LjMzIDk5LjEyIDQwNS40NSA5OS40MyA0MDUuNTggOTkuNzMgNDA1Ljc0IDEwMC4wMiA0MDUuOTEgMTAwLjMgNDA2LjEgMTAwLjU2IDQwNi4zMSAxMDAuODIgNDA2LjU0IDEwMS4wNiA0MDYuNzggMTAxLjI4IDQwNy4wMyAxMDEuNDkgNDA3LjMgMTAxLjY4IDQwNy41OCAxMDEuODYgNDA3Ljg3IDEwMi4wMSA0MDguMTcgMTAyLjE1IDQwOC40OCAxMDIuMjYgNDA4Ljc5IDEwMi4zNiA0MDkuMTEgMTAyLjQzIDQwOS40NCAxMDIuNDkgNDA5Ljc3IDEwMi41MiA0MTAuMSAxMDIuNTMgNDMyLjggMTAyLjUzIDQzMi44IDEyNC4yIDQzMi44NiAxMjUuODkgNDMzLjAyIDEyNy41NyA0MzMuMyAxMjkuMjMgNDMzLjY4IDEzMC44OCA0MzQuMTcgMTMyLjQ5IDQzNC43NiAxMzQuMDcgNDM1LjQ2IDEzNS42MSA0MzYuMjYgMTM3LjEgNDM3LjE1IDEzOC41MyA0MzguMTMgMTM5LjkxIDQzOS4yIDE0MS4yMSA0NDAuMzYgMTQyLjQ0IDQ0MS41OSAxNDMuNiA0NDIuODkgMTQ0LjY3IDQ0NC4yNyAxNDUuNjUgNDQ1LjcgMTQ2LjU0IDQ0Ny4xOSAxNDcuMzQgNDQ4LjczIDE0OC4wNCA0NTAuMzEgMTQ4LjYzIDQ1MS45MiAxNDkuMTIgNDUzLjU3IDE0OS41IDQ1NS4yMyAxNDkuNzggNDU2LjkxIDE0OS45NCA0NTguNiAxNTAgNDYwLjI5IDE0OS45NCA0NjEuOTcgMTQ5Ljc4IDQ2My42MyAxNDkuNSA0NjUuMjggMTQ5LjEyIDQ2Ni44OSAxNDguNjMgNDY4LjQ3IDE0OC4wNCA0NzAuMDEgMTQ3LjM0IDQ3MS41IDE0Ni41NCA0NzIuOTMgMTQ1LjY1IDQ3NC4zMSAxNDQuNjcgNDc1LjYxIDE0My42IDQ3Ni44NCAxNDIuNDQgNDc4IDE0MS4yMSA0NzkuMDcgMTM5LjkxIDQ4MC4wNSAxMzguNTMgNDgwLjk0IDEzNy4xIDQ4MS43NCAxMzUuNjEgNDgyLjQ0IDEzNC4wNyA0ODMuMDMgMTMyLjQ5IDQ4My41MiAxMzAuODggNDgzLjkgMTI5LjIzIDQ4NC4xOCAxMjcuNTcgNDg0LjM0IDEyNS44OSA0ODQuNCAxMjQuMiA0ODQuNCAxMDIuNTMgNTA3LjEgMTAyLjUzIDUwNy40MyAxMDIuNTIgNTA3Ljc2IDEwMi40OSA1MDguMDkgMTAyLjQzIDUwOC40MSAxMDIuMzYgNTA4LjcyIDEwMi4yNiA1MDkuMDMgMTAyLjE1IDUwOS4zMyAxMDIuMDEgNTA5LjYyIDEwMS44NiA1MDkuOSAxMDEuNjggNTEwLjE3IDEwMS40OSA1MTAuNDIgMTAxLjI4IDUxMC42NiAxMDEuMDYgNTEwLjg5IDEwMC44MiA1MTEuMSAxMDAuNTYgNTExLjI5IDEwMC4zIDUxMS40NiAxMDAuMDIgNTExLjYyIDk5LjczIDUxMS43NSA5OS40MyA1MTEuODcgOTkuMTIgNTExLjk2IDk4LjggNTEyLjA0IDk4LjQ4IDUxMi4wOSA5OC4xNiA1MTIuMTIgOTcuODMgNTEyLjEzIDk3LjUgNTEyLjEyIDk3LjE3IDUxMi4wOSA5Ni44NCA1MTIuMDQgOTYuNTIgNTExLjk2IDk2LjIgNTExLjg3IDk1Ljg4IDUxMS43NSA5NS41NyA1MTEuNjIgOTUuMjcgNTExLjQ2IDk0Ljk4IDUxMS4yOSA5NC43IDUxMS4xIDk0LjQ0IDUxMC44OSA5NC4xOCA1MTAuNjYgOTMuOTQgNTEwLjQyIDkzLjcyIDUxMC4xNyA5My41MSA1MDkuOSA5My4zMiA1MDkuNjIgOTMuMTQgNTA5LjMzIDkyLjk5IDUwOS4wMyA5Mi44NSA1MDguNzIgOTIuNzQgNTA4LjQxIDkyLjY0IDUwOC4wOSA5Mi41NyA1MDcuNzYgOTIuNTEgNTA3LjQzIDkyLjQ4IDUwNy4xIDkyLjQ3IDUwNS41NiA5Mi40NyA1MDUuNTYgNDcuMDYgNTA1LjUzIDQ2LjQ4IDUwNS4zMyA0NC4xNSA1MDUuMjUgNDMuNTcgNTA1LjEyIDQzIDUwNC41MiA0MC43NCA1MDQuMzQgNDAuMTggNTA0LjEyIDM5LjY0IDUwMy4xMyAzNy41MiA1MDIuODYgMzcgNTAyLjU1IDM2LjUxIDUwMS4yIDM0LjU5IDUwMC44NSAzNC4xMyA1MDAuNDUgMzMuNyA0OTguOCAzMi4wNCA0OTguMzcgMzEuNjUgNDk3LjkgMzEuMjkgNDk1Ljk5IDI5Ljk1IDQ5NS40OSAyOS42NCA0OTQuOTcgMjkuMzcgNDkyLjg2IDI4LjM4IDQ5Mi4zMSAyOC4xNSA0OTEuNzYgMjcuOTggNDg5LjUgMjcuMzcgNDg4LjkzIDI3LjI1IDQ4OC4zNSAyNy4xNyA0ODYuMDIgMjYuOTcgNDg1LjQzIDI2Ljk0IDQ2OS4zMyAyNi45NCA0NjkuMzMgLTYuMDQgNDg2LjE3IC02LjA0IDQ4Ny42MiAtNS45MSA0ODguNzUgLTUuNjEgNDg5LjgxIC01LjEyIDQ5MC43NiAtNC40NSA0OTEuNTggLTMuNjMgNDkyLjI1IC0yLjY4IDQ5Mi43NCAtMS42MiA0OTMuMDQgLTAuNDkgNDkzLjE3IDAuOTYgNDkzLjE3IDYuODYgNDkzLjIzIDcuNzMgNDkzLjQgOC41OSA0OTMuNjggOS40MyA0OTQuMDcgMTAuMjEgNDk0LjU2IDEwLjk0IDQ5NS4xNCAxMS42IDQ5NS44IDEyLjE4IDQ5Ni41MyAxMi42NyA0OTcuMzEgMTMuMDYgNDk4LjE0IDEzLjM0IDQ5OSAxMy41MSA0OTkuODggMTMuNTcgNTAwLjc2IDEzLjUxIDUwMS42MiAxMy4zNCA1MDIuNDUgMTMuMDYgNTAzLjIzIDEyLjY3IDUwMy45NiAxMi4xOCA1MDQuNjIgMTEuNiA1MDUuMiAxMC45NCA1MDUuNjkgMTAuMjEgNTA2LjA4IDkuNDMgNTA2LjM2IDguNTkgNTA2LjUzIDcuNzMgNTA2LjU5IDYuODYgNTA2LjU5IDAuNjcgNTA2LjU2IDAuMDggNTA2LjM2IC0yLjI1IDUwNi4xNiAtMy40IDUwNS41NSAtNS42NiA1MDUuMTUgLTYuNzYgNTA0LjE2IC04Ljg4IDUwMy41OCAtOS44OSA1MDIuMjQgLTExLjgxIDUwMS40OCAtMTIuNyA0OTkuODMgLTE0LjM1IDQ5OC45NCAtMTUuMTEgNDk3LjAyIC0xNi40NSA0OTYuMDEgLTE3LjAzIDQ5My44OSAtMTguMDIgNDkyLjc5IC0xOC40MiA0OTAuNTMgLTE5LjAzIDQ4OS4zOCAtMTkuMjMgNDg3LjA1IC0xOS40MyA0ODYuNDYgLTE5LjQ2IDQ1OC42IC0xOS40NiA0MzAuNzQgLTE5LjQ2IDQzMC4xNSAtMTkuNDNaTTQyNS45OCA0My43MiA0MjYuNjUgNDIuNzcgNDI3LjQ3IDQxLjk1IDQyOC40MyA0MS4yOCA0MjkuNDggNDAuNzggNDMwLjYxIDQwLjQ4IDQzMi4wNiA0MC4zNiA0ODUuMTQgNDAuMzYgNDg2LjU5IDQwLjQ4IDQ4Ny43MiA0MC43OCA0ODguNzcgNDEuMjggNDg5LjczIDQxLjk1IDQ5MC41NSA0Mi43NyA0OTEuMjIgNDMuNzIgNDkxLjcxIDQ0Ljc4IDQ5Mi4wMSA0NS45IDQ5Mi4xNCA0Ny4zNiA0OTIuMTQgOTIuNDcgNDg0LjQgOTIuNDcgNDg0LjQgNzAuOCA0ODQuMzQgNjkuMTEgNDg0LjE4IDY3LjQzIDQ4My45IDY1Ljc3IDQ4My41MiA2NC4xMiA0ODMuMDMgNjIuNTEgNDgyLjQ0IDYwLjkzIDQ4MS43NCA1OS4zOSA0ODAuOTQgNTcuOSA0ODAuMDUgNTYuNDcgNDc5LjA3IDU1LjA5IDQ3OCA1My43OSA0NzYuODQgNTIuNTYgNDc1LjYxIDUxLjQgNDc0LjMxIDUwLjMzIDQ3Mi45MyA0OS4zNSA0NzEuNSA0OC40NiA0NzAuMDEgNDcuNjYgNDY4LjQ3IDQ2Ljk2IDQ2Ni44OSA0Ni4zNyA0NjUuMjggNDUuODggNDYzLjYzIDQ1LjUgNDYxLjk3IDQ1LjIyIDQ2MC4yOSA0NS4wNiA0NTguNiA0NSA0NTYuOTEgNDUuMDYgNDU1LjIzIDQ1LjIyIDQ1My41NyA0NS41IDQ1MS45MiA0NS44OCA0NTAuMzEgNDYuMzcgNDQ4LjczIDQ2Ljk2IDQ0Ny4xOSA0Ny42NiA0NDUuNyA0OC40NiA0NDQuMjcgNDkuMzUgNDQyLjg5IDUwLjMzIDQ0MS41OSA1MS40IDQ0MC4zNiA1Mi41NiA0MzkuMiA1My43OSA0MzguMTMgNTUuMDkgNDM3LjE1IDU2LjQ3IDQzNi4yNiA1Ny45IDQzNS40NiA1OS4zOSA0MzQuNzYgNjAuOTMgNDM0LjE3IDYyLjUxIDQzMy42OCA2NC4xMiA0MzMuMyA2NS43NyA0MzMuMDIgNjcuNDMgNDMyLjg2IDY5LjExIDQzMi44IDcwLjggNDMyLjggOTIuNDcgNDI1LjA2IDkyLjQ3IDQyNS4wNiA0Ny4zNiA0MjUuMTkgNDUuOSA0MjUuNDkgNDQuNzhaIiBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjwvcGF0aD48L2c+PHBhdGggZD0iTTQ3OS4yNyAtNjguODhINDg4LjEzVi00MS45Nkg0OTQuODhWLTY4Ljg4SDUwMy43OVYtNzQuOTZINDc5LjI3Wk01NTIuMDEgLTQxLjk2SDU2OC42NVYtNDcuNjZINTUyLjAxWk01NTIuMDEgLTY5LjI1SDU2OC42NVYtNzQuOTZINTUyLjAxWk01NTIuMDEgLTU2LjY3SDU2Ny43MVYtNjIuMjhINTUyLjAxWk01NDcuNjggLTc0Ljk2Vi00MS45Nkg1NTQuMThWLTc0Ljk2Wk02MTkuOTUgLTQ5LjQ1SDYzNy4zOUw2MzYuNTkgLTU0Ljc4SDYyMC43NVpNNjI4LjU3IC02NC4yNiA2MzMuNTIgLTUyLjggNjMzLjQzIC01MS4xIDYzNy42NyAtNDEuOTZINjQ1LjMxTDYyOC41NyAtNzYuODlMNjExLjg0IC00MS45Nkg2MTkuNDNMNjIzLjc2IC01MS4zOUw2MjMuNjIgLTUyLjlaTTY5Ni4yMiAtNjAuNDkgNzA1Ljc5IC00NS4wMiA3MTUuMzYgLTYwLjQ5IDcxNy40OCAtNDEuOTZINzI0LjUxTDcxOS42MSAtNzYuNjFMNzA1Ljc5IC01NS4zTDY5MS45OCAtNzYuNjFMNjg3LjA4IC00MS45Nkg2OTQuMVoiIGZpbGw9IiNGRkZGRkYiPjwvcGF0aD48cGF0aCBkPSJNMjM4LjQ4IDE5Mi4zMyAyMzMuNiAxODAuNkgyMjkuMzVMMjM4LjQ4IDE5OS42NUwyNDcuNjEgMTgwLjZIMjQzLjM0Wk0yNTkuNTkgMTgzLjkySDI2NC40M1YxOTguNkgyNjguMVYxODMuOTJIMjcyLjk2VjE4MC42SDI1OS41OVpNMjg0LjgyIDE4My45MkgyODkuNjVWMTk4LjZIMjkzLjMzVjE4My45MkgyOTguMTlWMTgwLjZIMjg0LjgyWk0zNDguMSAxOTEuOTRRMzQ4LjEgMTkyLjc2IDM0OC43MSAxOTMuMzhRMzQ5LjMxIDE5NCAzNTAuMjEgMTk0UTM1MS4xNCAxOTQgMzUxLjczIDE5My4zOFEzNTIuMzIgMTkyLjc2IDM1Mi4zMiAxOTEuOTRRMzUyLjMyIDE5MS4wNyAzNTEuNzMgMTkwLjQ2UTM1MS4xNCAxODkuODYgMzUwLjIxIDE4OS44NlEzNDkuMzEgMTg5Ljg2IDM0OC43MSAxOTAuNDZRMzQ4LjEgMTkxLjA3IDM0OC4xIDE5MS45NFpNNDA2Ljk5IDE4OS42UTQwNi45OSAxODcuOCA0MDcuOCAxODYuNDlRNDA4LjYxIDE4NS4xOCA0MDkuOTIgMTg0LjQ3UTQxMS4yMyAxODMuNzYgNDEyLjc3IDE4My43NlE0MTQuMDYgMTgzLjc2IDQxNS4wNiAxODQuMVE0MTYuMDYgMTg0LjQzIDQxNi44NyAxODVRNDE3LjY4IDE4NS41NiA0MTguMjggMTg2LjIzVjE4Mi4wOVE0MTcuMTcgMTgxLjIyIDQxNS44NyAxODAuNzNRNDE0LjU3IDE4MC4yNCA0MTIuNTkgMTgwLjI0UTQxMC41NCAxODAuMjQgNDA4Ljc3IDE4MC45MVE0MDcuMDEgMTgxLjU4IDQwNS43MSAxODIuODRRNDA0LjQyIDE4NC4xIDQwMy43MSAxODUuODFRNDAzIDE4Ny41MiA0MDMgMTg5LjZRNDAzIDE5MS42OCA0MDMuNzEgMTkzLjM5UTQwNC40MiAxOTUuMSA0MDUuNzEgMTk2LjM2UTQwNy4wMSAxOTcuNjIgNDA4Ljc3IDE5OC4yOVE0MTAuNTQgMTk4Ljk2IDQxMi41OSAxOTguOTZRNDE0LjU3IDE5OC45NiA0MTUuODcgMTk4LjQ3UTQxNy4xNyAxOTcuOTggNDE4LjI4IDE5Ny4xMVYxOTIuOTdRNDE3LjY4IDE5My42NCA0MTYuODcgMTk0LjJRNDE2LjA2IDE5NC43NyA0MTUuMDYgMTk1LjFRNDE0LjA2IDE5NS40NCA0MTIuNzcgMTk1LjQ0UTQxMS4yMyAxOTUuNDQgNDA5LjkyIDE5NC43M1E0MDguNjEgMTk0LjAyIDQwNy44IDE5Mi43UTQwNi45OSAxOTEuMzcgNDA2Ljk5IDE4OS42Wk00NDEuOTYgMTgwLjYgNDM4LjA4IDE4Ny44NSA0MzQuMjIgMTgwLjZINDMwLjAzTDQzNi4yMiAxOTEuMTdWMTk4LjZINDM5Ljk1VjE5MS4xNEw0NDYuMTUgMTgwLjZaTTQ2MC42IDE4OS42UTQ2MC42IDE4Ny44IDQ2MS40MSAxODYuNDlRNDYyLjIyIDE4NS4xOCA0NjMuNTMgMTg0LjQ3UTQ2NC44NCAxODMuNzYgNDY2LjM5IDE4My43NlE0NjcuNjcgMTgzLjc2IDQ2OC42OCAxODQuMVE0NjkuNjggMTg0LjQzIDQ3MC40OSAxODVRNDcxLjMgMTg1LjU2IDQ3MS44OSAxODYuMjNWMTgyLjA5UTQ3MC43OCAxODEuMjIgNDY5LjQ5IDE4MC43M1E0NjguMTkgMTgwLjI0IDQ2Ni4yMSAxODAuMjRRNDY0LjE1IDE4MC4yNCA0NjIuMzkgMTgwLjkxUTQ2MC42MyAxODEuNTggNDU5LjMzIDE4Mi44NFE0NTguMDMgMTg0LjEgNDU3LjMyIDE4NS44MVE0NTYuNjIgMTg3LjUyIDQ1Ni42MiAxODkuNlE0NTYuNjIgMTkxLjY4IDQ1Ny4zMiAxOTMuMzlRNDU4LjAzIDE5NS4xIDQ1OS4zMyAxOTYuMzZRNDYwLjYzIDE5Ny42MiA0NjIuMzkgMTk4LjI5UTQ2NC4xNSAxOTguOTYgNDY2LjIxIDE5OC45NlE0NjguMTkgMTk4Ljk2IDQ2OS40OSAxOTguNDdRNDcwLjc4IDE5Ny45OCA0NzEuODkgMTk3LjExVjE5Mi45N1E0NzEuMyAxOTMuNjQgNDcwLjQ5IDE5NC4yUTQ2OS42OCAxOTQuNzcgNDY4LjY4IDE5NS4xUTQ2Ny42NyAxOTUuNDQgNDY2LjM5IDE5NS40NFE0NjQuODQgMTk1LjQ0IDQ2My41MyAxOTQuNzNRNDYyLjIyIDE5NC4wMiA0NjEuNDEgMTkyLjdRNDYwLjYgMTkxLjM3IDQ2MC42IDE4OS42Wk00ODYuMzQgMTgwLjZWMTk4LjZINDk3LjE5VjE5NS4zOUg0OTAuMDJWMTgwLjZaTTUxMi4xOCAxODkuNlE1MTIuMTggMTg3Ljg4IDUxMi45IDE4Ni41NFE1MTMuNjIgMTg1LjIgNTE0Ljg4IDE4NC40M1E1MTYuMTQgMTgzLjY2IDUxNy44MiAxODMuNjZRNTE5LjUxIDE4My42NiA1MjAuNzcgMTg0LjQzUTUyMi4wMyAxODUuMiA1MjIuNzMgMTg2LjU0UTUyMy40MiAxODcuODggNTIzLjQyIDE4OS42UTUyMy40MiAxOTEuMzIgNTIyLjcxIDE5Mi42NlE1MjIuMDEgMTk0IDUyMC43NSAxOTQuNzdRNTE5LjQ5IDE5NS41NCA1MTcuODIgMTk1LjU0UTUxNi4xNCAxOTUuNTQgNTE0Ljg4IDE5NC43N1E1MTMuNjIgMTk0IDUxMi45IDE5Mi42NlE1MTIuMTggMTkxLjMyIDUxMi4xOCAxODkuNlpNNTA4LjMgMTg5LjZRNTA4LjMgMTkxLjYzIDUwOSAxOTMuMzdRNTA5LjY5IDE5NS4xIDUxMC45OCAxOTYuMzlRNTEyLjI2IDE5Ny42NyA1MTQgMTk4LjM4UTUxNS43MyAxOTkuMDkgNTE3LjgyIDE5OS4wOVE1MTkuOSAxOTkuMDkgNTIxLjYzIDE5OC4zOFE1MjMuMzcgMTk3LjY3IDUyNC42NCAxOTYuMzlRNTI1LjkyIDE5NS4xIDUyNi42MiAxOTMuMzdRNTI3LjMzIDE5MS42MyA1MjcuMzMgMTg5LjZRNTI3LjMzIDE4Ny41NCA1MjYuNjIgMTg1LjgzUTUyNS45MiAxODQuMTIgNTI0LjYyIDE4Mi44NlE1MjMuMzIgMTgxLjYgNTIxLjYgMTgwLjkyUTUxOS44NyAxODAuMjQgNTE3LjgyIDE4MC4yNFE1MTUuNzggMTgwLjI0IDUxNC4wNSAxODAuOTJRNTEyLjMxIDE4MS42IDUxMS4wMyAxODIuODZRNTA5Ljc0IDE4NC4xMiA1MDkuMDIgMTg1LjgzUTUwOC4zIDE4Ny41NCA1MDguMyAxODkuNlpNNTM5LjE2IDE5My45NUg1NDQuNTNWMTkxLjA0SDUzOS4xNlpNNTYwLjM3IDE4OS42UTU2MC4zNyAxODcuOCA1NjEuMTggMTg2LjQ5UTU2MS45OSAxODUuMTggNTYzLjMgMTg0LjQ3UTU2NC42MiAxODMuNzYgNTY2LjE2IDE4My43NlE1NjcuNDQgMTgzLjc2IDU2OC40NSAxODQuMVE1NjkuNDUgMTg0LjQzIDU3MC4yNiAxODVRNTcxLjA3IDE4NS41NiA1NzEuNjYgMTg2LjIzVjE4Mi4wOVE1NzAuNTYgMTgxLjIyIDU2OS4yNiAxODAuNzNRNTY3Ljk2IDE4MC4yNCA1NjUuOTggMTgwLjI0UTU2My45MiAxODAuMjQgNTYyLjE2IDE4MC45MVE1NjAuNCAxODEuNTggNTU5LjEgMTgyLjg0UTU1Ny44IDE4NC4xIDU1Ny4wOSAxODUuODFRNTU2LjM5IDE4Ny41MiA1NTYuMzkgMTg5LjZRNTU2LjM5IDE5MS42OCA1NTcuMDkgMTkzLjM5UTU1Ny44IDE5NS4xIDU1OS4xIDE5Ni4zNlE1NjAuNCAxOTcuNjIgNTYyLjE2IDE5OC4yOVE1NjMuOTIgMTk4Ljk2IDU2NS45OCAxOTguOTZRNTY3Ljk2IDE5OC45NiA1NjkuMjYgMTk4LjQ3UTU3MC41NiAxOTcuOTggNTcxLjY2IDE5Ny4xMVYxOTIuOTdRNTcxLjA3IDE5My42NCA1NzAuMjYgMTk0LjJRNTY5LjQ1IDE5NC43NyA1NjguNDUgMTk1LjFRNTY3LjQ0IDE5NS40NCA1NjYuMTYgMTk1LjQ0UTU2NC42MiAxOTUuNDQgNTYzLjMgMTk0LjczUTU2MS45OSAxOTQuMDIgNTYxLjE4IDE5Mi43UTU2MC4zNyAxOTEuMzcgNTYwLjM3IDE4OS42Wk01OTAuMiAxOTAuMjIgNTk1LjYgMTk4LjZINTk5Ljk1TDU5NC4wOCAxOTAuMjJaTTU4Ni4xMSAxODAuNlYxOTguNkg1ODkuNzlWMTgwLjZaTTU4OC4zNSAxODMuNzRINTkxLjkyUTU5Mi45IDE4My43NCA1OTMuNjEgMTg0LjA2UTU5NC4zMiAxODQuMzggNTk0LjcgMTg0Ljk4UTU5NS4wOSAxODUuNTkgNTk1LjA5IDE4Ni40NFE1OTUuMDkgMTg3LjI5IDU5NC43IDE4Ny44OVE1OTQuMzIgMTg4LjQ5IDU5My42MSAxODguODJRNTkyLjkgMTg5LjE0IDU5MS45MiAxODkuMTRINTg4LjM1VjE5Mi4wN0g1OTIuMTZRNTk0LjI5IDE5Mi4wNyA1OTUuNzggMTkxLjM1UTU5Ny4yNyAxOTAuNjMgNTk4LjA3IDE4OS4zM1E1OTguODcgMTg4LjAzIDU5OC44NyAxODYuMzNRNTk4Ljg3IDE4NC42MSA1OTguMDcgMTgzLjMzUTU5Ny4yNyAxODIuMDQgNTk1Ljc4IDE4MS4zMlE1OTQuMjkgMTgwLjYgNTkyLjE2IDE4MC42SDU4OC4zNVpNNjE1LjcxIDE4OS42UTYxNS43MSAxODcuODggNjE2LjQzIDE4Ni41NFE2MTcuMTUgMTg1LjIgNjE4LjQxIDE4NC40M1E2MTkuNjcgMTgzLjY2IDYyMS4zNCAxODMuNjZRNjIzLjA0IDE4My42NiA2MjQuMyAxODQuNDNRNjI1LjU2IDE4NS4yIDYyNi4yNSAxODYuNTRRNjI2Ljk1IDE4Ny44OCA2MjYuOTUgMTg5LjZRNjI2Ljk1IDE5MS4zMiA2MjYuMjQgMTkyLjY2UTYyNS41MyAxOTQgNjI0LjI3IDE5NC43N1E2MjMuMDEgMTk1LjU0IDYyMS4zNCAxOTUuNTRRNjE5LjY3IDE5NS41NCA2MTguNDEgMTk0Ljc3UTYxNy4xNSAxOTQgNjE2LjQzIDE5Mi42NlE2MTUuNzEgMTkxLjMyIDYxNS43MSAxODkuNlpNNjExLjgzIDE4OS42UTYxMS44MyAxOTEuNjMgNjEyLjUyIDE5My4zN1E2MTMuMjIgMTk1LjEgNjE0LjUgMTk2LjM5UTYxNS43OSAxOTcuNjcgNjE3LjUyIDE5OC4zOFE2MTkuMjYgMTk5LjA5IDYyMS4zNCAxOTkuMDlRNjIzLjQyIDE5OS4wOSA2MjUuMTYgMTk4LjM4UTYyNi45IDE5Ny42NyA2MjguMTcgMTk2LjM5UTYyOS40NCAxOTUuMSA2MzAuMTUgMTkzLjM3UTYzMC44NiAxOTEuNjMgNjMwLjg2IDE4OS42UTYzMC44NiAxODcuNTQgNjMwLjE1IDE4NS44M1E2MjkuNDQgMTg0LjEyIDYyOC4xNCAxODIuODZRNjI2Ljg0IDE4MS42IDYyNS4xMiAxODAuOTJRNjIzLjQgMTgwLjI0IDYyMS4zNCAxODAuMjRRNjE5LjMxIDE4MC4yNCA2MTcuNTcgMTgwLjkyUTYxNS44NCAxODEuNiA2MTQuNTUgMTgyLjg2UTYxMy4yNyAxODQuMTIgNjEyLjU1IDE4NS44M1E2MTEuODMgMTg3LjU0IDYxMS44MyAxODkuNlpNNjQ2LjA4IDE5Mi41NiA2NDMuNDYgMTk0LjQxUTY0NC4wNSAxOTUuNjcgNjQ1LjEgMTk2Ljc1UTY0Ni4xNiAxOTcuODMgNjQ3LjU4IDE5OC40NlE2NDkuMDEgMTk5LjA5IDY1MC42NiAxOTkuMDlRNjUxLjg5IDE5OS4wOSA2NTMuMDEgMTk4LjcyUTY1NC4xMyAxOTguMzQgNjU1LjAzIDE5Ny42NFE2NTUuOTMgMTk2LjkzIDY1Ni40NCAxOTUuOVE2NTYuOTYgMTk0Ljg3IDY1Ni45NiAxOTMuNTZRNjU2Ljk2IDE5Mi40IDY1Ni41OCAxOTEuNTJRNjU2LjIxIDE5MC42MyA2NTUuNTUgMTg5Ljk3UTY1NC45IDE4OS4zMiA2NTQuMDkgMTg4Ljg1UTY1My4yOCAxODguMzkgNjUyLjQgMTg4LjA4UTY1MS4wNCAxODcuNjIgNjUwLjE0IDE4Ny4xN1E2NDkuMjQgMTg2LjcyIDY0OC44IDE4Ni4yMlE2NDguMzcgMTg1LjcyIDY0OC4zNyAxODUuMDVRNjQ4LjM3IDE4NC4zOCA2NDguOTEgMTgzLjg4UTY0OS40NSAxODMuMzggNjUwLjUzIDE4My4zOFE2NTEuMzUgMTgzLjM4IDY1MS45OSAxODMuN1E2NTIuNjQgMTg0LjAyIDY1My4xNCAxODQuNTVRNjUzLjY0IDE4NS4wNyA2NTQgMTg1LjcyTDY1Ni44OCAxODQuMTJRNjU2LjQyIDE4My4xNyA2NTUuNTggMTgyLjI4UTY1NC43NCAxODEuNCA2NTMuNSAxODAuODJRNjUyLjI1IDE4MC4yNCA2NTAuNTMgMTgwLjI0UTY0OC44NiAxODAuMjQgNjQ3LjUxIDE4MC44NFE2NDYuMTYgMTgxLjQ1IDY0NS4zNyAxODIuNTdRNjQ0LjU5IDE4My42OSA2NDQuNTkgMTg1LjIzUTY0NC41OSAxODYuNTEgNjQ1LjA4IDE4Ny40M1E2NDUuNTYgMTg4LjM0IDY0Ni4zMSAxODguOTdRNjQ3LjA2IDE4OS42IDY0Ny44OSAxOTBRNjQ4LjczIDE5MC40IDY0OS4zNyAxOTAuNjNRNjUwLjU4IDE5MS4wOSA2NTEuNDEgMTkxLjQ5UTY1Mi4yNSAxOTEuODkgNjUyLjY3IDE5Mi40UTY1My4xIDE5Mi45MiA2NTMuMSAxOTMuNzdRNjUzLjEgMTk0Ljc0IDY1Mi40IDE5NS4zMVE2NTEuNzEgMTk1Ljg3IDY1MC42IDE5NS44N1E2NDkuNjUgMTk1Ljg3IDY0OC44MyAxOTUuNDZRNjQ4LjAxIDE5NS4wNSA2NDcuMzMgMTk0LjMxUTY0Ni42NCAxOTMuNTYgNjQ2LjA4IDE5Mi41NlpNNjcyLjMzIDE5Mi41NiA2NjkuNzEgMTk0LjQxUTY3MC4zIDE5NS42NyA2NzEuMzYgMTk2Ljc1UTY3Mi40MSAxOTcuODMgNjczLjg0IDE5OC40NlE2NzUuMjYgMTk5LjA5IDY3Ni45MSAxOTkuMDlRNjc4LjE0IDE5OS4wOSA2NzkuMjYgMTk4LjcyUTY4MC4zOCAxOTguMzQgNjgxLjI4IDE5Ny42NFE2ODIuMTggMTk2LjkzIDY4Mi43IDE5NS45UTY4My4yMSAxOTQuODcgNjgzLjIxIDE5My41NlE2ODMuMjEgMTkyLjQgNjgyLjg0IDE5MS41MlE2ODIuNDYgMTkwLjYzIDY4MS44MSAxODkuOTdRNjgxLjE1IDE4OS4zMiA2ODAuMzQgMTg4Ljg1UTY3OS41MyAxODguMzkgNjc4LjY2IDE4OC4wOFE2NzcuMyAxODcuNjIgNjc2LjQgMTg3LjE3UTY3NS41IDE4Ni43MiA2NzUuMDYgMTg2LjIyUTY3NC42MiAxODUuNzIgNjc0LjYyIDE4NS4wNVE2NzQuNjIgMTg0LjM4IDY3NS4xNiAxODMuODhRNjc1LjcgMTgzLjM4IDY3Ni43OCAxODMuMzhRNjc3LjYgMTgzLjM4IDY3OC4yNSAxODMuN1E2NzguODkgMTg0LjAyIDY3OS4zOSAxODQuNTVRNjc5Ljg5IDE4NS4wNyA2ODAuMjUgMTg1LjcyTDY4My4xMyAxODQuMTJRNjgyLjY3IDE4My4xNyA2ODEuODMgMTgyLjI4UTY4MSAxODEuNCA2NzkuNzUgMTgwLjgyUTY3OC41IDE4MC4yNCA2NzYuNzggMTgwLjI0UTY3NS4xMSAxODAuMjQgNjczLjc2IDE4MC44NFE2NzIuNDEgMTgxLjQ1IDY3MS42MyAxODIuNTdRNjcwLjg0IDE4My42OSA2NzAuODQgMTg1LjIzUTY3MC44NCAxODYuNTEgNjcxLjMzIDE4Ny40M1E2NzEuODIgMTg4LjM0IDY3Mi41NiAxODguOTdRNjczLjMxIDE4OS42IDY3NC4xNSAxOTBRNjc0Ljk4IDE5MC40IDY3NS42MiAxOTAuNjNRNjc2LjgzIDE5MS4wOSA2NzcuNjcgMTkxLjQ5UTY3OC41IDE5MS44OSA2NzguOTMgMTkyLjRRNjc5LjM1IDE5Mi45MiA2NzkuMzUgMTkzLjc3UTY3OS4zNSAxOTQuNzQgNjc4LjY2IDE5NS4zMVE2NzcuOTYgMTk1Ljg3IDY3Ni44NiAxOTUuODdRNjc1LjkxIDE5NS44NyA2NzUuMDggMTk1LjQ2UTY3NC4yNiAxOTUuMDUgNjczLjU4IDE5NC4zMVE2NzIuOSAxOTMuNTYgNjcyLjMzIDE5Mi41NlpNNzM0LjA1IDE5MS45NFE3MzQuMDUgMTkyLjc2IDczNC42NSAxOTMuMzhRNzM1LjI2IDE5NCA3MzYuMTYgMTk0UTczNy4wOCAxOTQgNzM3LjY3IDE5My4zOFE3MzguMjYgMTkyLjc2IDczOC4yNiAxOTEuOTRRNzM4LjI2IDE5MS4wNyA3MzcuNjcgMTkwLjQ2UTczNy4wOCAxODkuODYgNzM2LjE2IDE4OS44NlE3MzUuMjYgMTg5Ljg2IDczNC42NSAxOTAuNDZRNzM0LjA1IDE5MS4wNyA3MzQuMDUgMTkxLjk0Wk03OTQuMDYgMTkwLjIyIDc5OS40NiAxOTguNkg4MDMuODFMNzk3Ljk1IDE5MC4yMlpNNzg5Ljk4IDE4MC42VjE5OC42SDc5My42NVYxODAuNlpNNzkyLjIxIDE4My43NEg3OTUuNzlRNzk2Ljc2IDE4My43NCA3OTcuNDcgMTg0LjA2UTc5OC4xOCAxODQuMzggNzk4LjU2IDE4NC45OFE3OTguOTUgMTg1LjU5IDc5OC45NSAxODYuNDRRNzk4Ljk1IDE4Ny4yOSA3OTguNTYgMTg3Ljg5UTc5OC4xOCAxODguNDkgNzk3LjQ3IDE4OC44MlE3OTYuNzYgMTg5LjE0IDc5NS43OSAxODkuMTRINzkyLjIxVjE5Mi4wN0g3OTYuMDJRNzk4LjE1IDE5Mi4wNyA3OTkuNjQgMTkxLjM1UTgwMS4xNCAxOTAuNjMgODAxLjkzIDE4OS4zM1E4MDIuNzMgMTg4LjAzIDgwMi43MyAxODYuMzNRODAyLjczIDE4NC42MSA4MDEuOTMgMTgzLjMzUTgwMS4xNCAxODIuMDQgNzk5LjY0IDE4MS4zMlE3OTguMTUgMTgwLjYgNzk2LjAyIDE4MC42SDc5Mi4yMVpNODE5LjU3IDE4OS42UTgxOS41NyAxODcuODggODIwLjI5IDE4Ni41NFE4MjEuMDEgMTg1LjIgODIyLjI3IDE4NC40M1E4MjMuNTMgMTgzLjY2IDgyNS4yIDE4My42NlE4MjYuOSAxODMuNjYgODI4LjE2IDE4NC40M1E4MjkuNDIgMTg1LjIgODMwLjEyIDE4Ni41NFE4MzAuODEgMTg3Ljg4IDgzMC44MSAxODkuNlE4MzAuODEgMTkxLjMyIDgzMC4xIDE5Mi42NlE4MjkuNCAxOTQgODI4LjE0IDE5NC43N1E4MjYuODggMTk1LjU0IDgyNS4yIDE5NS41NFE4MjMuNTMgMTk1LjU0IDgyMi4yNyAxOTQuNzdRODIxLjAxIDE5NCA4MjAuMjkgMTkyLjY2UTgxOS41NyAxOTEuMzIgODE5LjU3IDE4OS42Wk04MTUuNjkgMTg5LjZRODE1LjY5IDE5MS42MyA4MTYuMzggMTkzLjM3UTgxNy4wOCAxOTUuMSA4MTguMzYgMTk2LjM5UTgxOS42NSAxOTcuNjcgODIxLjM5IDE5OC4zOFE4MjMuMTIgMTk5LjA5IDgyNS4yIDE5OS4wOVE4MjcuMjkgMTk5LjA5IDgyOS4wMiAxOTguMzhRODMwLjc2IDE5Ny42NyA4MzIuMDMgMTk2LjM5UTgzMy4zIDE5NS4xIDgzNC4wMSAxOTMuMzdRODM0LjcyIDE5MS42MyA4MzQuNzIgMTg5LjZRODM0LjcyIDE4Ny41NCA4MzQuMDEgMTg1LjgzUTgzMy4zIDE4NC4xMiA4MzIuMDEgMTgyLjg2UTgzMC43MSAxODEuNiA4MjguOTggMTgwLjkyUTgyNy4yNiAxODAuMjQgODI1LjIgMTgwLjI0UTgyMy4xNyAxODAuMjQgODIxLjQ0IDE4MC45MlE4MTkuNyAxODEuNiA4MTguNDIgMTgyLjg2UTgxNy4xMyAxODQuMTIgODE2LjQxIDE4NS44M1E4MTUuNjkgMTg3LjU0IDgxNS42OSAxODkuNlpNODQ4LjI0IDE4MC42VjE5Mi42OVE4NDguMjQgMTk0LjI4IDg0OC43NiAxOTUuNDlRODQ5LjI3IDE5Ni43IDg1MC4yIDE5Ny41MlE4NTEuMTIgMTk4LjM0IDg1Mi4zOCAxOTguNzdRODUzLjY0IDE5OS4xOSA4NTUuMTQgMTk5LjE5UTg1Ni42IDE5OS4xOSA4NTcuODYgMTk4Ljc3UTg1OS4xMiAxOTguMzQgODYwLjA2IDE5Ny41MlE4NjEgMTk2LjcgODYxLjUxIDE5NS40OVE4NjIuMDMgMTk0LjI4IDg2Mi4wMyAxOTIuNjlWMTgwLjZIODU4LjM1VjE5Mi40NVE4NTguMzUgMTk0IDg1Ny41NCAxOTQuOTRRODU2LjczIDE5NS44NyA4NTUuMTQgMTk1Ljg3UTg1My41NCAxOTUuODcgODUyLjczIDE5NC45NFE4NTEuOTIgMTk0IDg1MS45MiAxOTIuNDVWMTgwLjZaTTg3NC43OCAxODMuOTJIODc5LjYyVjE5OC42SDg4My4yOVYxODMuOTJIODg4LjE1VjE4MC42SDg3NC43OFpNOTAzLjQgMTk4LjZIOTEyLjQ4VjE5NS40OUg5MDMuNFpNOTAzLjQgMTgzLjcxSDkxMi40OFYxODAuNkg5MDMuNFpNOTAzLjQgMTkwLjU4SDkxMS45NlYxODcuNTJIOTAzLjRaTTkwMS4wNCAxODAuNlYxOTguNkg5MDQuNThWMTgwLjZaIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+PC9zdmc+" alt="Team X-Riders" width="230" height="59"></a>
+    <p class="moi" id="moi" hidden><span class="pastille" id="moi-pastille"></span><span><b id="moi-nom"></b><small id="moi-cat"></small></span></p>
+    <nav class="onglets" aria-label="Sections" id="onglets" hidden>
+      <a href="#plan" data-vue="plan">Mon plan</a>
+      <a href="#sorties" data-vue="sorties">Mes sorties</a>
+      <a href="#envoyer" data-vue="envoyer">Envoyer <span class="compte" id="compte-envoi" hidden></span></a>
+      <a href="#reglages" data-vue="reglages">Réglages</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap etroite" id="bandeaux"></div>
+
+<main id="vue-accueil" class="vue wrap etroite" hidden>
+  <section class="accueil">
+    <p class="sur">Team X-Riders</p>
+    <h1>Mon espace rider</h1>
+    <p class="intro">Retrouve ton plan d'entraînement, importe tes sorties et envoie-les à ton entraîneur.</p>
+    <div class="rang">
+      <button type="button" class="prim" data-action="fichier-club">Ouvrir le fichier du club</button>
+      <button type="button" data-action="sans-fichier">Commencer sans fichier</button>
+    </div>
+    <p class="aide">Ton entraîneur t'envoie un fichier par WhatsApp ou par e-mail : enregistre-le sur ton téléphone ou ton ordinateur, puis ouvre-le ici.</p>
+    <p class="aide">Tes données restent sur cet appareil. Rien ne part tant que tu ne l'envoies pas toi-même.</p>
+  </section>
+</main>
+
+<main id="vue-plan" class="vue wrap etroite" hidden>
+  <section class="tetevue">
+    <p class="sur" id="p-sur"></p>
+    <h1 id="p-titre"></h1>
+    <p class="muet" id="p-sous"></p>
+  </section>
+  <div id="p-vide" class="pan vide" hidden>
+    <h2>Pas encore de plan</h2>
+    <p class="muet">Quand ton entraîneur t'envoie un fichier, ouvre-le ici : ton plan s'affiche semaine par semaine, avec tes sorties en face.</p>
+    <div class="rang"><button type="button" class="prim" data-action="fichier-club">Ouvrir le fichier du club</button></div>
+  </div>
+  <div id="p-mot"></div>
+  <div id="p-plan4"></div>
+  <div id="p-courses"></div>
+  <div id="p-saison"></div>
+  <div id="p-annuel"></div>
+  <p class="pied-vue" id="p-pied" hidden><span class="muet" id="p-fichier"></span><button type="button" data-action="fichier-club">Ouvrir un nouveau fichier du club</button></p>
+</main>
+
+<main id="vue-sorties" class="vue wrap etroite" hidden>
+  <section class="tetevue">
+    <p class="sur">Mes sorties</p>
+    <h1 id="s-titre"></h1>
+    <p class="muet" id="s-sous"></p>
+  </section>
+  <div class="rang actions-vue">
+    <button type="button" class="prim" data-action="import">Importer mes sorties</button>
+    <button type="button" data-action="ajout">Ajouter une séance</button>
+  </div>
+  <div class="kpis" id="s-kpis"></div>
+  <section class="pan" id="s-semaines-pan">
+    <h2>Mes 8 dernières semaines</h2>
+    <p class="muet petit">Temps d'entraînement par semaine.</p>
+    <div class="barres" id="s-semaines"></div>
+  </section>
+  <p class="note-alerte" id="s-anoter" hidden></p>
+  <section class="pan">
+    <div class="h-pan"><h2>Journal</h2><label class="bascule"><input type="checkbox" id="s-filtre"> Seulement à noter</label></div>
+    <div id="s-liste"></div>
+    <p class="muet" id="s-vide" hidden>Aucune sortie pour l'instant. Importe les fichiers de ta montre ou de ton compteur, ou l'archive de ton compte Strava ou Garmin.</p>
+    <div class="rang"><button type="button" id="s-plus" hidden>Voir plus</button></div>
+  </section>
+</main>
+
+<main id="vue-envoyer" class="vue wrap etroite" hidden>
+  <section class="tetevue">
+    <p class="sur">Envoyer au club</p>
+    <h1 id="v-titre"></h1>
+    <p class="muet" id="v-sous"></p>
+  </section>
+  <section class="pan envoi">
+    <label class="bascule"><input type="checkbox" id="v-tout"> Renvoyer toutes mes séances <span class="muet" id="v-tout-n"></span></label>
+    <label class="bascule"><input type="checkbox" id="v-gps"> Joindre les tracés GPS, pour que ton entraîneur voie la carte de tes sorties</label>
+    <p class="note-alerte" id="v-anoter" hidden></p>
+    <div class="rang"><button type="button" class="prim" id="v-envoyer" disabled>Envoyer au club</button></div>
+    <p class="aide" id="v-aide">Sur téléphone, choisis WhatsApp ou ton application d'e-mail et envoie le fichier à ton entraîneur. Sur ordinateur, le fichier est téléchargé : joins-le à un message.</p>
+    <p class="aide">Le fichier contient tes séances : dates, durées, distances, dénivelés, vitesses, fréquence cardiaque, intensité, ressenti et notes.</p>
+  </section>
+</main>
+
+<main id="vue-reglages" class="vue wrap etroite" hidden>
+  <section class="tetevue"><p class="sur">Réglages</p><h1>Mon espace</h1></section>
+  <section class="pan reglage">
+    <h2>Mon profil</h2>
+    <dl class="infos" id="r-infos"></dl>
+    <div class="rang"><button type="button" id="r-prenom-btn">Modifier mon prénom</button><button type="button" data-action="fichier-club">Ouvrir un fichier du club</button></div>
+  </section>
+  <section class="pan reglage">
+    <h2>Appli sur mon téléphone</h2>
+    <div id="r-install"></div>
+  </section>
+  <section class="pan reglage">
+    <h2>Mes données</h2>
+    <p class="muet" id="r-chiffres"></p>
+    <p class="muet petit" id="r-persist"></p>
+    <div class="rang">
+      <button type="button" id="r-sauver">Télécharger une sauvegarde</button>
+      <button type="button" id="r-restaurer">Restaurer une sauvegarde</button>
+      <input type="file" id="r-fichier" accept=".json,application/json" hidden>
+      <button type="button" id="r-persist-btn" hidden>Garder mes données durablement</button>
+    </div>
+    <p class="aide">Tout est gardé dans ce navigateur, sur cet appareil. Une sauvegarde de temps en temps te protège si tu changes de téléphone ou si le navigateur efface ses données.</p>
+    <div class="rang"><button type="button" class="danger" id="r-effacer">Tout effacer</button></div>
+  </section>
+  <section class="pan reglage">
+    <h2>Récupérer mes sorties</h2>
+    <p><b>Une sortie</b> : dans Garmin Connect, « Exporter le fichier d'origine » sur la page de l'activité ; dans Strava, « Exporter l'original » ou « Exporter le GPX ».</p>
+    <p><b>Toute l'année</b> : sur strava.com, Paramètres, onglet « Mon compte », puis « Commencer » sous « Télécharger votre compte » et « Demander le téléchargement ». Sur garmin.com, compte Garmin, « Gestion des données » puis « Exporter vos données ». Le lien arrive par e-mail ; importe ensuite l'archive .zip, sur un ordinateur de préférence.</p>
+  </section>
+</main>
+
+<dialog class="dlg" id="dlg-import" aria-labelledby="h-import">
+  <div class="corps">
+    <div class="dlg-tete"><h2 id="h-import">Importer mes sorties</h2><button type="button" class="fermer" data-fermer aria-label="Fermer">×</button></div>
+    <div class="seg" role="radiogroup" aria-label="Type d'import" id="i-mode" style="display:grid;grid-template-columns:1fr 1fr;width:100%">
+      <button type="button" role="radio" data-mode="fichiers">Une ou plusieurs sorties</button>
+      <button type="button" role="radio" data-mode="archive">Archive de l'année (.zip)</button>
+    </div>
+    <div id="zone-fichiers" class="sv">
+      <div class="depot" id="depot" tabindex="0" role="button" aria-label="Choisir des fichiers FIT, GPX ou TCX">
+        <b>Dépose tes fichiers ici</b>
+        <span class="muet">ou touche pour les choisir · FIT, GPX, TCX, aussi compressés en .gz</span>
+      </div>
+      <input type="file" id="i-fichiers" multiple accept=".fit,.gpx,.tcx,.gz,.zip,.json,.FIT,.GPX,.TCX" hidden>
+      <p class="aide">Garmin Connect : « Exporter le fichier d'origine » sur la page de l'activité. Strava : « Exporter l'original » ou « Exporter le GPX ».</p>
+      <div class="lot" id="lot" aria-live="polite"></div>
+    </div>
+    <div id="zone-archive" class="sv" hidden>
+      <div class="champs">
+        <label>Période à importer <select id="a-periode"></select></label>
+        <label class="bascule" style="align-self:end"><input type="checkbox" id="a-autres"> Inclure les autres sports</label>
+      </div>
+      <div class="depot" id="a-depot" tabindex="0" role="button" aria-label="Choisir l'archive .zip">
+        <b>Dépose l'archive .zip ici</b>
+        <span class="muet">ou touche pour la choisir · archive Strava ou Garmin</span>
+      </div>
+      <input type="file" id="a-fichier" accept=".zip,application/zip" hidden>
+      <details class="aide-export"><summary>Obtenir l'archive de mon compte</summary>
+        <div>
+          <p><b>Strava</b> : sur strava.com, Paramètres, onglet « Mon compte », puis « Commencer » sous « Télécharger votre compte » et « Demander le téléchargement ». Le lien arrive par e-mail, parfois après quelques heures.</p>
+          <p><b>Garmin</b> : sur garmin.com, compte Garmin, « Gestion des données » puis « Exporter vos données ». Le lien arrive par e-mail.</p>
+          <p>L'archive est lue sur cet appareil, sur un ordinateur de préférence : seules les sorties de la période choisie sont gardées, photos et autres données sont ignorées.</p>
+        </div>
+      </details>
+      <div id="a-etat" class="sv" aria-live="polite"></div>
+    </div>
+    <div class="pied"><button type="button" data-fermer>Annuler</button><button type="button" class="prim" id="btn-importer" disabled>Importer</button></div>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="dlg-seance" aria-labelledby="h-seance">
+  <form class="corps" id="form-seance" novalidate>
+    <div class="dlg-tete"><h2 id="h-seance">Nouvelle séance</h2><button type="button" class="fermer" data-fermer aria-label="Fermer">×</button></div>
+    <p class="muet petit" id="seance-source" hidden></p>
+    <div class="champs">
+      <label>Date <input type="date" id="f-date" required></label>
+      <label>Heure de départ <input type="time" id="f-heure"></label>
+    </div>
+    <fieldset><legend>Pratique</legend><div class="choix" id="f-pratique"></div></fieldset>
+    <div class="champs">
+      <label>Objectif de la séance <select id="f-objectif"></select></label>
+      <label>Titre <input type="text" id="f-titre" maxlength="80" placeholder="Sortie club, fractionné…"></label>
+    </div>
+    <div class="champs trois">
+      <label>Durée <span class="duree"><input type="number" id="f-h" min="0" max="24" inputmode="numeric" aria-label="Heures"><span>h</span><input type="number" id="f-min" min="0" max="59" inputmode="numeric" aria-label="Minutes"><span>min</span></span></label>
+      <label>Distance (km) <input type="text" id="f-dist" inputmode="decimal"></label>
+      <label>Dénivelé + (m) <input type="number" id="f-dplus" min="0" inputmode="numeric"></label>
+    </div>
+    <fieldset><legend>Intensité ressentie <span class="muet" id="rpe-lib"></span></legend><div class="choix rpe" id="f-rpe"></div></fieldset>
+    <fieldset><legend>Comment je me sentais</legend><div class="choix" id="f-ressenti"></div></fieldset>
+    <label>Notes pour mon entraîneur <textarea id="f-notes" maxlength="2000" placeholder="Parcours, sensations, matériel…"></textarea></label>
+    <p class="etat-alerte" id="seance-erreur" hidden></p>
+    <div class="pied"><button type="button" class="danger" id="btn-suppr" hidden>Supprimer</button><span class="espace"></span><button type="button" data-fermer>Annuler</button><button type="submit" class="prim" id="btn-enreg">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<dialog class="dlg etroit" id="dlg-prenom" aria-labelledby="h-prenom">
+  <form class="corps" id="form-prenom" novalidate>
+    <div class="dlg-tete"><h2 id="h-prenom">Ton prénom</h2><button type="button" class="fermer" data-fermer aria-label="Fermer">×</button></div>
+    <label>Prénom ou surnom <input type="text" id="p-prenom" maxlength="40" autocomplete="given-name" required></label>
+    <p class="aide">Il s'affiche dans ton espace et dans le fichier que tu envoies au club.</p>
+    <p class="etat-alerte" id="prenom-erreur" hidden></p>
+    <div class="pied"><button type="button" data-fermer>Annuler</button><button type="submit" class="prim">Valider</button></div>
+  </form>
+</dialog>
+
+<dialog class="dlg etroit" id="dlg-confirm" aria-labelledby="h-confirm">
+  <div class="corps">
+    <h2 id="h-confirm"></h2>
+    <p id="confirm-texte" class="muet" style="white-space:pre-line"></p>
+    <div class="pied"><button type="button" id="confirm-non">Annuler</button><button type="button" class="danger" id="confirm-oui">Supprimer</button></div>
+  </div>
+</dialog>
+
+<input type="file" id="f-club" accept=".json,application/json" hidden>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+{
+const Moteur = (() => {
+  /* ---------- Décodage FIT (protocole binaire Garmin) ---------- */
+  const FIT_EPOCH = 631065600;            // secondes entre 1970-01-01 et 1989-12-31
+  const SEMI = 180 / 2147483648;          // semicercles -> degrés
+  const TAILLE = [1, 1, 1, 2, 2, 4, 4, 1, 4, 8, 1, 2, 4, 1, 8, 8, 8];
+  const VOULU = {
+    0: { 0: 'type', 1: 'fabricant', 2: 'produit' },
+    12: { 0: 'sport', 1: 'sousSport' },
+    18: { 2: 'debut', 5: 'sport', 6: 'sousSport', 7: 'ecoule', 8: 'chrono', 9: 'dist', 14: 'vMoy', 15: 'vMax',
+      16: 'fcMoy', 17: 'fcMax', 18: 'cadMoy', 20: 'pwMoy', 21: 'pwMax', 22: 'dPlus', 23: 'dMoins', 124: 'evMoy', 125: 'evMax' },
+    20: { 0: 'lat', 1: 'lon', 2: 'alt', 3: 'fc', 4: 'cad', 5: 'dist', 6: 'v', 7: 'pw', 73: 'ev', 78: 'ealt' }
+  };
+  const FABRICANTS = { 1: 'Garmin', 6: 'SRM', 23: 'Suunto', 32: 'Wahoo', 41: 'Shimano', 70: 'Sigma', 89: 'Tacx', 107: 'Magene',
+    115: 'iGPSport', 123: 'Polar', 258: 'Lezyne', 260: 'Zwift', 265: 'Strava', 267: 'Bryton', 289: 'Hammerhead', 294: 'Coros',
+    310: 'Decathlon', 348: 'Huawei' };
+
+  function lireValeur(dv, p, bt, le) {
+    switch (bt) {
+      case 0: case 2: case 13: { const v = dv.getUint8(p); return v === 0xFF ? null : v; }
+      case 1: { const v = dv.getInt8(p); return v === 0x7F ? null : v; }
+      case 3: { const v = dv.getInt16(p, le); return v === 0x7FFF ? null : v; }
+      case 4: { const v = dv.getUint16(p, le); return v === 0xFFFF ? null : v; }
+      case 5: { const v = dv.getInt32(p, le); return v === 0x7FFFFFFF ? null : v; }
+      case 6: { const v = dv.getUint32(p, le); return v === 0xFFFFFFFF ? null : v; }
+      case 8: { const v = dv.getFloat32(p, le); return Number.isFinite(v) ? v : null; }
+      case 9: { const v = dv.getFloat64(p, le); return Number.isFinite(v) ? v : null; }
+      case 10: { const v = dv.getUint8(p); return v === 0 ? null : v; }
+      case 11: { const v = dv.getUint16(p, le); return v === 0 ? null : v; }
+      case 12: { const v = dv.getUint32(p, le); return v === 0 ? null : v; }
+      default: return null;
+    }
+  }
+
+  function estFIT(u8) {
+    return u8.length >= 12 && (u8[0] === 12 || u8[0] === 14) &&
+      u8[8] === 0x2E && u8[9] === 0x46 && u8[10] === 0x49 && u8[11] === 0x54;
+  }
+
+  function decoderFIT(buf) {
+    const u8 = new Uint8Array(buf), dv = new DataView(buf), n = u8.length;
+    const enr = [], sessions = [];
+    let sport = null, fichier = null, off = 0, nbFichiers = 0, tronque = false;
+    let accDist = null, brutPrec = null;      // vitesse/distance compressées (anciens compteurs)
+    while (off + 12 <= n && estFIT(u8.subarray(off))) {
+      const taille = dv.getUint32(off + 4, true);
+      let p = off + u8[off];
+      const fin = p + taille;
+      if (fin > n) tronque = true;
+      const borne = Math.min(fin, n);
+      const defs = [];
+      let dernier = 0;
+      const message = (def, p, tsComp) => {
+        const voulu = def.voulu;
+        const m = voulu ? {} : null;
+        let ts = tsComp;
+        for (const [num, t, bt] of def.champs) {
+          if (num === 253 && t === 4) {
+            const v = dv.getUint32(p, def.le);
+            if (v !== 0xFFFFFFFF) ts = v;
+          } else if (voulu) {
+            if (voulu[num] !== undefined && t >= TAILLE[bt] && bt !== 7) {
+              const v = lireValeur(dv, p, bt, def.le);
+              if (v !== null) m[voulu[num]] = v;
+            } else if (def.g === 20 && num === 8 && t === 3 && !(u8[p] === 0xFF && u8[p + 1] === 0xFF && u8[p + 2] === 0xFF)) {
+              const b0 = u8[p], b1 = u8[p + 1], b2 = u8[p + 2];
+              m.cv = (b0 | ((b1 & 0x0F) << 8)) / 100;
+              const brut = (b1 >> 4) | (b2 << 4);
+              if (brutPrec === null) { accDist = 0; } else { accDist += ((brut - brutPrec) + 4096) % 4096; }
+              brutPrec = brut;
+              m.cd = accDist / 16;
+            }
+          }
+          p += t;
+        }
+        p += def.dev;
+        if (ts !== null) dernier = ts;
+        if (m) {
+          m.ts = ts;
+          if (def.g === 20) enr.push(m);
+          else if (def.g === 18) sessions.push(m);
+          else if (def.g === 12) sport = m;
+          else if (def.g === 0 && !fichier) fichier = m;
+        }
+        return p;
+      };
+      try {
+        while (p < borne) {
+          const h = u8[p++];
+          if (h & 0x80) {
+            const def = defs[(h >> 5) & 3];
+            if (!def) throw new Error('définition manquante');
+            const o = h & 0x1F, bas = dernier % 32;
+            let ts = dernier - bas + o;
+            if (o < bas) ts += 32;
+            dernier = ts;
+            p = message(def, p, ts);
+          } else if (h & 0x40) {
+            const le = u8[p + 1] === 0;
+            const g = dv.getUint16(p + 2, le);
+            const nb = u8[p + 4];
+            p += 5;
+            const champs = [];
+            for (let i = 0; i < nb; i++, p += 3) champs.push([u8[p], u8[p + 1], u8[p + 2] & 0x1F]);
+            let dev = 0;
+            if (h & 0x20) {
+              const nd = u8[p++];
+              for (let i = 0; i < nd; i++, p += 3) dev += u8[p + 1];
+            }
+            defs[h & 0x0F] = { g, le, champs, dev, voulu: VOULU[g] || null };
+          } else {
+            const def = defs[h & 0x0F];
+            if (!def) throw new Error('définition manquante');
+            p = message(def, p, null);
+          }
+        }
+      } catch (e) {
+        tronque = true;
+      }
+      nbFichiers++;
+      if (tronque || fin + 2 > n) break;
+      off = fin + 2;
+    }
+    if (!nbFichiers) throw new Error("ce fichier FIT n'a pas pu être lu");
+
+    const points = [];
+    for (const r of enr) {
+      if (r.ts === null || r.ts === undefined) continue;
+      const lat = r.lat !== undefined && r.lon !== undefined ? r.lat * SEMI : null;
+      const ok = lat !== null && Math.abs(lat) <= 90 && Math.abs(r.lon * SEMI) <= 180;
+      const alt = r.ealt !== undefined ? r.ealt / 5 - 500 : (r.alt !== undefined ? r.alt / 5 - 500 : null);
+      points.push({
+        t: (r.ts + FIT_EPOCH) * 1000,
+        lat: ok ? lat : null, lon: ok ? r.lon * SEMI : null,
+        ele: alt !== null && alt > -500 && alt < 9000 ? alt : null,
+        fc: r.fc ?? null, cad: r.cad ?? null, pw: r.pw ?? null,
+        v: r.ev !== undefined ? r.ev / 1000 : (r.v !== undefined ? r.v / 1000 : (r.cv ?? null)),
+        d: r.dist !== undefined ? r.dist / 100 : (r.cd ?? null)
+      });
+    }
+    let s = null;
+    for (const x of sessions) if (!s || (x.chrono || x.ecoule || 0) > (s.chrono || s.ecoule || 0)) s = x;
+    const resume = {};
+    if (s) {
+      const k = (v, d) => (v === undefined ? null : v / d);
+      Object.assign(resume, {
+        debut: s.debut !== undefined ? (s.debut + FIT_EPOCH) * 1000 : null,
+        ecoule: k(s.ecoule, 1000), chrono: k(s.chrono, 1000), dist: k(s.dist, 100),
+        vMoy: k(s.evMoy ?? s.vMoy, 1000), vMax: k(s.evMax ?? s.vMax, 1000),
+        fcMoy: s.fcMoy || null, fcMax: s.fcMax || null, cadMoy: s.cadMoy || null,
+        pwMoy: s.pwMoy || null, pwMax: s.pwMax || null, dPlus: s.dPlus ?? null, dMoins: s.dMoins ?? null,
+        sport: s.sport ?? null, sousSport: s.sousSport ?? null
+      });
+    } else if (sport) {
+      Object.assign(resume, { sport: sport.sport ?? null, sousSport: sport.sousSport ?? null });
+    }
+    const fab = fichier && fichier.fabricant;
+    return {
+      format: 'FIT', points, resume, nom: '', type: '', tronque,
+      appareil: fab ? (FABRICANTS[fab] || '') : ''
+    };
+  }
+
+  /* ---------- GPX et TCX (XML) ---------- */
+  const nomLocal = (el) => el.localName || String(el.nodeName).split(':').pop();
+  function enfant(el, nom) {
+    if (!el) return null;
+    for (let c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 1 && nomLocal(c) === nom) return c;
+    return null;
+  }
+  function descendant(el, nom) {
+    if (!el) return null;
+    const l = el.getElementsByTagNameNS('*', nom);
+    return l && l.length ? l[0] : null;
+  }
+  const texte = (el) => (el ? String(el.textContent || '').trim() : '');
+  const nombre = (s) => { const v = parseFloat(s); return Number.isFinite(v) ? v : null; };
+  const horodatage = (s) => { const v = Date.parse(s); return Number.isFinite(v) ? v : null; };
+
+  function decoderGPX(doc) {
+    let liste = doc.getElementsByTagNameNS('*', 'trkpt');
+    if (!liste.length) liste = doc.getElementsByTagNameNS('*', 'rtept');
+    const points = [];
+    for (let i = 0; i < liste.length; i++) {
+      const el = liste[i];
+      const lat = nombre(el.getAttribute('lat')), lon = nombre(el.getAttribute('lon'));
+      if (lat === null || lon === null || Math.abs(lat) > 90 || Math.abs(lon) > 180) continue;
+      const ext = enfant(el, 'extensions');
+      let pw = nombre(texte(descendant(ext, 'power')));
+      if (pw === null) pw = nombre(texte(descendant(ext, 'PowerInWatts')));
+      points.push({
+        t: horodatage(texte(enfant(el, 'time'))), lat, lon,
+        ele: nombre(texte(enfant(el, 'ele'))),
+        fc: nombre(texte(descendant(ext, 'hr'))), cad: nombre(texte(descendant(ext, 'cad'))), pw,
+        v: nombre(texte(descendant(ext, 'speed'))), d: null
+      });
+    }
+    const trk = descendant(doc, 'trk') || descendant(doc, 'rte');
+    const meta = descendant(doc, 'metadata');
+    return {
+      format: 'GPX', points, resume: {},
+      nom: texte(enfant(trk, 'name')) || texte(enfant(meta, 'name')),
+      type: texte(enfant(trk, 'type')),
+      appareil: (doc.documentElement.getAttribute('creator') || '').slice(0, 60)
+    };
+  }
+
+  function decoderTCX(doc) {
+    const liste = doc.getElementsByTagNameNS('*', 'Trackpoint');
+    const points = [];
+    for (let i = 0; i < liste.length; i++) {
+      const el = liste[i];
+      const pos = enfant(el, 'Position');
+      const lat = nombre(texte(enfant(pos, 'LatitudeDegrees'))), lon = nombre(texte(enfant(pos, 'LongitudeDegrees')));
+      const ext = enfant(el, 'Extensions');
+      points.push({
+        t: horodatage(texte(enfant(el, 'Time'))),
+        lat: lat !== null && lon !== null ? lat : null, lon: lat !== null && lon !== null ? lon : null,
+        ele: nombre(texte(enfant(el, 'AltitudeMeters'))),
+        fc: nombre(texte(enfant(enfant(el, 'HeartRateBpm'), 'Value'))),
+        cad: nombre(texte(enfant(el, 'Cadence'))),
+        pw: nombre(texte(descendant(ext, 'Watts'))),
+        v: nombre(texte(descendant(ext, 'Speed'))),
+        d: nombre(texte(enfant(el, 'DistanceMeters')))
+      });
+    }
+    const act = descendant(doc, 'Activity');
+    const tours = doc.getElementsByTagNameNS('*', 'Lap');
+    let chrono = 0, dist = 0;
+    for (let i = 0; i < tours.length; i++) {
+      chrono += nombre(texte(enfant(tours[i], 'TotalTimeSeconds'))) || 0;
+      dist += nombre(texte(enfant(tours[i], 'DistanceMeters'))) || 0;
+    }
+    return {
+      format: 'TCX', points, resume: { chrono: chrono || null, dist: dist || null },
+      nom: texte(enfant(act, 'Notes')).slice(0, 80), type: act ? act.getAttribute('Sport') || '' : '',
+      appareil: texte(enfant(enfant(act, 'Creator'), 'Name')).slice(0, 60)
+    };
+  }
+
+  async function decompresser(u8) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('décompressez le fichier .gz avant de l\'importer');
+    const flux = new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(flux).arrayBuffer();
+  }
+
+  // lecture synchrone d'un fichier d'activité (archives) ; gunzip facultatif pour les .gz
+  function lireOctets(u8, Parser, gunzip) {
+    if (u8[0] === 0x1F && u8[1] === 0x8B) {
+      if (!gunzip) throw new Error('fichier compressé illisible ici');
+      u8 = gunzip(u8);
+    }
+    if (estFIT(u8)) return decoderFIT(u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength));
+    const txt = new TextDecoder('utf-8').decode(u8.subarray(0, Math.min(u8.length, 4096)));
+    const estGPX = /<gpx[\s>]/i.test(txt), estTCX = /<TrainingCenterDatabase/i.test(txt);
+    if (!estGPX && !estTCX) throw new Error('format non reconnu (FIT, GPX ou TCX attendu)');
+    const doc = new (Parser || DOMParser)().parseFromString(new TextDecoder('utf-8').decode(u8).replace(/^\uFEFF/, ''), 'application/xml');
+    if (doc.getElementsByTagName('parsererror').length) throw new Error('fichier XML abîmé');
+    return estGPX ? decoderGPX(doc) : decoderTCX(doc);
+  }
+
+  async function lireFichier(buf, Parser) {
+    let u8 = new Uint8Array(buf);
+    if (u8[0] === 0x1F && u8[1] === 0x8B) u8 = new Uint8Array(await decompresser(u8));
+    return lireOctets(u8, Parser, null);
+  }
+
+  /* ---------- Archives Strava : activities.csv ---------- */
+  function lireCSV(t) {
+    const lignes = [];
+    let ligne = [], champ = '', guil = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (guil) {
+        if (c === '"') { if (t[i + 1] === '"') { champ += '"'; i++; } else guil = false; } else champ += c;
+      } else if (c === '"') guil = true;
+      else if (c === ',') { ligne.push(champ); champ = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && t[i + 1] === '\n') i++;
+        ligne.push(champ); lignes.push(ligne); ligne = []; champ = '';
+      } else champ += c;
+    }
+    if (champ !== '' || ligne.length) { ligne.push(champ); lignes.push(ligne); }
+    return lignes;
+  }
+  const MOIS_EN = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+  function dateStrava(s) {
+    const m = /^([A-Za-z]{3})[a-z]*\.? (\d{1,2}), (\d{4}),? (\d{1,2}):(\d{2}):(\d{2})\s*(AM|PM)?/i.exec(String(s || '').trim());
+    if (m && MOIS_EN[m[1].toLowerCase()] !== undefined) {
+      let h = +m[4];
+      const ap = (m[7] || '').toUpperCase();
+      if (ap === 'PM' && h < 12) h += 12;
+      if (ap === 'AM' && h === 12) h = 0;
+      return Date.UTC(+m[3], MOIS_EN[m[1].toLowerCase()], +m[2], h, +m[5], +m[6]);
+    }
+    const v = Date.parse(s);
+    return Number.isFinite(v) ? v : null;
+  }
+  const baseFichier = (n) => String(n || '').split('/').pop().replace(/\.gz$/i, '').toLowerCase();
+  function indexStrava(texte) {
+    const l = lireCSV(String(texte).replace(/^\uFEFF/, ''));
+    if (l.length < 2) return null;
+    const tete = l[0].map((x) => x.trim());
+    const pos = (n, dernier) => (dernier ? tete.lastIndexOf(n) : tete.indexOf(n));
+    const iDate = pos('Activity Date'), iNom = pos('Activity Name'), iType = pos('Activity Type'), iFic = pos('Filename');
+    const iMvt = pos('Moving Time'), iEc = pos('Elapsed Time', true), iDist = pos('Distance', true), iDp = pos('Elevation Gain');
+    if (iDate < 0 || iType < 0) return null;
+    const parFichier = new Map(), sansFichier = [];
+    for (const r of l.slice(1)) {
+      if (r.length < 4) continue;
+      const mvt = nombre(r[iMvt]), ec = nombre(r[iEc]);
+      let dist = nombre(r[iDist]);
+      if (dist !== null && dist <= 500 && (mvt || ec || 0) >= 600) dist *= 1000;
+      const o = { debut: dateStrava(r[iDate]), nom: (r[iNom] || '').trim(), type: (r[iType] || '').trim(), mvt, ecoule: ec, dist, dplus: nombre(r[iDp]) };
+      const f = iFic >= 0 ? (r[iFic] || '').trim() : '';
+      if (f) parFichier.set(baseFichier(f), o); else sansFichier.push(o);
+    }
+    return { parFichier, sansFichier };
+  }
+  // undefined : inconnu · null : vélo sans précision · code : pratique · 'autre' : autre sport
+  function pratiqueStrava(type) {
+    const t = String(type || '').toLowerCase();
+    if (!t) return undefined;
+    if (/mountain/.test(t)) return 'vtt';
+    if (/gravel/.test(t)) return 'gravel';
+    if (/virtual/.test(t)) return 'ht';
+    if (/cyclo-?cross/.test(t)) return 'cx';
+    if (/ride|bike|velomobile|handcycle/.test(t)) return null;
+    return 'autre';
+  }
+  function estVelo(act) {
+    const r = act.resume || {};
+    if (r.sport !== undefined && r.sport !== null && r.sport !== 0) return r.sport === 2 || r.sport === 21;
+    return !/run|course|walk|hik|marche|swim|nata|ski|row/i.test(String(act.type || ''));
+  }
+
+  /* ---------- Calculs ---------- */
+  const R = 6371008.8;
+  function haversine(a, b) {
+    const f1 = a.lat * Math.PI / 180, f2 = b.lat * Math.PI / 180;
+    const df = f2 - f1, dl = (b.lon - a.lon) * Math.PI / 180;
+    const h = Math.sin(df / 2) ** 2 + Math.cos(f1) * Math.cos(f2) * Math.sin(dl / 2) ** 2;
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  const arr = (v, k) => Math.round(v * k) / k;
+
+  function pratiqueDe(act) {
+    const r = act.resume || {};
+    const gps = act.points.some((p) => p.lat !== null);
+    if (r.sport !== undefined && r.sport !== null) {
+      if (r.sport === 2 || r.sport === 21) {
+        const ss = r.sousSport;
+        if ([8, 9, 47].includes(ss)) return 'vtt';
+        if (ss === 11) return 'cx';
+        if ([5, 6, 58].includes(ss)) return 'ht';
+        if (ss === 46) return 'gravel';
+        if (ss === 7) return 'route';
+        return gps ? null : 'ht';
+      }
+      if (r.sport !== 0) return 'autre';
+    }
+    const t = String(act.type || '').toLowerCase();
+    if (/mountain|vtt|mtb/.test(t)) return 'vtt';
+    if (/cross/.test(t)) return 'cx';
+    if (/gravel/.test(t)) return 'gravel';
+    if (/virtual|indoor|trainer/.test(t)) return 'ht';
+    if (/road|route/.test(t)) return 'route';
+    if (/run|course|walk|hik|marche|swim/.test(t)) return 'autre';
+    return gps ? null : (act.points.length ? 'ht' : null);
+  }
+
+  function analyser(act) {
+    const r = act.resume || {};
+    let pts = act.points.slice();
+    const avecT = pts.filter((p) => p.t !== null).length;
+    const horaire = avecT >= 2 && avecT >= pts.length * 0.5;
+    if (horaire) {
+      pts = pts.filter((p) => p.t !== null).sort((a, b) => a.t - b.t);
+    }
+    const n = pts.length;
+    if (!n) throw new Error('aucun point dans ce fichier');
+    const nb = (cle) => pts.reduce((s, p) => s + (p[cle] !== null && p[cle] !== undefined ? 1 : 0), 0);
+    const gps = nb('lat') >= 2;
+
+    // distance cumulée
+    const D = new Float64Array(n);
+    if (nb('d') >= n * 0.8 && n > 1) {
+      let der = 0;
+      for (let i = 0; i < n; i++) { const v = pts[i].d; if (v !== null && v >= der) der = v; D[i] = der; }
+      const d0 = D[0];
+      for (let i = 0; i < n; i++) D[i] -= d0;
+    } else if (gps) {
+      let acc = 0, prec = null;
+      for (let i = 0; i < n; i++) {
+        const p = pts[i];
+        if (p.lat !== null) { if (prec) acc += haversine(prec, p); prec = p; }
+        D[i] = acc;
+      }
+    }
+
+    // vitesse lissée et temps en mouvement
+    const S = new Float64Array(n);
+    let mouvement = null, vMax = 0;
+    const T = horaire ? pts.map((p) => p.t) : null;
+    if (horaire) {
+      if (nb('v') >= n * 0.8) {
+        for (let i = 0; i < n; i++) {
+          const a = pts[Math.max(0, i - 1)].v ?? 0, b = pts[i].v ?? 0, c = pts[Math.min(n - 1, i + 1)].v ?? 0;
+          S[i] = Math.max(Math.min(a, b), Math.min(Math.max(a, b), c));
+        }
+      } else {
+        // fenêtre de ±5 s, élargie au point voisin (60 s au plus) pour les enregistrements espacés
+        for (let i = 0; i < n; i++) {
+          let a = i, b = i;
+          while (a > 0 && (T[i] - T[a - 1] <= 5000 || (a === i && T[i] - T[a - 1] <= 60000))) a--;
+          while (b < n - 1 && (T[b + 1] - T[i] <= 5000 || (b === i && T[b + 1] - T[i] <= 60000))) b++;
+          const dt = (T[b] - T[a]) / 1000;
+          S[i] = dt >= 1 ? (D[b] - D[a]) / dt : 0;
+        }
+      }
+      mouvement = 0;
+      for (let i = 1; i < n; i++) {
+        const dt = (T[i] - T[i - 1]) / 1000;
+        if (dt <= 0) continue;
+        const v = dt <= 30 ? (S[i] + S[i - 1]) / 2 : (D[i] - D[i - 1]) / dt;
+        if (v >= 0.8) mouvement += dt;
+      }
+      for (let i = 0; i < n; i++) if (S[i] < 33 && S[i] > vMax) vMax = S[i];
+    }
+
+    // altitude lissée, dénivelés
+    let E = null, plus = null, moins = null, altMin = null, altMax = null;
+    if (nb('ele') >= n * 0.5) {
+      const brut = new Float64Array(n);
+      let der = null;
+      for (let i = 0; i < n; i++) { const e = pts[i].ele; if (e !== null) der = e; brut[i] = der ?? NaN; }
+      const premier = brut.find((x) => !Number.isNaN(x));
+      for (let i = 0; i < n && Number.isNaN(brut[i]); i++) brut[i] = premier;
+      // lissage sur ±5 s (ou ±3 points sans horodatage), puis seuil de 1,5 m
+      E = new Float64Array(n);
+      let a = 0, b = -1, somme = 0;
+      for (let i = 0; i < n; i++) {
+        const dedans = (j) => (horaire ? Math.abs(T[j] - T[i]) <= 5000 : Math.abs(j - i) <= 3);
+        while (b + 1 < n && dedans(b + 1)) somme += brut[++b];
+        while (a < i && !dedans(a)) somme -= brut[a++];
+        E[i] = somme / (b - a + 1);
+      }
+      plus = 0; moins = 0;
+      let ref = E[0];
+      altMin = E[0]; altMax = E[0];
+      for (let i = 1; i < n; i++) {
+        const e = E[i];
+        if (e < altMin) altMin = e;
+        if (e > altMax) altMax = e;
+        if (e - ref >= 1.5) { plus += e - ref; ref = e; } else if (ref - e >= 1.5) { moins += ref - e; ref = e; }
+      }
+    }
+
+    // moyennes pondérées par le temps
+    const moyenne = (cle, sansZero) => {
+      let s = 0, w = 0, max = null;
+      for (let i = 0; i < n; i++) {
+        const v = pts[i][cle];
+        if (v === null || v === undefined || (sansZero && v <= 0)) continue;
+        const dt = horaire && i + 1 < n ? Math.min(5, Math.max(0, (T[i + 1] - T[i]) / 1000)) : 1;
+        s += v * (dt || 1); w += dt || 1;
+        if (max === null || v > max) max = v;
+      }
+      return w ? { moy: s / w, max } : { moy: null, max: null };
+    };
+    const fc = moyenne('fc', true), cad = moyenne('cad', true), pw = moyenne('pw', false);
+
+    const ecoule = horaire ? (T[n - 1] - T[0]) / 1000 : null;
+    const distance = r.dist ?? (D[n - 1] > 0 ? D[n - 1] : null);
+    const enMvt = mouvement !== null && mouvement > 0 ? mouvement : (r.chrono ?? null);
+    const res = {
+      debut: r.debut ?? (horaire ? T[0] : null),
+      dureeTotale: r.ecoule ?? ecoule,
+      dureeMouvement: enMvt,
+      distance,
+      denivPos: r.dPlus ?? (plus !== null ? Math.round(plus) : null),
+      denivNeg: r.dMoins ?? (moins !== null ? Math.round(moins) : null),
+      vitMax: vMax > 0 ? vMax : (r.vMax || null),
+      fcMoy: r.fcMoy ?? (fc.moy !== null ? Math.round(fc.moy) : null),
+      fcMax: r.fcMax ?? fc.max,
+      cadMoy: r.cadMoy ?? (cad.moy !== null ? Math.round(cad.moy) : null),
+      puisMoy: r.pwMoy ?? (pw.max ? Math.round(pw.moy) : null),
+      puisMax: r.pwMax ?? (pw.max || null),
+      altMin: altMin !== null ? Math.round(altMin) : null,
+      altMax: altMax !== null ? Math.round(altMax) : null,
+      gps,
+      pratique: pratiqueDe(act)
+    };
+    if (res.dureeTotale !== null && res.dureeMouvement !== null && res.dureeMouvement > res.dureeTotale) res.dureeMouvement = res.dureeTotale;
+    res.vitMoy = res.distance && res.dureeMouvement ? res.distance / res.dureeMouvement : null;
+
+    // trace compacte (1 500 points au plus)
+    const pas = Math.max(1, Math.ceil(n / 1500));
+    const idx = [];
+    for (let i = 0; i < n; i += pas) idx.push(i);
+    if (idx[idx.length - 1] !== n - 1) idx.push(n - 1);
+    const trace = { n: idx.length, d: idx.map((i) => Math.round(D[i])) };
+    if (gps) {
+      trace.lat = idx.map((i) => (pts[i].lat === null ? null : arr(pts[i].lat, 1e5)));
+      trace.lon = idx.map((i) => (pts[i].lon === null ? null : arr(pts[i].lon, 1e5)));
+    }
+    if (E) trace.ele = idx.map((i) => arr(E[i], 10));
+    if (horaire) {
+      trace.t = idx.map((i) => Math.round((T[i] - T[0]) / 1000));
+      if (vMax > 0) trace.v = idx.map((i) => arr(S[i] * 3.6, 10));
+    }
+    if (fc.max) trace.fc = idx.map((i) => pts[i].fc || null);
+    if (pw.max) trace.pw = idx.map((i) => pts[i].pw ?? null);
+    res.trace = trace.n >= 2 ? trace : null;
+    return res;
+  }
+
+  return { lireFichier, lireOctets, analyser, decoderFIT, haversine, pratiqueDe, lireCSV, dateStrava, baseFichier, indexStrava, pratiqueStrava, estVelo };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = Moteur;
+
+/* ======================= Outils ======================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+const JOUR = 86400000;
+const somme = (l, f) => l.reduce((s, x) => s + (f(x) || 0), 0);
+const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
+const normaliser = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const entier = (v) => { const n = parseInt(String(v).trim(), 10); return Number.isFinite(n) ? n : null; };
+const slug = (s) => normaliser(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const decimal = (v) => { const n = parseFloat(String(v).trim().replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? n : null; };
+
+const PRATIQUES = [['vtt', 'VTT'], ['cx', 'Cyclo-cross'], ['route', 'Route'], ['gravel', 'Gravel'], ['ht', 'Home trainer'], ['autre', 'Autre']];
+const PRAT = Object.fromEntries(PRATIQUES);
+const OBJECTIFS = [['endurance', 'Endurance'], ['technique', 'Technique et maniabilité'], ['intensite', 'Fractionné, intensité'], ['groupe', 'Sortie de groupe'], ['recon', 'Reconnaissance de parcours'], ['course', 'Compétition'], ['recup', 'Récupération']];
+const OBJ = Object.fromEntries(OBJECTIFS);
+const RPE = ['', 'Très facile', 'Facile', 'Modéré', 'Un peu dur', 'Dur', 'Dur', 'Très dur', 'Très dur', 'Presque maximal', 'Maximal'];
+const RESSENTI = ['', 'Épuisé', 'Fatigué', 'Correct', 'Bien', 'Au top'];
+const COULEURS = ['#25B38E', '#9477DD', '#E36654', '#2D95D3', '#D0901E', '#DB509C'];
+const NOMS_COULEURS = ['Menthe', 'Violet', 'Corail', 'Ciel', 'Ambre', 'Magenta'];
+const GRIS = '#8B8FB5', EQUIPE = '#C8B6F2';
+const PERIODES = [['4s', '4 dernières semaines'], ['3m', '3 derniers mois'], ['saison', 'Saison en cours'], ['12m', '12 derniers mois'], ['tout', 'Tout l\'historique']];
+
+const nf0 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const dfCourt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
+const dfCourtAn = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+const dfJour = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+const dfLong = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const dfMois = new Intl.DateTimeFormat('fr-FR', { month: 'short' });
+const dfMoisAn = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
+const dfHeure = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' });
+const pl0 = (x, s, p) => `${nf0.format(x)} ${x > 1 ? p : s}`;
+
+function fDuree(s) {
+  if (s === null || s === undefined || !Number.isFinite(s)) return '—';
+  const m = Math.round(s / 60);
+  if (m < 60) return m + ' min';
+  const h = Math.floor(m / 60), r = m % 60;
+  return h + ' h' + (r ? ' ' + String(r).padStart(2, '0') : '');
+}
+const fKm = (m) => (m === null || m === undefined ? '—' : (m >= 100000 ? nf0 : nf1).format(m / 1000) + ' km');
+const fM = (m) => (m === null || m === undefined ? '—' : nf0.format(m) + ' m');
+const fKmh = (v) => (v ? nf1.format(v * 3.6) + ' km/h' : '—');
+const fPct = (x) => (x > 0.5 ? '+' : x < -0.5 ? '−' : '') + nf0.format(Math.abs(x)) + ' %';
+const fJourCourt = (t) => cap((new Date(t).getFullYear() === new Date().getFullYear() ? dfJour : dfCourtAn).format(t));
+
+const debutJour = (t) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+const lundi = (t) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)).getTime(); };
+const plusJours = (t, n) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n).getTime(); };
+const debutMois = (t) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), 1).getTime(); };
+const plusMois = (t, n) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth() + n, 1).getTime(); };
+const debutSaison = (t) => { const d = new Date(t); return new Date(d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1, 8, 1).getTime(); };
+const isoLocal = (t) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+/* séances et fiches : définitions communes */
+const DISCIPLINES = [['vtt', 'VTT'], ['cx', 'Cyclo-cross'], ['route', 'Route'], ['gravel', 'Gravel']];
+const DISC = Object.fromEntries(DISCIPLINES);
+const dateISO = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : null; };
+const fDateISO = (s) => { const t = dateISO(s); return t === null ? '' : cap(dfJour.format(t)); };
+const duree = (s) => s.dureeMouvement ?? s.dureeTotale ?? 0;
+const charge = (s) => (s.rpe && duree(s) ? Math.round((duree(s) / 60) * s.rpe) : 0);
+const TITRES = { vtt: 'Sortie VTT', cx: 'Séance de cyclo-cross', route: 'Sortie route', gravel: 'Sortie gravel', ht: 'Séance de home trainer', autre: 'Séance' };
+const titreSeance = (s) => s.titre || TITRES[s.pratique] || 'Séance';
+
+/* ======================= Bilans et plans : types et validation ======================= */
+const TYPES_IA = {
+  semaine: { lib: 'Bilan de la semaine', tier: 'default' },
+  plan4: { lib: 'Plan des 4 semaines', tier: 'complex' },
+  saison: { lib: 'Plan de saison', tier: 'complex' },
+  annuel: { lib: 'Bilan annuel', tier: 'complex' }
+};
+const txIA = (v, n = 600) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : typeof v === 'number' ? String(v) : '');
+const listeIA = (v, n = 8, m = 320) => (Array.isArray(v) ? v.map((x) => txIA(x, m)).filter(Boolean).slice(0, n) : []);
+const dateIA = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.trim()) ? v.trim() : '');
+const borneIA = (v, a, b) => { const n = Math.round(Number(v)); return Number.isFinite(n) && v !== null && v !== '' ? Math.max(a, Math.min(b, n)) : null; };
+function nettoyerIA(type, o) {
+  if (!o || typeof o !== 'object') throw new SyntaxError('json');
+  let c;
+  if (type === 'semaine' || type === 'annuel') {
+    c = { titre: txIA(o.titre, 140), resume: txIA(o.resume, 1200), message: txIA(o.message, 400) };
+    if (type === 'semaine') Object.assign(c, { points_forts: listeIA(o.points_forts), vigilance: listeIA(o.vigilance), conseils: listeIA(o.conseils) });
+    else Object.assign(c, { faits_marquants: listeIA(o.faits_marquants), progres: listeIA(o.progres), axes: listeIA(o.axes), objectifs: listeIA(o.objectifs) });
+    if (!c.resume) throw new Error('vide');
+  } else if (type === 'plan4') {
+    c = {
+      titre: txIA(o.titre, 140), intention: txIA(o.intention, 800), conseils: listeIA(o.conseils),
+      semaines: (Array.isArray(o.semaines) ? o.semaines : []).slice(0, 6).map((w) => ({
+        debut: dateIA(w && w.debut), theme: txIA(w && w.theme, 200),
+        seances: (Array.isArray(w && w.seances) ? w.seances : []).slice(0, 8).map((x) => ({
+          date: dateIA(x && x.date), titre: txIA(x && x.titre, 140), pratique: txIA(x && x.pratique, 30), duree_min: borneIA(x && x.duree_min, 0, 600),
+          intensite: borneIA(x && x.intensite, 1, 10), contenu: txIA(x && x.contenu, 900), consigne: txIA(x && x.consigne, 400)
+        })).filter((x) => x.titre || x.contenu)
+      }))
+    };
+    if (!c.semaines.some((w) => w.seances.length)) throw new Error('vide');
+  } else {
+    c = {
+      titre: txIA(o.titre, 140), objectif: txIA(o.objectif, 600), conseils: listeIA(o.conseils),
+      blocs: (Array.isArray(o.blocs) ? o.blocs : []).slice(0, 8).map((b) => ({ nom: txIA(b && b.nom, 120), debut: dateIA(b && b.debut), fin: dateIA(b && b.fin), focus: txIA(b && b.focus, 500), volume: txIA(b && b.volume, 200), seances_types: listeIA(b && b.seances_types, 6, 200) })).filter((b) => b.nom || b.focus),
+      courses: (Array.isArray(o.courses) ? o.courses : []).slice(0, 15).map((k) => ({ date: dateIA(k && k.date), nom: txIA(k && k.nom, 120), preparation: txIA(k && k.preparation, 500) })).filter((k) => k.nom || k.preparation)
+    };
+    if (!c.blocs.length) throw new Error('vide');
+  }
+  return c;
+}
+
+/* ======================= Archives .zip Strava et Garmin, séances importées ======================= */
+function periodesArchive() {
+  const now = Date.now(), demain = plusJours(debutJour(now), 1), y0 = new Date(debutSaison(now)).getFullYear(), a0 = new Date(now).getFullYear();
+  return [
+    ['12m', '12 derniers mois', plusJours(debutJour(now), -365), demain],
+    ['s' + y0, `Saison en cours (${y0}-${y0 + 1})`, new Date(y0, 8, 1).getTime(), demain],
+    ['s' + (y0 - 1), `Saison ${y0 - 1}-${y0}`, new Date(y0 - 1, 8, 1).getTime(), new Date(y0, 8, 1).getTime()],
+    ['a' + a0, `Année ${a0}`, new Date(a0, 0, 1).getTime(), demain],
+    ['a' + (a0 - 1), `Année ${a0 - 1}`, new Date(a0 - 1, 0, 1).getTime(), new Date(a0, 0, 1).getTime()],
+    ['tout', 'Tout l\'historique', 0, demain]
+  ];
+}
+
+// Lecture d'un .zip par son répertoire central : seuls les fichiers utiles sont lus et décompressés.
+const octets = async (blob, a, b) => new Uint8Array(await blob.slice(a, b).arrayBuffer());
+async function entreesZip(blob) {
+  const n0 = Math.min(blob.size, 65557 + 20);
+  const q = await octets(blob, blob.size - n0, blob.size), dq = new DataView(q.buffer);
+  let p = -1;
+  for (let i = q.length - 22; i >= 0; i--) if (dq.getUint32(i, true) === 0x06054b50) { p = i; break; }
+  if (p < 0) throw new Error('zip');
+  let taille = dq.getUint32(p + 12, true), debut = dq.getUint32(p + 16, true);
+  if (p >= 20 && dq.getUint32(p - 20, true) === 0x07064b50) {
+    const o = Number(dq.getBigUint64(p - 12, true)), z = new DataView((await octets(blob, o, o + 56)).buffer);
+    if (z.byteLength >= 56 && z.getUint32(0, true) === 0x06064b50) { taille = Number(z.getBigUint64(40, true)); debut = Number(z.getBigUint64(48, true)); }
+  }
+  const cd = await octets(blob, debut, debut + taille), c = new DataView(cd.buffer), dec = new TextDecoder('utf-8'), res = [];
+  for (let i = 0; i + 46 <= cd.length && c.getUint32(i, true) === 0x02014b50;) {
+    const ln = c.getUint16(i + 28, true), le = c.getUint16(i + 30, true), lc = c.getUint16(i + 32, true);
+    const e = { nom: dec.decode(cd.subarray(i + 46, i + 46 + ln)), methode: c.getUint16(i + 10, true), chiffre: !!(c.getUint16(i + 8, true) & 1),
+      comp: c.getUint32(i + 20, true), taille: c.getUint32(i + 24, true), off: c.getUint32(i + 42, true) };
+    for (let j = i + 46 + ln, f = j + le; j + 4 <= f; j += 4 + c.getUint16(j + 2, true)) {
+      if (c.getUint16(j, true) !== 1) continue;
+      let k = j + 4;
+      for (const cle of ['taille', 'comp', 'off']) if (e[cle] === 0xFFFFFFFF && k + 8 <= f) { e[cle] = Number(c.getBigUint64(k, true)); k += 8; }
+    }
+    res.push(e);
+    i += 46 + ln + le + lc;
+  }
+  return res;
+}
+async function contenuZip(blob, e) {
+  if (e.chiffre || (e.methode !== 0 && e.methode !== 8)) throw new Error('méthode');
+  const h = await octets(blob, e.off, e.off + 30), dh = new DataView(h.buffer);
+  if (h.length < 30 || dh.getUint32(0, true) !== 0x04034b50) throw new Error('entrée');
+  const d = e.off + 30 + dh.getUint16(26, true) + dh.getUint16(28, true), brut = blob.slice(d, d + e.comp);
+  return e.methode === 0 ? brut : new Response(brut.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();
+}
+function alleger(trace, max) {
+  if (!trace || trace.n <= max) return trace;
+  const pas = (trace.n - 1) / (max - 1), idx = Array.from({ length: max }, (_, i) => Math.round(i * pas)), t = { n: max };
+  for (const [k, v] of Object.entries(trace)) if (Array.isArray(v)) t[k] = idx.map((i) => v[i]);
+  return t;
+}
+
+async function lireArchive(fichier, { debut, fin, autres, existants }, maj, signal) {
+  try { new DecompressionStream('deflate-raw'); } catch (e) { throw new Error('navigateur'); }
+  const b = { fichiers: 0, total: 0, autresSports: 0, horsPeriode: 0, doublons: 0, illisibles: 0, sansDonnees: 0, items: [] };
+  const aLire = [];
+  let csv = null;
+  const stop = () => { if (signal.aborted) throw new DOMException('annulé', 'AbortError'); };
+  const explorer = async (blob, profondeur) => {
+    for (const e of await entreesZip(blob)) {
+      stop();
+      const n = e.nom;
+      if (n.endsWith('/') || /(^|\/)__MACOSX\//i.test(n)) continue;
+      if (/\.(fit|gpx|tcx)(\.gz)?$/i.test(n)) aLire.push({ blob, e });
+      else if (!csv && /(^|\/)activities\.csv$/i.test(n)) { try { csv = new TextDecoder('utf-8').decode(await (await contenuZip(blob, e)).arrayBuffer()); } catch (x) { csv = null; } }
+      else if (profondeur < 2 && /\.zip$/i.test(n)) { maj(null, b); try { await explorer(await contenuZip(blob, e), profondeur + 1); } catch (x) { if (x && x.name === 'AbortError') throw x; b.illisibles++; } }
+    }
+  };
+  await explorer(fichier, 0);
+  const idx = csv ? Moteur.indexStrava(csv) : null;
+  b.total = aLire.length;
+  const dansPeriode = (t) => t >= debut && t < fin;
+  let pause = performance.now();
+  for (let i = 0; i < aLire.length; i++) {
+    stop();
+    const { blob, e } = aLire[i], base = Moteur.baseFichier(e.nom), m = idx ? idx.parFichier.get(base) : null, pS = m ? Moteur.pratiqueStrava(m.type) : undefined;
+    b.fichiers++;
+    if (m && m.debut && !dansPeriode(m.debut)) b.horsPeriode++;
+    else if (pS === 'autre' && !autres) b.autresSports++;
+    else {
+      let act = null;
+      try { act = await Moteur.lireFichier(await (await contenuZip(blob, e)).arrayBuffer()); } catch (x) { b.illisibles++; }
+      if (act && !act.points.length) b.sansDonnees++;
+      else if (act && pS === undefined && !autres && !Moteur.estVelo(act)) b.autresSports++;
+      else if (act) {
+        const p0 = act.points.find((p) => p.t !== null), t0 = (act.resume && act.resume.debut) || (p0 ? p0.t : null);
+        let res = null;
+        if (t0 !== null && !dansPeriode(t0)) b.horsPeriode++;
+        else { try { res = Moteur.analyser(act); } catch (x) { b.sansDonnees++; } }
+        if (res && (!res.debut || !dansPeriode(res.debut))) { b.horsPeriode++; res = null; }
+        if (res) {
+          res.trace = alleger(res.trace, 900);
+          const info = { format: act.format, nom: m && m.nom ? m.nom : act.nom, appareil: act.appareil || (m ? 'Strava' : '') };
+          b.items.push({ nom: e.nom.split('/').pop(), res, act: info, pratique: pS === 'autre' ? 'autre' : pS || res.pratique || null });
+        }
+      }
+    }
+    if (performance.now() - pause > 50) { maj((i + 1) / aLire.length, b); await new Promise((r) => setTimeout(r, 0)); pause = performance.now(); }
+  }
+  if (idx) {
+    for (const m of idx.sansFichier) {
+      const p = Moteur.pratiqueStrava(m.type);
+      if (!m.debut || (p === 'autre' && !autres)) continue;
+      if (!dansPeriode(m.debut)) { b.horsPeriode++; continue; }
+      b.items.push({ nom: 'activities.csv', act: { format: 'manuel', nom: m.nom, appareil: 'Strava' }, pratique: p === 'autre' ? 'autre' : p || null,
+        res: { debut: m.debut, dureeTotale: m.ecoule, dureeMouvement: m.mvt, distance: m.dist, denivPos: m.dplus, vitMoy: m.dist && m.mvt ? m.dist / m.mvt : null, trace: null } });
+    }
+  }
+  const vus = [];
+  b.items.sort((x, y) => x.res.debut - y.res.debut);
+  b.aImporter = b.items.filter((it) => {
+    const t = it.res.debut, dup = existants.some((x) => Math.abs(x - t) < 120000) || vus.some((x) => Math.abs(x - t) < 120000);
+    vus.push(t);
+    if (dup) b.doublons++;
+    return !dup;
+  });
+  return b;
+}
+function seanceImportee(x, rid, pratique, act, fichier) {
+  const now = Date.now();
+  return {
+    id: uid(), riderId: rid, debut: x.debut, pratique, objectif: null, titre: String(act.nom || '').slice(0, 80),
+    dureeTotale: x.dureeTotale ?? null, dureeMouvement: x.dureeMouvement ?? null, distance: x.distance !== null && x.distance !== undefined ? Math.round(x.distance) : null,
+    denivPos: x.denivPos ?? null, denivNeg: x.denivNeg ?? null, vitMoy: x.vitMoy ?? null, vitMax: x.vitMax ?? null, fcMoy: x.fcMoy ?? null, fcMax: x.fcMax ?? null, cadMoy: x.cadMoy ?? null,
+    puisMoy: x.puisMoy ?? null, puisMax: x.puisMax ?? null, altMin: x.altMin ?? null, altMax: x.altMax ?? null, rpe: null, ressenti: null, lieu: '', notes: '',
+    source: { type: act.format || 'manuel', fichier: String(fichier || '').slice(0, 120), appareil: act.appareil || '' }, aTrace: !!x.trace, creeLe: now, majLe: now
+  };
+}
+
+/* ======================= Validation des données reçues (sauvegardes, fichiers échangés) ======================= */
+const nombreOuNul = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+const texteCourt = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+const CHAMPS_SEANCE = ['dureeTotale', 'dureeMouvement', 'distance', 'denivPos', 'denivNeg', 'vitMoy', 'vitMax', 'fcMoy', 'fcMax', 'cadMoy', 'puisMoy', 'puisMax', 'altMin', 'altMax'];
+function nettoyerSeance(s) {
+  if (!s || typeof s.id !== 'string' || !nombreOuNul(s.debut)) return null;
+  const o = { id: s.id.slice(0, 40), riderId: typeof s.riderId === 'string' ? s.riderId.slice(0, 40) : null, debut: s.debut, pratique: PRAT[s.pratique] ? s.pratique : 'autre', objectif: OBJ[s.objectif] ? s.objectif : null };
+  for (const k of CHAMPS_SEANCE) o[k] = nombreOuNul(s[k]);
+  o.rpe = Number.isInteger(s.rpe) && s.rpe >= 1 && s.rpe <= 10 ? s.rpe : null;
+  o.ressenti = Number.isInteger(s.ressenti) && s.ressenti >= 1 && s.ressenti <= 5 ? s.ressenti : null;
+  o.titre = texteCourt(s.titre, 80); o.lieu = texteCourt(s.lieu, 80); o.notes = texteCourt(s.notes, 2000);
+  const src = s.source && typeof s.source === 'object' ? s.source : {};
+  o.source = { type: texteCourt(src.type, 10) || 'manuel', fichier: texteCourt(src.fichier, 120), appareil: texteCourt(src.appareil, 60) };
+  o.aTrace = !!s.aTrace; o.demo = !!s.demo; o.creeLe = nombreOuNul(s.creeLe) || Date.now(); o.majLe = nombreOuNul(s.majLe) || Date.now();
+  if (nombreOuNul(s.envoyeLe)) o.envoyeLe = s.envoyeLe;
+  return o;
+}
+function nettoyerTrace(t) {
+  if (!t || typeof t.id !== 'string' || !Number.isInteger(t.n) || t.n < 2 || t.n > 5000 || !Array.isArray(t.d) || t.d.length !== t.n) return null;
+  const o = { id: t.id.slice(0, 40), n: t.n };
+  for (const k of ['d', 'lat', 'lon', 'ele', 't', 'v', 'fc', 'pw']) if (Array.isArray(t[k]) && t[k].length === t.n) o[k] = t[k].map(nombreOuNul);
+  return o;
+}
+// séances et traces validées ensemble : aTrace suit les traces réellement présentes
+function nettoyerSeances(seances, traces) {
+  const ss = (Array.isArray(seances) ? seances : []).map(nettoyerSeance).filter(Boolean);
+  const sids = new Set(ss.map((s) => s.id));
+  const tt = (Array.isArray(traces) ? traces : []).map(nettoyerTrace).filter((t) => t && sids.has(t.id));
+  const avecTrace = new Set(tt.map((t) => t.id));
+  for (const s of ss) s.aTrace = avecTrace.has(s.id);
+  return { seances: ss, traces: tt };
+}
+function nettoyerAnalyse(a) {
+  if (!a || typeof a.id !== 'string' || !TYPES_IA[a.type]) return null;
+  try {
+    const p = a.periode && typeof a.periode === 'object' ? a.periode : {};
+    const ch = a.chiffres && typeof a.chiffres === 'object' ? Object.fromEntries(['seances', 'temps', 'distance', 'dplus', 'charge', 'ressenti'].map((k) => [k, nombreOuNul(a.chiffres[k]) ?? 0])) : null;
+    return { id: a.id.slice(0, 40), riderId: typeof a.riderId === 'string' ? a.riderId.slice(0, 40) : null, type: a.type, creeLe: nombreOuNul(a.creeLe) || Date.now(), demo: !!a.demo,
+      periode: { lib: texteCourt(p.lib, 80), debut: nombreOuNul(p.debut), fin: nombreOuNul(p.fin) }, chiffres: ch, contenu: nettoyerIA(a.type, a.contenu) };
+  } catch (e) { return null; }
+}
+
+/* ======================= Mon espace rider : stockage de l'appareil ======================= */
+const Stock = (() => {
+  let db = null;
+  const mem = { seances: new Map(), traces: new Map(), meta: new Map() };
+  const cle = (store, o) => (store === 'meta' ? o.cle : o.id);
+  function ouvrir() {
+    return new Promise((res) => {
+      let fini = false;
+      const fin = (v) => { if (!fini) { fini = true; res(v); } };
+      try {
+        const r = indexedDB.open('team-x-riders-espace-rider', 1);
+        r.onupgradeneeded = () => {
+          const d = r.result;
+          for (const s of ['seances', 'traces']) if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath: 'id' });
+          if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta', { keyPath: 'cle' });
+        };
+        r.onsuccess = () => {
+          if (fini) { r.result.close(); return; }
+          db = r.result;
+          db.onversionchange = () => db.close();
+          fin(true);
+        };
+        r.onerror = () => fin(false);
+        r.onblocked = () => fin(false);
+        setTimeout(() => fin(false), 5000);
+      } catch (e) { fin(false); }
+    });
+  }
+  function tx(store, mode, fn) {
+    return new Promise((res, rej) => {
+      try {
+        const t = db.transaction(store, mode);
+        const req = fn(t.objectStore(store));
+        t.oncomplete = () => res(req ? req.result : undefined);
+        t.onerror = () => rej(t.error);
+        t.onabort = () => rej(t.error || new Error('transaction interrompue'));
+      } catch (e) { rej(e); }
+    });
+  }
+  return {
+    ouvrir,
+    get actif() { return !!db; },
+    async tout(store) { return db ? tx(store, 'readonly', (s) => s.getAll()) : [...mem[store].values()]; },
+    async lire(store, id) { const v = db ? await tx(store, 'readonly', (s) => s.get(id)) : mem[store].get(id); return v ?? null; },
+    async ecrire(store, objs) {
+      objs = [].concat(objs);
+      if (!objs.length) return;
+      if (!db) { for (const o of objs) mem[store].set(cle(store, o), o); return; }
+      await tx(store, 'readwrite', (s) => { for (const o of objs) s.put(o); });
+    },
+    async suppr(store, ids) {
+      ids = [].concat(ids);
+      if (!ids.length) return;
+      if (!db) { for (const i of ids) mem[store].delete(i); return; }
+      await tx(store, 'readwrite', (s) => { for (const i of ids) s.delete(i); });
+    },
+    async vider(store) { if (!db) { mem[store].clear(); return; } await tx(store, 'readwrite', (s) => s.clear()); }
+  };
+})();
+
+/* ======================= État ======================= */
+const etat = {
+  vue: 'plan', identite: null, analyses: [], seances: [], traces: new Map(), meta: {},
+  dl: null, persiste: null, journalMax: 30, filtreNoter: false, modeImport: 'fichiers', envoi: null
+};
+const incomplet = (s) => !s.rpe || !duree(s);
+const aEnvoyer = (s) => !s.envoyeLe || s.majLe > s.envoyeLe;
+const couleurMoi = () => (etat.identite && Number.isInteger(etat.identite.couleur) && etat.identite.couleur < COULEURS.length ? COULEURS[etat.identite.couleur] : '#4FE0B4');
+const trierSeances = () => etat.seances.sort((a, b) => b.debut - a.debut);
+const dernierPlan = (type) => etat.analyses.filter((a) => a.type === type).sort((a, b) => b.creeLe - a.creeLe)[0] || null;
+async function ecrireSur(store, objs) {
+  try { await Stock.ecrire(store, objs); return true; } catch (e) {
+    toast((e && e.name === 'QuotaExceededError' ? 'Plus de place sur cet appareil' : 'Enregistrement impossible') + ' : télécharge une sauvegarde depuis Réglages.');
+    return false;
+  }
+}
+async function ecrireMeta(cle, valeur) {
+  etat.meta[cle] = valeur;
+  try { await Stock.ecrire('meta', { cle, valeur }); } catch (e) { /* sans gravité */ }
+}
+async function chargerTrace(id) {
+  if (etat.traces.has(id)) return etat.traces.get(id);
+  let t = null;
+  try { t = await Stock.lire('traces', id); } catch (e) { t = null; }
+  if (t) { etat.traces.set(id, t); if (etat.traces.size > 60) etat.traces.delete(etat.traces.keys().next().value); }
+  return t;
+}
+async function recharger() {
+  try {
+    etat.seances = await Stock.tout('seances');
+    for (const m of await Stock.tout('meta')) etat.meta[m.cle] = m.valeur;
+  } catch (e) { etat.seances = []; }
+  etat.identite = nettoyerIdentite(etat.meta.identite);
+  etat.analyses = (Array.isArray(etat.meta.analyses) ? etat.meta.analyses : []).map(nettoyerAnalyse).filter(Boolean);
+  etat.traces.clear();
+  trierSeances();
+}
+function nettoyerIdentite(i) {
+  if (!i || typeof i !== 'object' || typeof i.prenom !== 'string' || !i.prenom.trim()) return null;
+  return {
+    prenom: i.prenom.trim().replace(/\s+/g, ' ').slice(0, 40), riderId: typeof i.riderId === 'string' ? i.riderId.slice(0, 40) : null,
+    categorie: texteCourt(i.categorie, 40), couleur: Number.isInteger(i.couleur) && i.couleur >= 0 && i.couleur < COULEURS.length ? i.couleur : null,
+    pratique: PRAT[i.pratique] ? i.pratique : 'vtt', disciplines: Array.isArray(i.disciplines) ? i.disciplines.filter((x) => DISC[x]) : [],
+    jours: Array.isArray(i.jours) ? [...new Set(i.jours.filter((j) => Number.isInteger(j) && j >= 0 && j <= 6))] : [],
+    dureeMax: Number.isInteger(i.dureeMax) && i.dureeMax >= 15 && i.dureeMax <= 600 ? i.dureeMax : null,
+    courses: (Array.isArray(i.courses) ? i.courses : []).filter((k) => k && /^\d{4}-\d{2}-\d{2}$/.test(k.date)).slice(0, 40)
+      .map((k) => ({ date: k.date, nom: texteCourt(k.nom, 80), discipline: DISC[k.discipline] ? k.discipline : 'vtt', priorite: ['A', 'B', 'C'].includes(k.priorite) ? k.priorite : 'B' })),
+    fichierLe: nombreOuNul(i.fichierLe)
+  };
+}
+async function enregistrerIdentite(i) {
+  etat.identite = i;
+  await ecrireMeta('identite', i);
+}
+async function enregistrerAnalyses(l) {
+  etat.analyses = l;
+  await ecrireMeta('analyses', l);
+}
+
+/* ======================= Affichage ======================= */
+function rendre() {
+  const id = etat.identite, vue = id ? etat.vue : 'accueil';
+  for (const v of ['accueil', 'plan', 'sorties', 'envoyer', 'reglages']) $('#vue-' + v).hidden = v !== vue;
+  $('#onglets').hidden = !id;
+  $$('#onglets a').forEach((a) => { if (a.dataset.vue === vue) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('#moi').hidden = !id;
+  if (id) {
+    $('#moi-nom').textContent = id.prenom;
+    $('#moi-cat').textContent = id.categorie || (id.riderId ? 'Team X-Riders' : 'Pas encore relié au club');
+    $('#moi-pastille').style.setProperty('--c', couleurMoi());
+  }
+  const n = etat.seances.filter(aEnvoyer).length;
+  $('#compte-envoi').hidden = !n;
+  $('#compte-envoi').textContent = n;
+  rendreBandeaux();
+  if (vue === 'plan') rendrePlan();
+  else if (vue === 'sorties') rendreSorties();
+  else if (vue === 'envoyer') rendreEnvoyer();
+  else if (vue === 'reglages') rendreReglages();
+}
+function rendreBandeaux() {
+  $('#bandeaux').innerHTML = (Stock.actif ? '' : '<p class="note-alerte" style="margin-top:14px">Ce navigateur ne garde pas les données (navigation privée ?) : elles seront perdues à la fermeture. Ouvre l\'espace dans une fenêtre normale.</p>') + bandeauInstallation();
+}
+
+/* ---------- Mon plan ---------- */
+const PRATIQUE_TEXTE = (t) => {
+  const n = normaliser(t);
+  for (const [k, l] of PRATIQUES) if (n && (n === normaliser(l) || n.includes(normaliser(l)))) return k;
+  if (/home|rouleau/.test(n)) return 'ht';
+  if (/cross/.test(n)) return 'cx';
+  return null;
+};
+const seancesDuJour = (iso) => etat.seances.filter((s) => isoLocal(s.debut) === iso);
+function etatPrevue(x, auj) {
+  if (!x.date) return { cls: '', lib: '' };
+  const faites = seancesDuJour(x.date);
+  if (faites.length) return { cls: 'faite', lib: 'Faite', faites };
+  if (x.date === auj) return { cls: 'auj', lib: 'Aujourd\'hui' };
+  if (x.date < auj) return { cls: 'manquee', lib: 'Pas faite' };
+  return { cls: 'avenir', lib: 'À venir' };
+}
+function liste(titre, l) { return l && l.length ? `<h4>${esc(titre)}</h4><ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; }
+function htmlBilan(a) {
+  const c = a.contenu || {}, ch = a.chiffres;
+  const chiffres = ch ? `<p class="ia-chiffres"><span><b>${ch.seances}</b> séance${ch.seances > 1 ? 's' : ''}</span><span><b>${esc(fDuree(ch.temps))}</b></span><span><b>${esc(fKm(ch.distance))}</b></span><span><b>${esc(fM(ch.dplus))}</b> de dénivelé</span></p>` : '';
+  const corps = a.type === 'semaine' ? liste('Points forts', c.points_forts) + liste('Points de vigilance', c.vigilance) + liste('Conseils', c.conseils)
+    : liste('Faits marquants', c.faits_marquants) + liste('Progrès', c.progres) + liste('Axes de travail', c.axes) + liste('Objectifs', c.objectifs);
+  return `${chiffres}<p>${esc(c.resume)}</p>${corps}${c.message ? `<p class="msg">${esc(c.message)}</p>` : ''}`;
+}
+function rendrePlan() {
+  const id = etat.identite, auj = isoLocal(Date.now()), p4 = dernierPlan('plan4'), sa = dernierPlan('saison'), se = dernierPlan('semaine'), an = dernierPlan('annuel');
+  const rien = !etat.analyses.length;
+  $('#p-vide').hidden = !rien;
+  $('#p-pied').hidden = rien;
+  $('#p-fichier').textContent = id.fichierLe ? `Dernier fichier du club ouvert le ${dfCourtAn.format(id.fichierLe)}.` : '';
+  // en-tête
+  if (p4) {
+    const c = p4.contenu, toutes = c.semaines.flatMap((w) => w.seances).filter((x) => x.date);
+    const lun = isoLocal(lundi(Date.now())), dim = isoLocal(plusJours(lundi(Date.now()), 6));
+    const semaine = toutes.filter((x) => x.date >= lun && x.date <= dim), faites = semaine.filter((x) => etatPrevue(x, auj).cls === 'faite').length;
+    const premier = toutes.map((x) => x.date).sort()[0], dernier = toutes.map((x) => x.date).sort().pop();
+    $('#p-sur').textContent = 'Mon plan des 4 semaines';
+    $('#p-titre').textContent = c.titre || 'Plan des 4 semaines';
+    $('#p-sous').innerHTML = esc(premier ? `Du ${dfCourt.format(dateISO(premier))} au ${dfCourt.format(dateISO(dernier))} · préparé le ${dfCourt.format(p4.creeLe)}` : `Préparé le ${dfCourt.format(p4.creeLe)}`) +
+      (semaine.length ? `<span class="progres" style="margin-top:8px"><span>Cette semaine : ${faites} sur ${semaine.length}</span><i><s style="width:${Math.round((faites / semaine.length) * 100)}%"></s></i></span>` : '');
+  } else {
+    $('#p-sur').textContent = 'Mon plan';
+    $('#p-titre').textContent = rien ? `Bienvenue, ${id.prenom}` : 'Pas de plan des 4 semaines pour l\'instant';
+    $('#p-sous').textContent = rien ? '' : 'Ton entraîneur t\'a envoyé d\'autres documents : ils sont plus bas.';
+  }
+  // mot du coach
+  $('#p-mot').innerHTML = se ? `<article class="ia-res"><header><div><h3>${esc(se.contenu.titre || 'Le mot du coach')}</h3><p class="quand">Bilan de la semaine · ${esc((se.periode && se.periode.lib) || '')} · le ${esc(dfCourt.format(se.creeLe))}</p></div></header>${htmlBilan(se)}</article>` : '';
+  // plan des 4 semaines
+  if (p4) {
+    const c = p4.contenu;
+    $('#p-plan4').innerHTML = (c.intention ? `<p class="muet">${esc(c.intention)}</p>` : '') + c.semaines.map((w, i) => {
+      const courante = w.debut ? w.debut <= auj && auj < isoLocal(plusJours(dateISO(w.debut), 7)) : false;
+      return `<section class="pan semaine${courante ? ' courante' : ''}"><header><h2>Semaine ${i + 1}${courante ? ' · en cours' : ''}</h2><span>${esc([w.debut ? 'du ' + fDateISO(w.debut).toLowerCase() : '', w.theme].filter(Boolean).join(' · '))}</span></header>${w.seances.map((x, j) => {
+        const e = etatPrevue(x, auj);
+        const fait = e.faites ? e.faites.map((s) => `<span>✓ ${esc([titreSeance(s), fDuree(duree(s)), s.distance ? fKm(s.distance) : '', s.rpe ? `intensité ${s.rpe}/10` : ''].filter(Boolean).join(' · '))}</span>${s.rpe ? '' : `<button type="button" class="lien" data-seance="${esc(s.id)}">Noter mon intensité</button>`}`).join('') : '';
+        const bouton = e.cls === 'auj' || e.cls === 'manquee' ? `<div class="rang"><button type="button" data-faite="${i}.${j}">Je l'ai faite</button></div>` : '';
+        return `<article class="ps ${e.cls}"><div class="ps-d"><b>${esc(x.date ? fDateISO(x.date) : 'Date libre')}</b>${e.lib ? `<span class="etiq">${esc(e.lib)}</span>` : ''}</div><div class="ps-c"><h3>${esc(x.titre)}</h3><span class="q">${esc([x.pratique, x.duree_min ? fDuree(x.duree_min * 60) : '', x.intensite ? `intensité ${x.intensite} sur 10` : ''].filter(Boolean).join(' · '))}</span>${x.contenu ? `<p>${esc(x.contenu)}</p>` : ''}${x.consigne ? `<p class="q">À retenir : ${esc(x.consigne)}</p>` : ''}${fait ? `<p class="ps-fait">${fait}</p>` : ''}${bouton}</div></article>`;
+      }).join('') || '<p class="muet">Pas de séance prévue cette semaine.</p>'}</section>`;
+    }).join('') + (c.conseils.length ? `<section class="pan">${liste('Conseils', c.conseils).replace('<h4>', '<h2>').replace('</h4>', '</h2>')}</section>` : '');
+  } else $('#p-plan4').innerHTML = '';
+  // courses
+  const futures = (id.courses || []).filter((k) => k.date >= auj).sort((a, b) => a.date.localeCompare(b.date));
+  $('#p-courses').innerHTML = futures.length ? `<section class="pan"><h2>Mes prochaines courses</h2><div class="courses-r">${futures.map((k) => {
+    const j = Math.round((dateISO(k.date) - debutJour(Date.now())) / JOUR);
+    return `<div class="course-l"><span class="prio ${esc(k.priorite)}">${esc(k.priorite)}</span><b>${esc(k.nom || 'Course')}</b><span>${esc(fDateISO(k.date))}</span><small>${esc([DISC[k.discipline], j === 0 ? 'aujourd\'hui' : j === 1 ? 'demain' : `dans ${j} jours`, k.priorite === 'A' ? 'objectif majeur' : k.priorite === 'B' ? 'importante' : 'préparation'].filter(Boolean).join(' · '))}</small></div>`;
+  }).join('')}</div></section>` : '';
+  // plan de saison et bilan annuel, repliés
+  $('#p-saison').innerHTML = sa ? `<details class="pan"><summary><h2>Plan de saison · ${esc(sa.contenu.titre || '')}</h2></summary>${sa.contenu.objectif ? `<p>${esc(sa.contenu.objectif)}</p>` : ''}<div class="blocs">${sa.contenu.blocs.map((b) => {
+    const enCours = b.debut && b.fin && b.debut <= auj && auj <= b.fin;
+    return `<div class="bloc"${enCours ? ' style="outline:1px solid rgba(79,224,180,.5)"' : ''}><span class="d">${esc([b.debut && 'du ' + fDateISO(b.debut).toLowerCase(), b.fin && 'au ' + fDateISO(b.fin).toLowerCase(), enCours ? 'en cours' : ''].filter(Boolean).join(' '))}</span><div><b>${esc(b.nom)}</b>${b.focus ? `<p>${esc(b.focus)}</p>` : ''}${b.volume ? `<p class="muet">${esc(b.volume)}</p>` : ''}${b.seances_types.length ? `<ul>${b.seances_types.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></div>`;
+  }).join('')}</div>${sa.contenu.courses.length ? `<h4>Courses</h4><ul>${sa.contenu.courses.map((k) => `<li><b>${esc([k.date && fDateISO(k.date), k.nom].filter(Boolean).join(' · '))}</b>${k.preparation ? ' : ' + esc(k.preparation) : ''}</li>`).join('')}</ul>` : ''}${liste('Conseils', sa.contenu.conseils)}</details>` : '';
+  $('#p-annuel').innerHTML = an ? `<details class="pan"><summary><h2>Bilan annuel · ${esc(an.contenu.titre || '')}</h2></summary><p class="quand muet">${esc((an.periode && an.periode.lib) || '')} · le ${esc(dfCourt.format(an.creeLe))}</p>${htmlBilan(an)}</details>` : '';
+}
+
+/* ---------- Mes sorties ---------- */
+function rendreSorties() {
+  const now = Date.now(), l0 = lundi(now), d4 = plusJours(l0, -21), ss = etat.seances;
+  const sem = ss.filter((s) => s.debut >= l0), quatre = ss.filter((s) => s.debut >= d4);
+  $('#s-titre').textContent = ss.length ? `${pl0(quatre.length, 'séance', 'séances')} ces 4 dernières semaines` : 'Aucune sortie pour l\'instant';
+  $('#s-sous').textContent = ss.length ? `${pl0(ss.length, 'séance enregistrée', 'séances enregistrées')} au total.` : 'Importe les fichiers de ta montre ou de ton compteur pour commencer.';
+  $('#s-kpis').innerHTML = [
+    ['Cette semaine', fDuree(somme(sem, duree)), pl0(sem.length, 'séance', 'séances')],
+    ['4 semaines', fDuree(somme(quatre, duree)), pl0(quatre.length, 'séance', 'séances')],
+    ['Distance', fKm(somme(quatre, (s) => s.distance)), '4 dernières semaines'],
+    ['Dénivelé positif', fM(somme(quatre, (s) => s.denivPos)), '4 dernières semaines']
+  ].map(([a, b, c]) => `<div class="kpi"><span>${esc(a)}</span><b>${esc(b)}</b><small>${esc(c)}</small></div>`).join('');
+  const semaines = Array.from({ length: 8 }, (_, i) => plusJours(l0, -7 * i)).map((d) => {
+    const l = ss.filter((s) => s.debut >= d && s.debut < plusJours(d, 7));
+    return { d, t: somme(l, duree), n: l.length };
+  });
+  const max = Math.max(...semaines.map((w) => w.t), 1), c = couleurMoi();
+  $('#s-semaines-pan').hidden = !ss.length;
+  $('#s-semaines').innerHTML = semaines.map((w, i) => `<div><span>${esc(i === 0 ? 'Cette semaine' : `Sem. du ${dfCourt.format(w.d)}`)}</span><em>${w.t ? `<s style="width:${Math.max(1, (w.t / max) * 78)}%;--c:${c}"></s>` : ''}<b>${esc(w.t ? `${fDuree(w.t)} · ${pl0(w.n, 'séance', 'séances')}` : '—')}</b></em></div>`).join('');
+  const aNoter = ss.filter((s) => !s.rpe && s.debut >= plusJours(debutJour(now), -60)).length;
+  $('#s-anoter').hidden = !aNoter;
+  $('#s-anoter').textContent = (aNoter > 1 ? `${aNoter} séances récentes n'ont pas d'intensité notée : touche-les` : '1 séance récente n\'a pas d\'intensité notée : touche-la') + ' dans le journal pour indiquer comment c\'était. Ton entraîneur s\'en sert pour suivre ta charge.';
+  const liste2 = ss.filter((s) => !etat.filtreNoter || !s.rpe);
+  $('#s-vide').hidden = !!ss.length;
+  $('#s-liste').innerHTML = liste2.slice(0, etat.journalMax).map((s) => {
+    const badges = [s.rpe ? '' : '<span class="badge alerte">À noter</span>', s.envoyeLe && !aEnvoyer(s) ? '<span class="badge">Envoyée</span>' : ''].join(' ');
+    return `<div class="ligne" data-id="${esc(s.id)}" tabindex="0" role="button"><span>${esc(titreSeance(s))}</span><b>${esc(fDuree(duree(s)))}</b><small>${esc([fJourCourt(s.debut), PRAT[s.pratique], s.distance ? fKm(s.distance) : '', s.denivPos ? '+' + fM(s.denivPos) : '', s.rpe ? `intensité ${s.rpe}/10` : ''].filter(Boolean).join(' · '))} ${badges}</small></div>`;
+  }).join('');
+  $('#s-plus').hidden = liste2.length <= etat.journalMax;
+}
+
+/* ---------- Envoyer ---------- */
+function rendreEnvoyer() {
+  const tout = $('#v-tout').checked, l = etat.seances.filter((s) => tout || aEnvoyer(s)), d = etat.meta.dernierEnvoi;
+  $('#v-titre').textContent = l.length ? `${pl0(l.length, 'séance', 'séances')} à envoyer` : 'Tout est envoyé';
+  $('#v-sous').textContent = (d ? `Dernier envoi le ${dfCourtAn.format(d)}.` : 'Aucun envoi pour l\'instant.') + (l.length ? ' Ton entraîneur importe le fichier dans l\'appli du club.' : ' Les nouvelles sorties et les séances que tu complètes apparaîtront ici.');
+  $('#v-tout-n').textContent = `(${pl0(etat.seances.length, 'séance', 'séances')})`;
+  const sansRpe = l.filter((s) => !s.rpe).length;
+  $('#v-anoter').hidden = !sansRpe;
+  $('#v-anoter').textContent = `${pl0(sansRpe, 'séance n\'a pas', 'séances n\'ont pas')} d'intensité notée. Tu peux d'abord ${sansRpe > 1 ? 'les' : 'la'} compléter dans « Mes sorties », ou envoyer tel quel.`;
+  preparerEnvoi();
+}
+
+/* ---------- Réglages ---------- */
+function rendreReglages() {
+  const id = etat.identite;
+  $('#r-infos').innerHTML = [
+    ['Prénom', id.prenom],
+    ['Catégorie', id.categorie || '—'],
+    ['Pratique', [PRAT[id.pratique], ...(id.disciplines || []).filter((d) => d !== id.pratique).map((d) => DISC[d])].filter(Boolean).join(', ')],
+    ['Club', id.riderId ? `Relié à l'appli du club${id.fichierLe ? ` (fichier du ${dfCourtAn.format(id.fichierLe)})` : ''}` : 'Pas encore relié : ouvre le fichier envoyé par ton entraîneur']
+  ].map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+  const nt = etat.seances.filter((s) => s.aTrace).length;
+  $('#r-chiffres').textContent = `${pl0(etat.seances.length, 'séance', 'séances')}, ${pl0(nt, 'tracé GPS', 'tracés GPS')}, ${pl0(etat.analyses.length, 'plan ou bilan du club', 'plans et bilans du club')}.` + (etat.meta.sauvegarde ? ` Dernière sauvegarde le ${dfCourtAn.format(etat.meta.sauvegarde)}.` : ' Aucune sauvegarde pour l\'instant.');
+  $('#r-persist').textContent = etat.persiste ? 'Stockage durable activé : le navigateur ne videra pas ces données de lui-même.' : 'Le navigateur peut effacer ces données s\'il manque de place : garde une sauvegarde à jour.';
+  $('#r-persist-btn').hidden = !!etat.persiste || !(navigator.storage && navigator.storage.persist);
+  rendreInstallation();
+}
+
+/* ======================= Messages, confirmations, fiche d'une séance ======================= */
+function toast(msg, { action = null, duree: d = 6000 } = {}) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  const p = document.createElement('p');
+  p.textContent = msg;
+  t.appendChild(p);
+  if (action) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = action[0];
+    b.onclick = async () => { t.remove(); await action[1](); };
+    t.appendChild(b);
+  }
+  const zone = $('#toasts');
+  zone.appendChild(t);
+  const vieux = [...zone.children].filter((x) => !x.querySelector('button'));
+  while (zone.children.length > 3 && vieux.length) vieux.shift().remove();
+  setTimeout(() => t.remove(), action ? Math.max(d, 10000) : d);
+}
+function confirmer(titre, texte, bouton = 'Supprimer', style = 'danger') {
+  return new Promise((res) => {
+    const d = $('#dlg-confirm'), oui = $('#confirm-oui'), non = $('#confirm-non');
+    $('#h-confirm').textContent = titre;
+    $('#confirm-texte').textContent = texte;
+    oui.textContent = bouton;
+    oui.className = style;
+    let rep = false;
+    oui.onclick = () => { rep = true; d.close(); };
+    non.onclick = () => d.close();
+    d.addEventListener('close', () => res(rep), { once: true });
+    d.showModal();
+    non.focus();
+  });
+}
+
+let seanceEdit = null;
+function ouvrirSeance(id = null, { prevue = null, apresImport = false } = {}) {
+  const s = id ? etat.seances.find((x) => x.id === id) : null;
+  seanceEdit = s ? s.id : null;
+  const importee = s && s.source && s.source.type && s.source.type !== 'manuel';
+  $('#h-seance').textContent = s ? (importee ? 'Ma sortie' : 'Modifier la séance') : prevue ? 'Séance faite' : 'Nouvelle séance';
+  const t = s ? s.debut : prevue && prevue.date ? dateISO(prevue.date) + (prevue.date === isoLocal(Date.now()) ? Math.floor((Date.now() - debutJour(Date.now())) / 300000) * 300000 : 17 * 3600000) : Math.floor(Date.now() / 300000) * 300000;
+  const d = new Date(t);
+  $('#f-date').value = isoLocal(t);
+  $('#f-heure').value = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  const prat = s ? s.pratique : (prevue && PRATIQUE_TEXTE(prevue.pratique)) || etat.identite.pratique || 'vtt';
+  $$('#f-pratique input').forEach((i) => { i.checked = i.value === prat; });
+  $('#f-objectif').value = s ? s.objectif || '' : '';
+  const sec = s ? duree(s) : prevue && prevue.duree_min ? prevue.duree_min * 60 : 0;
+  $('#f-h').value = sec ? Math.floor(Math.round(sec / 60) / 60) : '';
+  $('#f-min').value = sec ? Math.round(sec / 60) % 60 : '';
+  $('#f-dist').value = s && s.distance ? String(Math.round(s.distance / 10) / 100).replace('.', ',') : '';
+  $('#f-dplus').value = s && s.denivPos !== null && s.denivPos !== undefined ? s.denivPos : '';
+  for (const k of ['#f-h', '#f-min', '#f-dist', '#f-dplus']) $(k).dataset.init = $(k).value;
+  $$('#f-rpe input').forEach((i) => { i.checked = s ? +i.value === s.rpe : false; });
+  $$('#f-ressenti input').forEach((i) => { i.checked = s ? +i.value === s.ressenti : false; });
+  majRpe();
+  $('#f-titre').value = s ? s.titre || '' : prevue ? prevue.titre || '' : '';
+  $('#f-notes').value = s ? s.notes || '' : '';
+  const src = $('#seance-source');
+  src.hidden = !(importee || prevue);
+  src.textContent = apresImport ? 'Sortie importée : indique l\'intensité et ton ressenti, puis enregistre.'
+    : importee ? `Importée depuis ${s.source.appareil || s.source.fichier || 'un fichier'}${s.aTrace ? ' · durée, distance et dénivelé viennent du tracé GPS' : ''}.`
+      : prevue ? `Prévu au plan : ${[prevue.pratique, prevue.duree_min ? fDuree(prevue.duree_min * 60) : '', prevue.intensite ? `intensité ${prevue.intensite} sur 10` : ''].filter(Boolean).join(' · ')}. Corrige ce qui a changé.` : '';
+  $('#btn-suppr').hidden = !s;
+  $('#seance-erreur').hidden = true;
+  $('#dlg-seance').showModal();
+}
+function majRpe() {
+  const v = +($('#f-rpe input:checked')?.value || 0);
+  $('#rpe-lib').textContent = v ? `${v} sur 10 : ${RPE[v].toLowerCase()}` : '· de 1 (très facile) à 10 (maximal)';
+}
+async function enregistrerSeance(e) {
+  e.preventDefault();
+  const err = (m) => { const p = $('#seance-erreur'); p.textContent = m; p.hidden = false; };
+  const date = $('#f-date').value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return err('Indique la date de la séance.');
+  const [y, mo, dd] = date.split('-').map(Number);
+  const [hh, mi] = ($('#f-heure').value || '12:00').split(':').map(Number);
+  const debut = new Date(y, mo - 1, dd, hh || 0, mi || 0).getTime();
+  if (debut > Date.now() + 6 * 3600000) return err('Cette date est dans le futur : indique le jour où tu as roulé.');
+  const ancien = seanceEdit ? etat.seances.find((x) => x.id === seanceEdit) : null;
+  const change = (k) => $(k).value !== $(k).dataset.init;
+  const h = entier($('#f-h').value) || 0, mn = entier($('#f-min').value) || 0;
+  if (h < 0 || mn < 0 || mn > 59) return err('Vérifie la durée : minutes entre 0 et 59.');
+  const sec = (h * 60 + mn) * 60;
+  if (!sec && !(ancien && duree(ancien))) return err('Indique la durée de la séance.');
+  const dist = decimal($('#f-dist').value), dplus = entier($('#f-dplus').value);
+  if ((dist !== null && (dist < 0 || dist > 1000)) || (dplus !== null && (dplus < 0 || dplus > 20000))) return err('Vérifie la distance et le dénivelé.');
+  const s = Object.assign({}, ancien || { id: uid(), riderId: null, creeLe: Date.now(), source: { type: 'manuel', fichier: '', appareil: '' }, aTrace: false, lieu: '' });
+  Object.assign(s, {
+    debut, pratique: $('#f-pratique input:checked')?.value || 'vtt', objectif: $('#f-objectif').value || null,
+    titre: $('#f-titre').value.trim().slice(0, 80), notes: $('#f-notes').value.trim().slice(0, 2000),
+    rpe: +($('#f-rpe input:checked')?.value || 0) || null, ressenti: +($('#f-ressenti input:checked')?.value || 0) || null, majLe: Date.now()
+  });
+  if (!ancien || change('#f-h') || change('#f-min')) {
+    if (s.aTrace) { s.dureeMouvement = sec; if (s.dureeTotale && s.dureeTotale < sec) s.dureeTotale = sec; } else { s.dureeTotale = sec; s.dureeMouvement = null; }
+  }
+  if (!ancien || change('#f-dist')) s.distance = dist !== null ? Math.round(dist * 1000) : null;
+  if (!ancien || change('#f-dplus')) s.denivPos = dplus;
+  for (const k of CHAMPS_SEANCE) if (s[k] === undefined) s[k] = null;
+  s.vitMoy = s.distance && duree(s) ? s.distance / duree(s) : null;
+  if (!(await ecrireSur('seances', s))) return;
+  const i = etat.seances.findIndex((x) => x.id === s.id);
+  if (i >= 0) etat.seances[i] = s; else etat.seances.push(s);
+  trierSeances();
+  $('#dlg-seance').close();
+  rendre();
+  toast(ancien ? 'Séance enregistrée.' : 'Séance ajoutée. Pense à l\'envoyer au club.');
+}
+async function supprimerSeance(id) {
+  const s = etat.seances.find((x) => x.id === id);
+  if (!s || !(await confirmer('Supprimer cette séance ?', 'Elle disparaîtra de ton espace. Si elle a déjà été envoyée, ton entraîneur la garde dans l\'appli du club.'))) return;
+  const t = s.aTrace ? await chargerTrace(id) : null;
+  try { await Stock.suppr('seances', id); await Stock.suppr('traces', id); } catch (e) { toast('Suppression impossible.'); return; }
+  etat.seances = etat.seances.filter((x) => x.id !== id);
+  etat.traces.delete(id);
+  $('#dlg-seance').close();
+  rendre();
+  toast('Séance supprimée.', { action: ['Annuler', async () => { await ecrireSur('seances', s); if (t) await ecrireSur('traces', t); etat.seances.push(s); trierSeances(); rendre(); }] });
+}
+
+/* ======================= Import des sorties ======================= */
+const lot = [];
+let archive = null;
+function ouvrirImport(fichiers, mode) {
+  const jsons = fichiers ? [...fichiers].filter((f) => /\.json$/i.test(f.name)) : [];
+  if (jsons.length) { if ($('#dlg-import').open) $('#dlg-import').close(); ouvrirJSON(jsons[0]); return; }
+  if (!etat.identite) return;
+  if (!$('#dlg-import').open) {
+    lot.length = 0;
+    if (archive && archive.ctrl) archive.ctrl.abort();
+    archive = null;
+    $('#a-etat').innerHTML = '';
+    rendreLot();
+    $('#dlg-import').showModal();
+  }
+  const zips = fichiers ? [...fichiers].filter((f) => /\.zip$/i.test(f.name)) : [];
+  choisirMode(zips.length ? 'archive' : mode || etat.modeImport || 'fichiers');
+  if (zips.length) lireArchiveUI(zips[0]);
+  else if (fichiers && fichiers.length) lireLot(fichiers);
+}
+function choisirMode(m) {
+  etat.modeImport = m;
+  $$('#i-mode button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === m)));
+  $('#zone-fichiers').hidden = m !== 'fichiers';
+  $('#zone-archive').hidden = m !== 'archive';
+  majBoutonImport();
+}
+function majBoutonImport() {
+  const b = $('#btn-importer');
+  if (etat.modeImport === 'archive') {
+    const n = archive && archive.etat === 'pret' ? archive.aImporter.length : 0;
+    b.disabled = !n;
+    b.textContent = archive && archive.etat === 'lecture' ? 'Lecture de l\'archive…' : n ? `Importer ${pl0(n, 'séance', 'séances')}` : 'Importer';
+    return;
+  }
+  const n = lot.filter((it) => it.inclure && (it.statut === 'ok' || it.statut === 'doublon')).length;
+  const enCours = lot.some((it) => it.statut === 'attente' || it.statut === 'lecture');
+  b.disabled = !n || enCours;
+  b.textContent = enCours ? 'Lecture des fichiers…' : n > 1 ? `Importer ${n} séances` : n ? 'Importer la séance' : 'Importer';
+}
+async function lireLot(fichiers) {
+  const items = [...fichiers].map((f) => ({ f, nom: f.name, statut: 'attente', inclure: false }));
+  lot.push(...items);
+  rendreLot();
+  for (const it of items) {
+    it.statut = 'lecture';
+    rendreLot();
+    try {
+      const act = await Moteur.lireFichier(await it.f.arrayBuffer());
+      const res = Moteur.analyser(act);
+      if (!res.debut) { res.debut = it.f.lastModified || Date.now(); it.dateFichier = true; }
+      it.res = res;
+      it.act = { format: act.format, nom: act.nom, appareil: act.appareil };
+      it.pratique = res.pratique || etat.identite.pratique || 'vtt';
+      it.statut = 'ok'; it.inclure = true;
+    } catch (e) {
+      it.statut = 'erreur'; it.erreur = e && e.message ? e.message : 'fichier illisible'; it.inclure = false;
+    }
+    verifierDoublons();
+    rendreLot();
+  }
+}
+function verifierDoublons() {
+  const vus = [];
+  for (const it of lot) {
+    if (!it.res) continue;
+    const t = it.res.debut;
+    const dup = etat.seances.some((s) => Math.abs(s.debut - t) < 120000) || vus.some((x) => Math.abs(x - t) < 120000);
+    if (dup && it.statut === 'ok') { it.statut = 'doublon'; it.inclure = !!it.force; }
+    else if (!dup && it.statut === 'doublon') { it.statut = 'ok'; it.inclure = true; }
+    vus.push(t);
+  }
+}
+function rendreLot() {
+  $('#lot').innerHTML = lot.map((it, i) => {
+    const r = it.res, lisible = it.statut === 'ok' || it.statut === 'doublon';
+    let det;
+    if (it.statut === 'attente') det = 'En attente';
+    else if (it.statut === 'lecture') det = 'Lecture en cours…';
+    else if (it.statut === 'erreur') det = 'Illisible : ' + it.erreur;
+    else {
+      det = [fJourCourt(r.debut) + ', ' + dfHeure.format(r.debut) + (it.dateFichier ? ' (date du fichier, à vérifier)' : ''), r.dureeMouvement || r.dureeTotale ? fDuree(r.dureeMouvement ?? r.dureeTotale) : 'durée à saisir', r.distance ? fKm(r.distance) : null, r.denivPos ? '+' + fM(r.denivPos) : null].filter(Boolean).join(' · ');
+      if (it.statut === 'doublon') det += ' · déjà dans ton journal, coche pour l\'importer quand même';
+    }
+    return `<div class="fic${it.statut === 'erreur' ? ' erreur' : ''}">${lisible ? `<input type="checkbox" data-c="${i}" ${it.inclure ? 'checked' : ''} aria-label="Importer ${esc(it.nom)}">` : '<span></span>'}<span class="nom">${esc(it.nom)}</span>${lisible ? `<select data-p="${i}" aria-label="Pratique de ${esc(it.nom)}">${PRATIQUES.map(([k, l]) => `<option value="${k}"${k === it.pratique ? ' selected' : ''}>${l}</option>`).join('')}</select>` : '<span></span>'}<span class="det">${esc(det)}</span></div>`;
+  }).join('');
+  majBoutonImport();
+}
+async function enregistrerImport(elements) {
+  const seances = [], traces = [];
+  for (const it of elements) {
+    const s = seanceImportee(it.res, null, it.pratique || etat.identite.pratique || 'vtt', it.act, it.nom);
+    seances.push(s);
+    if (it.res.trace) traces.push(Object.assign({ id: s.id }, it.res.trace));
+  }
+  for (let i = 0; i < traces.length; i += 200) if (!(await ecrireSur('traces', traces.slice(i, i + 200)))) return null;
+  if (!(await ecrireSur('seances', seances))) return null;
+  etat.seances.push(...seances);
+  trierSeances();
+  return seances;
+}
+async function importer() {
+  if (etat.modeImport === 'archive') { importerArchive(); return; }
+  const choisis = lot.filter((it) => it.inclure && (it.statut === 'ok' || it.statut === 'doublon'));
+  const seances = await enregistrerImport(choisis);
+  if (!seances) return;
+  $('#dlg-import').close();
+  if (etat.vue !== 'sorties' && etat.vue !== 'plan') location.hash = '#sorties';
+  rendre();
+  if (seances.length === 1) ouvrirSeance(seances[0].id, { apresImport: true });
+  else toast(`${seances.length} séances importées. Note leur intensité dans « Mes sorties », puis envoie-les au club.`);
+}
+
+/* ---------- archive de l'année ---------- */
+async function lireArchiveUI(f) {
+  if (archive && archive.ctrl) archive.ctrl.abort();
+  const per = periodesArchive().find((p) => p[0] === $('#a-periode').value) || periodesArchive()[0];
+  const ctrl = new AbortController();
+  archive = { etat: 'lecture', ctrl, nom: f.name, periode: per[1], aImporter: [] };
+  majBoutonImport();
+  const zone = $('#a-etat');
+  zone.innerHTML = `<p><b>${esc(f.name)}</b> · ${esc(nf1.format(f.size / 1048576))} Mo</p><div class="jauge" role="progressbar" aria-label="Lecture de l'archive" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><p class="muet" id="a-avance" aria-live="polite">Ouverture de l'archive…</p><div><button type="button" id="a-stop">Arrêter</button></div>`;
+  $('#a-stop').onclick = () => ctrl.abort();
+  const maj = (part, b) => {
+    const j = $('#a-etat .jauge i'), t = $('#a-avance');
+    if (j && part !== null) { j.style.width = Math.round(part * 100) + '%'; j.parentElement.setAttribute('aria-valuenow', String(Math.round(part * 100))); }
+    if (t) t.textContent = b.total ? `${nf0.format(b.fichiers)} fichier${b.fichiers > 1 ? 's' : ''} d'activité sur ${nf0.format(b.total)} · ${pl0(b.items.length, 'sortie retenue', 'sorties retenues')}` : 'Recherche des fichiers d\'activité…';
+  };
+  try {
+    const b = await lireArchive(f, { debut: per[2], fin: per[3], autres: $('#a-autres').checked, existants: etat.seances.map((s) => s.debut) }, maj, ctrl.signal);
+    if (!archive || archive.ctrl !== ctrl) return;
+    Object.assign(archive, { etat: 'pret', bilan: b, aImporter: b.aImporter });
+    rendreArchive();
+  } catch (e) {
+    if (!archive || archive.ctrl !== ctrl) return;
+    archive.etat = 'erreur';
+    const msg = e && e.name === 'AbortError' ? 'Lecture arrêtée.' : e && e.message === 'navigateur' ? 'Ce navigateur ne sait pas décompresser l\'archive : mets-le à jour, ou décompresse l\'archive et importe les fichiers d\'activité.'
+      : 'Cette archive n\'a pas pu être lue. Vérifie qu\'il s\'agit bien du fichier .zip complet reçu de Strava ou de Garmin.';
+    zone.innerHTML = `<p class="etat-alerte">${esc(msg)}</p>`;
+  }
+  majBoutonImport();
+}
+function rendreArchive() {
+  const b = archive.bilan, parP = {}, pp = PRAT[etat.identite.pratique] || 'VTT';
+  for (const it of archive.aImporter) { const k = PRAT[it.pratique] || `Vélo sans précision, classé ${pp}`; parP[k] = (parP[k] || 0) + 1; }
+  const n = archive.aImporter.length;
+  const detail = [
+    b.total ? pl0(b.total, 'fichier d\'activité dans l\'archive', 'fichiers d\'activité dans l\'archive') : 'Aucun fichier d\'activité dans l\'archive',
+    b.horsPeriode ? `${nf0.format(b.horsPeriode)} hors période` : '', b.autresSports ? pl0(b.autresSports, 'autre sport', 'autres sports') : '',
+    b.doublons ? `${nf0.format(b.doublons)} déjà dans ton journal` : '', b.sansDonnees ? pl0(b.sansDonnees, 'sans données d\'activité', 'sans données d\'activité') : '',
+    b.illisibles ? pl0(b.illisibles, 'illisible', 'illisibles') : ''
+  ].filter(Boolean);
+  $('#a-etat').innerHTML = `<div class="bilan-archive"><p><b>${n ? pl0(n, 'séance à importer', 'séances à importer') : 'Aucune nouvelle séance à importer'}</b> · ${esc(archive.periode.toLowerCase())}</p>
+    ${n ? `<ul>${Object.entries(parP).sort((x, y) => y[1] - x[1]).map(([k, v]) => `<li>${esc(k)} : ${nf0.format(v)}</li>`).join('')}</ul>` : ''}
+    <p class="muet">${detail.map(esc).join(' · ')}</p></div>`;
+}
+async function importerArchive() {
+  if (!archive || archive.etat !== 'pret') return;
+  const n = archive.aImporter.length;
+  $('#btn-importer').disabled = true;
+  $('#btn-importer').textContent = 'Enregistrement…';
+  const seances = await enregistrerImport(archive.aImporter.map((it) => ({ ...it, pratique: it.pratique || etat.identite.pratique || 'vtt' })));
+  if (!seances) { majBoutonImport(); return; }
+  archive = null;
+  $('#dlg-import').close();
+  location.hash = '#sorties';
+  rendre();
+  toast(`${pl0(n, 'séance importée', 'séances importées')}. Elles sont prêtes à être envoyées au club.`);
+}
+
+/* ======================= Fichiers échangés avec le club, sauvegarde ======================= */
+// Dans Claude : capacité de téléchargement. Ailleurs : partage du téléphone si possible, sinon téléchargement.
+async function partager(nom, blob, titre) {
+  if (!etat.dl && window.claude && typeof window.claude.use === 'function') { try { etat.dl = (await window.claude.use('downloads')) || null; } catch (e) { etat.dl = null; } }
+  if (etat.dl) {
+    try { const r = await etat.dl.save({ filename: nom, data: blob }); return !!r && (r.status === 'saved' || r.status === 'delivered'); } catch (e) {
+      const c = e && e.code;
+      toast(c === 'declined' ? 'Envoi annulé.' : c === 'rate_limited' ? 'Une demande est déjà ouverte : réessaie dans un instant.' : 'Le fichier n\'a pas pu être enregistré.');
+      return false;
+    }
+  }
+  const fichier = typeof File === 'function' ? new File([blob], nom, { type: blob.type || 'application/json' }) : null;
+  if (fichier && navigator.canShare && navigator.share && matchMedia('(pointer: coarse)').matches) {
+    let ok = false;
+    try { ok = navigator.canShare({ files: [fichier] }); } catch (e) { ok = false; }
+    if (ok) {
+      try { await navigator.share({ files: [fichier], title: titre }); return true; } catch (e) { if (e && e.name === 'AbortError') return false; }
+    }
+  }
+  try {
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = nom; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    return true;
+  } catch (e) { toast('Le fichier n\'a pas pu être enregistré sur cet appareil.'); return false; }
+}
+
+async function ouvrirJSON(f) {
+  let data = null;
+  try { data = JSON.parse(await f.text()); } catch (e) { data = null; }
+  const format = data && data.format;
+  if (format === 'team-x-riders-plan') return ouvrirFichierClub(data);
+  if (format === 'team-x-riders-espace-rider') return restaurer(data);
+  if (format === 'team-x-riders-seances') { toast('Ce fichier est celui que tu envoies au club : ton entraîneur l\'ouvre dans l\'appli du club.'); return; }
+  if (format === 'team-x-riders-entrainements') { toast('Ce fichier est une sauvegarde de l\'appli du club : il ne s\'ouvre pas ici.'); return; }
+  toast('Ce fichier n\'a pas été préparé par l\'appli du club Team X-Riders.');
+}
+async function ouvrirFichierClub(data) {
+  const rr = data.rider && typeof data.rider === 'object' ? data.rider : {};
+  const neuve = nettoyerIdentite({ ...rr, riderId: typeof rr.id === 'string' ? rr.id : null, fichierLe: Date.parse(data.exporteLe) || Date.now() });
+  if (!neuve || !neuve.riderId) { toast('Ce fichier du club est incomplet : demande à ton entraîneur de le renvoyer.'); return; }
+  const id = etat.identite;
+  if (id && id.riderId && id.riderId !== neuve.riderId) {
+    toast(`Ce fichier est destiné à ${neuve.prenom}, pas à ${id.prenom}. Ouvre-le dans l'espace rider de ${neuve.prenom}, sur son appareil ou dans un autre navigateur.`, { duree: 10000 });
+    return;
+  }
+  if (id && !id.riderId && normaliser(id.prenom) !== normaliser(neuve.prenom)) {
+    if (!(await confirmer(`Ce fichier est au nom de ${neuve.prenom}`, `Ton espace est au nom de ${id.prenom}. Si c'est bien toi, ton espace prendra le nom ${neuve.prenom} et sera relié au club.`, 'C\'est bien moi', 'prim'))) return;
+  }
+  const recues = (Array.isArray(data.analyses) ? data.analyses : []).map(nettoyerAnalyse).filter(Boolean).map((a) => Object.assign(a, { riderId: null }));
+  const parId = new Map(etat.analyses.map((a) => [a.id, a]));
+  for (const a of recues) parId.set(a.id, a);
+  const toutes = [...parId.values()].sort((a, b) => b.creeLe - a.creeLe).slice(0, 24);
+  await enregistrerIdentite(neuve);
+  await enregistrerAnalyses(toutes);
+  const types = recues.map((a) => TYPES_IA[a.type].lib.toLowerCase());
+  if (location.hash !== '#plan') location.hash = '#plan'; else { etat.vue = 'plan'; rendre(); }
+  rendre();
+  window.scrollTo(0, 0);
+  toast(recues.length ? `Fichier du club ouvert : ${types.join(', ')}.` : 'Fichier du club ouvert : ta fiche et tes courses sont à jour.');
+}
+
+/* ---------- envoi au club ---------- */
+let prepa = 0;
+async function preparerEnvoi() {
+  const n = ++prepa, tout = $('#v-tout').checked, gps = $('#v-gps').checked, ss = etat.seances.filter((s) => tout || aEnvoyer(s));
+  etat.envoi = null;
+  $('#v-envoyer').disabled = true;
+  const traces = [];
+  if (gps) for (const s of ss) if (s.aTrace) { const t = await chargerTrace(s.id); if (t) traces.push(t); }
+  if (n !== prepa) return;
+  etat.envoi = { seances: ss, traces, gps };
+  $('#v-envoyer').disabled = !ss.length;
+  $('#v-envoyer').textContent = ss.length ? `Envoyer ${pl0(ss.length, 'séance', 'séances')} au club` : 'Envoyer au club';
+}
+async function envoyerAuClub() {
+  const e = etat.envoi, id = etat.identite;
+  if (!e || !e.seances.length || !id) return;
+  const avecTrace = new Set(e.traces.map((t) => t.id));
+  const data = {
+    format: 'team-x-riders-seances', version: 1, exporteLe: new Date().toISOString(),
+    rider: { id: id.riderId, prenom: id.prenom },
+    seances: e.seances.map((s) => { const o = Object.assign({}, s, { aTrace: avecTrace.has(s.id) }); delete o.envoyeLe; delete o.riderId; return o; }),
+    traces: e.traces
+  };
+  const nom = `team-x-riders-seances-${slug(id.prenom) || 'rider'}-${isoLocal(Date.now())}.json`;
+  if (!(await partager(nom, new Blob([JSON.stringify(data)], { type: 'application/json' }), `Séances de ${id.prenom}`))) return;
+  const t = Date.now(), maj = e.seances.map((s) => Object.assign(s, { envoyeLe: t }));
+  await ecrireSur('seances', maj);
+  await ecrireMeta('dernierEnvoi', t);
+  $('#v-tout').checked = false;
+  rendre();
+  toast(etat.dl || !matchMedia('(pointer: coarse)').matches ? `Fichier enregistré : envoie-le à ton entraîneur par WhatsApp ou e-mail.` : `${pl0(maj.length, 'séance envoyée', 'séances envoyées')}.`);
+}
+
+/* ---------- prénom ---------- */
+function ouvrirPrenom() {
+  $('#p-prenom').value = etat.identite ? etat.identite.prenom : '';
+  $('#prenom-erreur').hidden = true;
+  $('#dlg-prenom').showModal();
+  $('#p-prenom').focus();
+}
+async function enregistrerPrenom(e) {
+  e.preventDefault();
+  const p = $('#p-prenom').value.trim().replace(/\s+/g, ' ').slice(0, 40);
+  if (!p) { $('#prenom-erreur').textContent = 'Indique ton prénom ou ton surnom.'; $('#prenom-erreur').hidden = false; return; }
+  const id = etat.identite ? Object.assign({}, etat.identite, { prenom: p }) : nettoyerIdentite({ prenom: p, pratique: 'vtt' });
+  await enregistrerIdentite(id);
+  $('#dlg-prenom').close();
+  if (!location.hash || location.hash === '#accueil') location.hash = '#sorties'; else rendre();
+  rendre();
+}
+
+/* ---------- sauvegarde de l'appareil ---------- */
+async function sauvegarder() {
+  let traces = [];
+  try { traces = await Stock.tout('traces'); } catch (e) { traces = []; }
+  const data = { format: 'team-x-riders-espace-rider', version: 1, exporteLe: new Date().toISOString(), identite: etat.identite, analyses: etat.analyses, seances: etat.seances, traces, dernierEnvoi: etat.meta.dernierEnvoi || null };
+  const nom = `mon-espace-rider-${slug(etat.identite.prenom) || 'rider'}-sauvegarde-${isoLocal(Date.now())}.json`;
+  if (!(await partager(nom, new Blob([JSON.stringify(data)], { type: 'application/json' }), 'Sauvegarde de mon espace rider'))) return;
+  await ecrireMeta('sauvegarde', Date.now());
+  rendre();
+  toast('Sauvegarde enregistrée. Garde le fichier en lieu sûr.');
+}
+async function restaurer(data) {
+  const identite = nettoyerIdentite(data.identite);
+  if (!identite) { toast('Cette sauvegarde est illisible.'); return; }
+  const { seances, traces } = nettoyerSeances(data.seances, data.traces);
+  const analyses = (Array.isArray(data.analyses) ? data.analyses : []).map(nettoyerAnalyse).filter(Boolean);
+  const quand = Date.parse(data.exporteLe);
+  const ok = await confirmer('Restaurer cette sauvegarde ?', `Sauvegarde de ${identite.prenom}${Number.isFinite(quand) ? ' du ' + dfCourtAn.format(quand) : ''} : ${pl0(seances.length, 'séance', 'séances')}, ${pl0(analyses.length, 'plan ou bilan', 'plans et bilans')}.\n\nElle remplace tout ce qui est enregistré sur cet appareil.`, 'Restaurer', 'prim');
+  if (!ok) return;
+  try {
+    for (const s of ['seances', 'traces', 'meta']) await Stock.vider(s);
+    for (let i = 0; i < traces.length; i += 200) await Stock.ecrire('traces', traces.slice(i, i + 200));
+    await Stock.ecrire('seances', seances);
+  } catch (e) { toast('Restauration impossible : l\'espace du navigateur est peut-être plein.'); return; }
+  etat.meta = {};
+  await enregistrerIdentite(identite);
+  await enregistrerAnalyses(analyses);
+  if (nombreOuNul(data.dernierEnvoi)) await ecrireMeta('dernierEnvoi', data.dernierEnvoi);
+  await recharger();
+  location.hash = '#plan';
+  rendre();
+  toast(`Sauvegarde restaurée : ${pl0(seances.length, 'séance', 'séances')}.`);
+}
+async function toutEffacer() {
+  if (!(await confirmer('Tout effacer ?', 'Ton profil, tes séances, tes tracés et les plans du club seront supprimés de cet appareil. Télécharge une sauvegarde avant si tu veux les garder.', 'Tout effacer'))) return;
+  try { for (const s of ['seances', 'traces', 'meta']) await Stock.vider(s); } catch (e) { toast('Effacement impossible.'); return; }
+  etat.meta = {}; etat.identite = null; etat.analyses = []; etat.seances = []; etat.traces.clear();
+  location.hash = '';
+  rendre();
+  toast('Toutes les données de cet appareil ont été effacées.');
+}
+
+/* ======================= Appli installable sur le téléphone ======================= */
+const PWA = !!document.querySelector('link[rel="manifest"]') && !(window.claude && typeof window.claude.use === 'function');
+const estInstallee = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+const estIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let invite = null;
+function modeInstallation() {
+  if (!PWA) return 'apercu';
+  if (estInstallee()) return 'installee';
+  if (invite) return 'bouton';
+  if (estIOS()) return 'ios';
+  return 'menu';
+}
+const plusTard = () => { try { return +localStorage.getItem('txr-installer-plus-tard') || 0; } catch (e) { return 0; } };
+function bandeauInstallation() {
+  const m = modeInstallation();
+  if ((m !== 'bouton' && m !== 'ios') || Date.now() - plusTard() < 14 * JOUR) return '';
+  const donnees = etat.seances.length > 0 || etat.analyses.length > 0;
+  if (m === 'bouton') {
+    return `<div class="installer"><p><b>Installe Mon espace rider</b> : une icône sur ton écran d'accueil, et l'appli fonctionne même sans connexion.</p><div class="rang"><button type="button" class="prim" data-installer>Installer</button><button type="button" data-plus-tard>Plus tard</button></div></div>`;
+  }
+  return `<div class="installer"><p><b>Installe l'appli sur ton iPhone</b> : dans Safari, touche le bouton Partager (le carré avec une flèche), puis « Sur l'écran d'accueil ». ${donnees
+    ? 'L\'appli installée ne voit pas les données gardées dans Safari : télécharge d\'abord une sauvegarde dans Réglages, puis restaure-la dans l\'appli.'
+    : 'Fais-le avant d\'ouvrir le fichier du club : l\'appli installée ne voit pas les données gardées dans Safari.'}</p><div class="rang"><button type="button" data-plus-tard>Plus tard</button></div></div>`;
+}
+function rendreInstallation() {
+  const m = modeInstallation(), z = $('#r-install');
+  if (!z) return;
+  const textes = {
+    apercu: '<p class="muet">Cette version sert d\'aperçu. Les riders installent l\'appli depuis la page en ligne du club.</p>',
+    installee: '<p>L\'appli est installée sur cet appareil : elle s\'ouvre depuis l\'écran d\'accueil et fonctionne même sans connexion.</p>',
+    bouton: '<p>Installe l\'appli : une icône sur l\'écran d\'accueil, une fenêtre à elle, et le fonctionnement sans connexion.</p><div class="rang"><button type="button" class="prim" data-installer>Installer l\'appli</button></div>',
+    ios: '<ol class="etapes"><li>Ouvre cette page dans Safari.</li><li>Touche le bouton Partager, le carré avec une flèche.</li><li>Choisis « Sur l\'écran d\'accueil », puis « Ajouter ».</li></ol><p class="aide">L\'appli installée garde ses données à part de Safari : si tu as déjà commencé dans Safari, télécharge une sauvegarde ici et restaure-la dans l\'appli. Une fois installée, elle garde tes données même si tu ne l\'ouvres pas pendant plusieurs semaines.</p>',
+    menu: '<p>Dans le menu du navigateur, choisis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ». Sur ordinateur, l\'appli s\'ouvre alors dans sa propre fenêtre.</p>'
+  };
+  z.innerHTML = textes[m];
+}
+async function installer() {
+  if (!invite) return;
+  const e = invite;
+  invite = null;
+  try {
+    e.prompt();
+    const c = await e.userChoice;
+    if (c && c.outcome === 'dismissed') invite = e;
+  } catch (err) { /* refus ou navigateur sans invite */ }
+  rendre();
+}
+function lierInstallation() {
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); invite = e; rendre(); });
+  window.addEventListener('appinstalled', () => { invite = null; rendre(); toast('Appli installée : retrouve-la sur ton écran d\'accueil.'); });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-installer]')) installer();
+    else if (e.target.closest('[data-plus-tard]')) { try { localStorage.setItem('txr-installer-plus-tard', String(Date.now())); } catch (err) { /* facultatif */ } rendre(); }
+  });
+  if (PWA && 'serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+    navigator.serviceWorker.register('sw.js').catch(() => { /* l'appli marche aussi sans */ });
+  }
+}
+
+/* ======================= Navigation et événements ======================= */
+function route() {
+  const h = location.hash.replace('#', ''), avant = etat.vue;
+  etat.vue = ['plan', 'sorties', 'envoyer', 'reglages'].includes(h) ? h : 'plan';
+  if (avant !== etat.vue) { etat.journalMax = 30; window.scrollTo(0, 0); }
+  rendre();
+}
+function action(nom) {
+  if (nom === 'fichier-club') $('#f-club').click();
+  else if (nom === 'sans-fichier') ouvrirPrenom();
+  else if (nom === 'import') ouvrirImport();
+  else if (nom === 'ajout') ouvrirSeance();
+}
+function prevueDe(cle) {
+  const p4 = dernierPlan('plan4'), [i, j] = String(cle).split('.').map(Number);
+  return p4 && p4.contenu.semaines[i] ? p4.contenu.semaines[i].seances[j] || null : null;
+}
+function lier() {
+  lierInstallation();
+  window.addEventListener('hashchange', route);
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    const a = t.closest('[data-action]');
+    if (a) { action(a.dataset.action); return; }
+    const f = t.closest('[data-fermer]');
+    if (f) { f.closest('dialog')?.close(); return; }
+    const l = t.closest('.ligne[data-id]');
+    if (l) { ouvrirSeance(l.dataset.id); return; }
+    const s = t.closest('[data-seance]');
+    if (s) { ouvrirSeance(s.dataset.seance); return; }
+    const p = t.closest('[data-faite]');
+    if (p) { const x = prevueDe(p.dataset.faite); if (x) ouvrirSeance(null, { prevue: x }); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ligne[data-id]')) { e.preventDefault(); ouvrirSeance(e.target.dataset.id); }
+  });
+  $('#f-club').onchange = (e) => { const fi = e.target.files[0]; if (fi) ouvrirJSON(fi); e.target.value = ''; };
+  // séance
+  $('#form-seance').addEventListener('submit', enregistrerSeance);
+  $('#f-rpe').addEventListener('change', majRpe);
+  $('#btn-suppr').onclick = () => { if (seanceEdit) supprimerSeance(seanceEdit); };
+  $('#form-prenom').addEventListener('submit', enregistrerPrenom);
+  // journal
+  $('#s-filtre').onchange = (e) => { etat.filtreNoter = e.target.checked; etat.journalMax = 30; rendreSorties(); };
+  $('#s-plus').onclick = () => { etat.journalMax += 30; rendreSorties(); };
+  // import
+  $$('#i-mode button').forEach((b) => { b.onclick = () => choisirMode(b.dataset.mode); });
+  const depot = $('#depot'), input = $('#i-fichiers'), aDepot = $('#a-depot'), aInput = $('#a-fichier');
+  depot.onclick = () => input.click();
+  aDepot.onclick = () => aInput.click();
+  for (const z of [depot, aDepot]) {
+    z.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); z.click(); } };
+    for (const ev of ['dragenter', 'dragover']) z.addEventListener(ev, (e) => { e.preventDefault(); z.classList.add('survol'); });
+    for (const ev of ['dragleave', 'drop']) z.addEventListener(ev, () => z.classList.remove('survol'));
+  }
+  input.onchange = () => { if (input.files.length) ouvrirImport(input.files); input.value = ''; };
+  aInput.onchange = () => { if (aInput.files.length) lireArchiveUI(aInput.files[0]); aInput.value = ''; };
+  const regle = () => {
+    if (!archive) return;
+    if (archive.ctrl) archive.ctrl.abort();
+    archive = null;
+    $('#a-etat').innerHTML = '<p class="muet">Réglage changé : dépose à nouveau l\'archive.</p>';
+    majBoutonImport();
+  };
+  $('#a-periode').onchange = regle;
+  $('#a-autres').onchange = regle;
+  $('#dlg-import').addEventListener('dragover', (e) => e.preventDefault());
+  $('#dlg-import').addEventListener('drop', (e) => { e.preventDefault(); e.stopPropagation(); if (e.dataTransfer?.files?.length) ouvrirImport(e.dataTransfer.files); });
+  $('#dlg-import').addEventListener('close', () => { if (archive && archive.ctrl && archive.etat === 'lecture') archive.ctrl.abort(); });
+  window.addEventListener('dragover', (e) => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+  window.addEventListener('drop', (e) => {
+    if (!e.dataTransfer || !e.dataTransfer.files.length) return;
+    e.preventDefault();
+    if (document.querySelector('dialog[open]')) return;
+    const fs = e.dataTransfer.files;
+    if (!etat.identite) { const j = [...fs].find((f) => /\.json$/i.test(f.name)); if (j) ouvrirJSON(j); return; }
+    ouvrirImport(fs);
+  });
+  $('#lot').addEventListener('change', (e) => {
+    const c = e.target.dataset.c, p = e.target.dataset.p;
+    if (c !== undefined) { const it = lot[+c]; it.inclure = e.target.checked; if (it.statut === 'doublon') it.force = e.target.checked; rendreLot(); }
+    if (p !== undefined) lot[+p].pratique = e.target.value;
+  });
+  $('#btn-importer').onclick = importer;
+  // envoi
+  $('#v-tout').onchange = () => rendreEnvoyer();
+  $('#v-gps').onchange = () => { try { localStorage.setItem('txr-rider-gps', $('#v-gps').checked ? '1' : '0'); } catch (e) { /* facultatif */ } preparerEnvoi(); };
+  $('#v-envoyer').onclick = envoyerAuClub;
+  // réglages
+  $('#r-prenom-btn').onclick = ouvrirPrenom;
+  $('#r-sauver').onclick = sauvegarder;
+  $('#r-restaurer').onclick = () => $('#r-fichier').click();
+  $('#r-fichier').onchange = (e) => { const fi = e.target.files[0]; if (fi) ouvrirJSON(fi); e.target.value = ''; };
+  $('#r-effacer').onclick = toutEffacer;
+  $('#r-persist-btn').onclick = async () => {
+    try { etat.persiste = !!(await navigator.storage.persist()); } catch (e) { etat.persiste = false; }
+    toast(etat.persiste ? 'Stockage durable activé.' : 'Le navigateur n\'a pas accepté : garde une sauvegarde à jour.');
+    rendreReglages();
+  };
+}
+function preparer() {
+  $('#f-objectif').innerHTML = '<option value="">Non précisé</option>' + OBJECTIFS.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
+  $('#f-pratique').innerHTML = PRATIQUES.map(([k, l]) => `<label><input type="radio" name="pratique" value="${k}"><span>${l}</span></label>`).join('');
+  $('#f-rpe').innerHTML = RPE.slice(1).map((l, i) => `<label title="${l}"><input type="radio" name="rpe" value="${i + 1}" aria-label="${i + 1} sur 10, ${l.toLowerCase()}"><span>${i + 1}</span></label>`).join('');
+  $('#f-ressenti').innerHTML = RESSENTI.slice(1).map((l, i) => `<label><input type="radio" name="ressenti" value="${i + 1}"><span>${l}</span></label>`).join('');
+  $('#a-periode').innerHTML = periodesArchive().map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('');
+  try { $('#v-gps').checked = localStorage.getItem('txr-rider-gps') === '1'; } catch (e) { /* facultatif */ }
+  const logo = $('#logo');
+  const repli = () => { const s = document.createElement('span'); s.className = 'logo-txt'; s.textContent = 'TEAM X-RIDERS'; logo.replaceWith(s); };
+  if (logo.complete && !logo.naturalWidth) repli(); else logo.addEventListener('error', repli);
+}
+async function demarrer() {
+  preparer();
+  lier();
+  await Stock.ouvrir();
+  await recharger();
+  route();
+  try { etat.persiste = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null; } catch (e) { etat.persiste = null; }
+  if (window.claude && typeof window.claude.use === 'function') {
+    try { etat.dl = (await window.claude.use('downloads')) || null; } catch (e) { etat.dl = null; }
+  }
+}
+demarrer();
+
+}
+</script>
+</body>
+</html>
