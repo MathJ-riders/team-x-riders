@@ -1,7 +1,7 @@
 {
   "name": "Mon espace rider · Team X-Riders",
   "short_name": "X-Riders",
-  "description": "Ton plan d'entraînement, tes sorties et l'envoi au club Team X-Riders.",
+  "description": "Ton plan d'entraînement, tes sorties et l'envoi de tes séances à la Team X-Riders.",
   "lang": "fr",
   "dir": "ltr",
   "id": "./",

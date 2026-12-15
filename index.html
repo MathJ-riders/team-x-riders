@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mon espace rider · Team X-Riders</title>
-<meta name="claude:search" content="Mon espace rider Team X-Riders : application personnelle d'un jeune cycliste de l'association, sans compte. Ouverture du fichier envoyé par l'entraîneur (plan des 4 semaines, plan de saison, bilans, courses visées), plan affiché semaine par semaine avec les sorties réalisées en face, import des sorties FIT, GPX, TCX et de l'archive Strava ou Garmin, intensité et ressenti à noter, envoi du fichier de séances au club par WhatsApp ou e-mail. Fond bleu nuit aux couleurs aurore. Données gardées sur l'appareil.">
+<meta name="claude:search" content="Mon espace rider Team X-Riders : application personnelle d'un jeune cycliste de l'association, sans compte. Ouverture du fichier envoyé par la team (plan des 4 semaines, plan de saison, bilans, courses visées), plan affiché semaine par semaine avec les sorties réalisées en face, import des sorties FIT, GPX, TCX et de l'archive Strava ou Garmin, intensité et ressenti à noter, envoi du fichier de séances à la team par WhatsApp ou e-mail. Fond bleu nuit aux couleurs aurore. Données gardées sur l'appareil.">
 <meta name="theme-color" content="#0E1640">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -223,6 +223,10 @@ details.aide-export div{display:grid;gap:8px;font-size:14px;color:var(--ink2);pa
 .carte{position:relative;background:var(--creux);border-radius:16px;overflow:hidden}
 .carte svg{display:block;width:100%}
 .det-notes{white-space:pre-wrap;background:var(--creux);border-radius:14px;padding:14px 16px}
+#dm-corps dl{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:8px 18px;margin:0}#dm-corps dt{color:var(--ink2)}#dm-corps dd{margin:0}
+@media(max-width:560px){#dm-corps dl{grid-template-columns:1fr;gap:2px}#dm-corps dd{margin-bottom:8px}}
+#dm-corps .nw{white-space:nowrap}@media(max-width:560px){#dm-corps .nw{white-space:normal;overflow-wrap:anywhere}}
+.dm-note{padding:10px 12px;border-radius:12px;background:var(--creux);color:var(--ink2)}
 .e-bloc{display:grid;gap:10px;padding-block:6px 14px;border-bottom:1px solid var(--trait)}.e-bloc:last-of-type{border-bottom:0}.e-bloc h3{margin:0;font-size:17px}
 .e-liste{display:grid;gap:8px}.e-ligne{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--creux);cursor:pointer}
 .e-ligne input{width:20px;height:20px;margin-top:2px}.e-ligne small{display:block;color:var(--ink3);font-size:13px;margin-top:2px}
@@ -276,9 +280,15 @@ details.pan>summary h2{font-size:18px}
 .envoi{gap:14px}
 .duree{display:flex;align-items:center;gap:8px}.duree input{width:5.5em}.duree span{color:var(--ink2)}
 .champs.trois{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.champs.deux{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .pied .espace{flex:1}
 .installer{display:grid;gap:10px;margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,rgba(232,80,158,.18),rgba(200,182,242,.12) 50%,rgba(79,224,180,.16));border:1px solid rgba(200,182,242,.35)}
 .etapes{margin:0;padding-left:22px;display:grid;gap:4px}
+.adherer{border-color:var(--lavande);color:var(--ink)}
+.adherer-accueil{display:grid;gap:10px;margin-top:8px;padding:16px;border-radius:16px;background:linear-gradient(120deg,rgba(232,80,158,.16),rgba(79,224,180,.12));border:1px solid rgba(200,182,242,.3)}
+.note-adhesion{color:var(--ink2)}
+.accord{align-items:flex-start;min-height:0;padding-block:6px}.accord input{margin-top:5px;flex:none;width:20px;height:20px}
+.second-contact summary{cursor:pointer;color:var(--lavande);padding-block:6px}
 @media(max-width:560px){#s-semaines div{grid-template-columns:1fr;gap:4px}#s-semaines span{font-size:14px}}
 </style>
 </head>
@@ -302,12 +312,16 @@ details.pan>summary h2{font-size:18px}
   <section class="accueil">
     <p class="sur">Team X-Riders</p>
     <h1>Mon espace rider</h1>
-    <p class="intro">Retrouve ton plan d'entraînement, importe tes sorties et envoie-les à ton entraîneur.</p>
+    <p class="intro">Retrouve ton plan d'entraînement, importe tes sorties et envoie-les à la team.</p>
     <div class="rang">
-      <button type="button" class="prim" data-action="fichier-club">Ouvrir le fichier du club</button>
+      <button type="button" class="prim" data-action="fichier-team">Ouvrir le fichier de la team</button>
       <button type="button" data-action="sans-fichier">Commencer sans fichier</button>
     </div>
-    <p class="aide">Ton entraîneur t'envoie un fichier par WhatsApp ou par e-mail : enregistre-le sur ton téléphone ou ton ordinateur, puis ouvre-le ici.</p>
+    <div class="adherer-accueil">
+      <p><b>Pas encore dans la team ?</b> Fais ta demande d'adhésion avec un parent : la team crée ta fiche et t'envoie ton premier plan.</p>
+      <div class="rang"><button type="button" class="adherer" data-action="adherer">Adhérer à la team</button></div>
+    </div>
+    <p class="aide">La team t'envoie un fichier par WhatsApp ou par e-mail : enregistre-le sur ton téléphone ou ton ordinateur, puis ouvre-le ici.</p>
     <p class="aide">Tes données restent sur cet appareil. Rien ne part tant que tu ne l'envoies pas toi-même.</p>
   </section>
 </main>
@@ -320,15 +334,16 @@ details.pan>summary h2{font-size:18px}
   </section>
   <div id="p-vide" class="pan vide" hidden>
     <h2>Pas encore de plan</h2>
-    <p class="muet">Quand ton entraîneur t'envoie un fichier, ouvre-le ici : ton plan s'affiche semaine par semaine, avec tes sorties en face.</p>
-    <div class="rang"><button type="button" class="prim" data-action="fichier-club">Ouvrir le fichier du club</button></div>
+    <p class="muet">Quand la team t'envoie un fichier, ouvre-le ici : ton plan s'affiche semaine par semaine, avec tes sorties en face.</p>
+    <p class="note-adhesion" id="p-adhesion" hidden></p>
+    <div class="rang"><button type="button" class="prim" data-action="fichier-team">Ouvrir le fichier de la team</button><button type="button" class="adherer" data-action="adherer" id="p-adherer" hidden>Adhérer à la team</button></div>
   </div>
   <div id="p-mot"></div>
   <div id="p-plan4"></div>
   <div id="p-courses"></div>
   <div id="p-saison"></div>
   <div id="p-annuel"></div>
-  <p class="pied-vue" id="p-pied" hidden><span class="muet" id="p-fichier"></span><button type="button" data-action="fichier-club">Ouvrir un nouveau fichier du club</button></p>
+  <p class="pied-vue" id="p-pied" hidden><span class="muet" id="p-fichier"></span><button type="button" data-action="fichier-team">Ouvrir un nouveau fichier de la team</button></p>
 </main>
 
 <main id="vue-sorties" class="vue wrap etroite" hidden>
@@ -358,16 +373,16 @@ details.pan>summary h2{font-size:18px}
 
 <main id="vue-envoyer" class="vue wrap etroite" hidden>
   <section class="tetevue">
-    <p class="sur">Envoyer au club</p>
+    <p class="sur">Envoyer à la team</p>
     <h1 id="v-titre"></h1>
     <p class="muet" id="v-sous"></p>
   </section>
   <section class="pan envoi">
     <label class="bascule"><input type="checkbox" id="v-tout"> Renvoyer toutes mes séances <span class="muet" id="v-tout-n"></span></label>
-    <label class="bascule"><input type="checkbox" id="v-gps"> Joindre les tracés GPS, pour que ton entraîneur voie la carte de tes sorties</label>
+    <label class="bascule"><input type="checkbox" id="v-gps"> Joindre les tracés GPS, pour que la team voie la carte de tes sorties</label>
     <p class="note-alerte" id="v-anoter" hidden></p>
-    <div class="rang"><button type="button" class="prim" id="v-envoyer" disabled>Envoyer au club</button></div>
-    <p class="aide" id="v-aide">Sur téléphone, choisis WhatsApp ou ton application d'e-mail et envoie le fichier à ton entraîneur. Sur ordinateur, le fichier est téléchargé : joins-le à un message.</p>
+    <div class="rang"><button type="button" class="prim" id="v-envoyer" disabled>Envoyer à la team</button></div>
+    <p class="aide" id="v-aide">Sur téléphone, choisis WhatsApp ou ton application d'e-mail et envoie le fichier à la team. Sur ordinateur, le fichier est téléchargé : joins-le à un message.</p>
     <p class="aide">Le fichier contient tes séances : dates, durées, distances, dénivelés, vitesses, fréquence cardiaque, intensité, ressenti et notes.</p>
   </section>
 </main>
@@ -377,7 +392,11 @@ details.pan>summary h2{font-size:18px}
   <section class="pan reglage">
     <h2>Mon profil</h2>
     <dl class="infos" id="r-infos"></dl>
-    <div class="rang"><button type="button" id="r-prenom-btn">Modifier mon prénom</button><button type="button" data-action="fichier-club">Ouvrir un fichier du club</button></div>
+    <div class="rang"><button type="button" id="r-prenom-btn">Modifier mon prénom</button><button type="button" data-action="fichier-team">Ouvrir un fichier de la team</button></div>
+  </section>
+  <section class="pan reglage">
+    <h2>Adhésion</h2>
+    <div id="r-adhesion"></div>
   </section>
   <section class="pan reglage">
     <h2>Appli sur mon téléphone</h2>
@@ -453,7 +472,7 @@ details.pan>summary h2{font-size:18px}
     <fieldset><legend>Pratique</legend><div class="choix" id="f-pratique"></div></fieldset>
     <div class="champs">
       <label>Objectif de la séance <select id="f-objectif"></select></label>
-      <label>Titre <input type="text" id="f-titre" maxlength="80" placeholder="Sortie club, fractionné…"></label>
+      <label>Titre <input type="text" id="f-titre" maxlength="80" placeholder="Sortie team, fractionné…"></label>
     </div>
     <div class="champs trois">
       <label>Durée <span class="duree"><input type="number" id="f-h" min="0" max="24" inputmode="numeric" aria-label="Heures"><span>h</span><input type="number" id="f-min" min="0" max="59" inputmode="numeric" aria-label="Minutes"><span>min</span></span></label>
@@ -462,9 +481,66 @@ details.pan>summary h2{font-size:18px}
     </div>
     <fieldset><legend>Intensité ressentie <span class="muet" id="rpe-lib"></span></legend><div class="choix rpe" id="f-rpe"></div></fieldset>
     <fieldset><legend>Comment je me sentais</legend><div class="choix" id="f-ressenti"></div></fieldset>
-    <label>Notes pour mon entraîneur <textarea id="f-notes" maxlength="2000" placeholder="Parcours, sensations, matériel…"></textarea></label>
+    <label>Mes notes, lues pour préparer mes plans <textarea id="f-notes" maxlength="2000" placeholder="Parcours, sensations, matériel…"></textarea></label>
     <p class="etat-alerte" id="seance-erreur" hidden></p>
     <div class="pied"><button type="button" class="danger" id="btn-suppr" hidden>Supprimer</button><span class="espace"></span><button type="button" data-fermer>Annuler</button><button type="submit" class="prim" id="btn-enreg">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<dialog class="dlg" id="dlg-adhesion" aria-labelledby="h-adhesion">
+  <form class="corps" id="form-adhesion" novalidate>
+    <div class="dlg-tete"><h2 id="h-adhesion">Adhérer à la Team X-Riders</h2><button type="button" class="fermer" data-fermer aria-label="Fermer">×</button></div>
+    <p class="aide">Remplis la demande avec un parent. Elle part à la team par WhatsApp ou par e-mail : la team crée ta fiche et t'envoie ton premier plan.</p>
+    <div class="section-form">
+      <h3>Le rider</h3>
+      <div class="champs">
+        <label>Prénom <input type="text" id="ad-prenom" maxlength="40" autocomplete="given-name" required></label>
+        <label>Nom <input type="text" id="ad-nom" maxlength="60" autocomplete="family-name" required></label>
+        <label>Date de naissance <input type="date" id="ad-naissance" required></label>
+        <label>Pour les catégories de course <select id="ad-sexe"><option value="">Non précisé</option></select></label>
+      </div>
+      <p class="muet petit" id="ad-age" aria-live="polite"></p>
+    </div>
+    <div class="section-form">
+      <h3>Sa pratique</h3>
+      <fieldset><legend>Disciplines</legend><div class="choix" id="ad-disciplines"></div></fieldset>
+      <div class="champs">
+        <label>Niveau <select id="ad-niveau"></select></label>
+        <label>Licence, si le rider en a une <input type="text" id="ad-licence" maxlength="60" placeholder="Fédération et numéro"></label>
+      </div>
+      <label>Objectifs <textarea id="ad-objectifs" maxlength="800" placeholder="Progresser en descente, découvrir le cyclo-cross…"></textarea></label>
+      <label>Courses visées <textarea id="ad-courses" maxlength="600" placeholder="Nom des courses et dates, si tu les connais"></textarea></label>
+      <fieldset><legend>Jours où l'entraînement est possible</legend><div class="choix" id="ad-jours"></div></fieldset>
+      <div class="champs"><label>Durée maximale d'une séance (minutes) <input type="number" id="ad-dureemax" min="15" max="600" step="5" inputmode="numeric"></label></div>
+    </div>
+    <div class="section-form">
+      <h3>Responsable légal</h3>
+      <div class="champs deux">
+        <label>Nom et prénom <input type="text" id="ad-k1-nom" maxlength="80" autocomplete="name"></label>
+        <label>Lien avec le rider <select id="ad-k1-lien"></select></label>
+        <label>Téléphone <input type="tel" id="ad-k1-tel" maxlength="30" autocomplete="tel"></label>
+        <label>E-mail <input type="email" id="ad-k1-email" maxlength="120" autocomplete="email"></label>
+      </div>
+      <details class="second-contact"><summary>Ajouter un second contact</summary>
+        <div class="champs deux">
+          <label>Nom et prénom <input type="text" id="ad-k2-nom" maxlength="80"></label>
+          <label>Lien avec le rider <select id="ad-k2-lien"></select></label>
+          <label>Téléphone <input type="tel" id="ad-k2-tel" maxlength="30"></label>
+          <label>E-mail <input type="email" id="ad-k2-email" maxlength="120"></label>
+        </div>
+      </details>
+      <label>Adresse postale <textarea id="ad-adresse" maxlength="300" rows="2" autocomplete="street-address"></textarea></label>
+    </div>
+    <div class="section-form">
+      <h3>Tenue et autorisations</h3>
+      <div class="champs"><label>Taille de tenue <select id="ad-tenue"></select></label></div>
+      <label class="bascule accord"><input type="checkbox" id="ad-photos"> J'autorise la publication de photos du rider sur les pages de la team (Facebook, Instagram).</label>
+      <label class="bascule accord"><input type="checkbox" id="ad-ia"> J'ai compris que les plans d'entraînement sont rédigés par une IA à partir des séances, sans relecture, et qu'ils sont à adapter aux sensations du rider.</label>
+      <label class="bascule accord"><input type="checkbox" id="ad-donnees"> J'accepte que la Team X-Riders garde ces informations pour gérer l'adhésion et le suivi sportif du rider.</label>
+      <label>Message pour la team <textarea id="ad-message" maxlength="1000"></textarea></label>
+    </div>
+    <p class="etat-alerte" id="adhesion-erreur" role="alert" hidden></p>
+    <div class="pied"><button type="button" data-fermer>Annuler</button><button type="submit" class="prim">Envoyer ma demande</button></div>
   </form>
 </dialog>
 
@@ -472,7 +548,7 @@ details.pan>summary h2{font-size:18px}
   <form class="corps" id="form-prenom" novalidate>
     <div class="dlg-tete"><h2 id="h-prenom">Ton prénom</h2><button type="button" class="fermer" data-fermer aria-label="Fermer">×</button></div>
     <label>Prénom ou surnom <input type="text" id="p-prenom" maxlength="40" autocomplete="given-name" required></label>
-    <p class="aide">Il s'affiche dans ton espace et dans le fichier que tu envoies au club.</p>
+    <p class="aide">Il s'affiche dans ton espace et dans le fichier que tu envoies à la team.</p>
     <p class="etat-alerte" id="prenom-erreur" hidden></p>
     <div class="pied"><button type="button" data-fermer>Annuler</button><button type="submit" class="prim">Valider</button></div>
   </form>
@@ -486,7 +562,7 @@ details.pan>summary h2{font-size:18px}
   </div>
 </dialog>
 
-<input type="file" id="f-club" accept=".json,application/json" hidden>
+<input type="file" id="f-team" accept=".json,application/json" hidden>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script>
 {
@@ -1076,6 +1152,42 @@ const charge = (s) => (s.rpe && duree(s) ? Math.round((duree(s) / 60) * s.rpe) :
 const TITRES = { vtt: 'Sortie VTT', cx: 'Séance de cyclo-cross', route: 'Sortie route', gravel: 'Sortie gravel', ht: 'Séance de home trainer', autre: 'Séance' };
 const titreSeance = (s) => s.titre || TITRES[s.pratique] || 'Séance';
 
+/* fiche et adhésion : définitions communes */
+const NIVEAUX = [['decouverte', 'Découverte'], ['loisir', 'Loisir'], ['regional', 'Compétition départementale ou régionale'], ['national', 'Compétition nationale']];
+const NIV = Object.fromEntries(NIVEAUX);
+const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+const JOURS_LONG = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+const LIENS = ['Mère', 'Père', 'Tuteur ou tutrice', 'Autre'];
+const nomComplet = (r) => (r ? [r.nom, r.nomFamille].filter(Boolean).join(' ') : '');
+// catégorie FFC selon l'âge atteint dans l'année de la saison (à partir de septembre : année suivante)
+function categorie(r, t = Date.now()) {
+  if (!r || !Number.isInteger(r.naissance)) return null;
+  const d = new Date(t), annee = d.getMonth() >= 8 ? d.getFullYear() + 1 : d.getFullYear(), age = annee - r.naissance;
+  const [code, nom] = age <= 4 ? ['Baby vélo', ''] : age <= 6 ? ['U7', 'prélicencié'] : age <= 8 ? ['U9', 'poussin'] : age <= 10 ? ['U11', 'pupille']
+    : age <= 12 ? ['U13', 'benjamin'] : age <= 14 ? ['U15', 'minime'] : age <= 16 ? ['U17', 'cadet'] : age <= 18 ? ['U19', 'junior'] : age <= 22 ? ['U23', 'espoir'] : ['Senior', ''];
+  return { code, nom, age, annee };
+}
+function libCategorie(r) {
+  if (r.categorie) return r.categorie;
+  const c = categorie(r);
+  return c ? (c.nom ? `${c.code} · ${c.nom}` : c.code) : '';
+}
+const telLien = (t) => { const v = String(t || '').replace(/[^\d+]/g, ''); return v.length >= 6 ? 'tel:' + v : ''; };
+const mailLien = (m) => (/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(String(m || '').trim()) ? 'mailto:' + String(m).trim() : '');
+const TAILLES = ['8 ans', '10 ans', '12 ans', '14 ans', 'XS', 'S', 'M', 'L', 'XL', 'XXL'];
+const SEXES = [['F', 'Fille'], ['G', 'Garçon']];
+const SEXE = Object.fromEntries(SEXES);
+// âge révolu à une date, à partir d'une date de naissance AAAA-MM-JJ
+function ageA(naissance, t = Date.now()) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(naissance || '');
+  if (!m) return null;
+  const d = new Date(t);
+  let a = d.getFullYear() - +m[1];
+  if (d.getMonth() + 1 < +m[2] || (d.getMonth() + 1 === +m[2] && d.getDate() < +m[3])) a--;
+  return a;
+}
+const fDateNaissance = (s) => { const t = dateISO(s); return t === null ? '' : new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(t); };
+
 /* ======================= Bilans et plans : types et validation ======================= */
 const TYPES_IA = {
   semaine: { lib: 'Bilan de la semaine', tier: 'default' },
@@ -1291,6 +1403,36 @@ function nettoyerAnalyse(a) {
       periode: { lib: texteCourt(p.lib, 80), debut: nombreOuNul(p.debut), fin: nombreOuNul(p.fin) }, chiffres: ch, contenu: nettoyerIA(a.type, a.contenu) };
   } catch (e) { return null; }
 }
+// demande d'adhésion envoyée depuis Mon espace rider
+function nettoyerAdhesion(d) {
+  if (!d || typeof d !== 'object') return null;
+  const r = d.rider && typeof d.rider === 'object' ? d.rider : {};
+  const prenom = texteCourt(r.prenom, 40).trim().replace(/\s+/g, ' '), nom = texteCourt(r.nom, 60).trim().replace(/\s+/g, ' ');
+  if (!prenom) return null;
+  return {
+    prenom, nom, dateNaissance: typeof r.dateNaissance === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.dateNaissance) ? r.dateNaissance : '', sexe: SEXE[r.sexe] ? r.sexe : '',
+    disciplines: Array.isArray(r.disciplines) ? r.disciplines.filter((x) => DISC[x]) : [], niveau: NIV[r.niveau] ? r.niveau : null,
+    licence: texteCourt(r.licence, 60).trim(), objectifs: texteCourt(r.objectifs, 800).trim(), courses: texteCourt(r.courses, 600).trim(),
+    jours: Array.isArray(r.jours) ? [...new Set(r.jours.filter((j) => Number.isInteger(j) && j >= 0 && j <= 6))] : [],
+    dureeMax: Number.isInteger(r.dureeMax) && r.dureeMax >= 15 && r.dureeMax <= 600 ? r.dureeMax : null, tenue: TAILLES.includes(r.tenue) ? r.tenue : '',
+    contacts: (Array.isArray(d.contacts) ? d.contacts : []).filter((k) => k && typeof k === 'object').slice(0, 2)
+      .map((k) => ({ nom: texteCourt(k.nom, 80).trim(), lien: LIENS.includes(k.lien) ? k.lien : 'Autre', tel: texteCourt(k.tel, 30).trim(), email: texteCourt(k.email, 120).trim() }))
+      .filter((k) => k.nom || k.tel || k.email),
+    adresse: texteCourt(d.adresse, 300).trim(), droitImage: d.droitImage === true ? true : d.droitImage === false ? false : null,
+    accordIA: d.accordIA === true, accordDonnees: d.accordDonnees === true, message: texteCourt(d.message, 1000).trim(),
+    envoyeeLe: Date.parse(d.exporteLe) || Date.now()
+  };
+}
+// rubrique Adhésion d'une fiche de l'appli de la team
+function nettoyerFicheAdhesion(a) {
+  if (!a || typeof a !== 'object') return null;
+  return {
+    dateNaissance: typeof a.dateNaissance === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(a.dateNaissance) ? a.dateNaissance : '', sexe: SEXE[a.sexe] ? a.sexe : '',
+    licence: texteCourt(a.licence, 60), adresse: texteCourt(a.adresse, 300), tenue: TAILLES.includes(a.tenue) ? a.tenue : '',
+    droitImage: a.droitImage === true ? true : a.droitImage === false ? false : null, demandeLe: nombreOuNul(a.demandeLe),
+    accordIA: a.accordIA === true, accordDonnees: a.accordDonnees === true, message: texteCourt(a.message, 1000)
+  };
+}
 
 /* ======================= Mon espace rider : stockage de l'appareil ======================= */
 const Stock = (() => {
@@ -1420,13 +1562,14 @@ function rendre() {
   $('#moi').hidden = !id;
   if (id) {
     $('#moi-nom').textContent = id.prenom;
-    $('#moi-cat').textContent = id.categorie || (id.riderId ? 'Team X-Riders' : 'Pas encore relié au club');
+    $('#moi-cat').textContent = id.categorie || (id.riderId ? 'Team X-Riders' : 'Pas encore relié à la team');
     $('#moi-pastille').style.setProperty('--c', couleurMoi());
   }
   const n = etat.seances.filter(aEnvoyer).length;
   $('#compte-envoi').hidden = !n;
   $('#compte-envoi').textContent = n;
   rendreBandeaux();
+  rendreAdhesion();
   if (vue === 'plan') rendrePlan();
   else if (vue === 'sorties') rendreSorties();
   else if (vue === 'envoyer') rendreEnvoyer();
@@ -1466,7 +1609,7 @@ function rendrePlan() {
   const rien = !etat.analyses.length;
   $('#p-vide').hidden = !rien;
   $('#p-pied').hidden = rien;
-  $('#p-fichier').textContent = id.fichierLe ? `Dernier fichier du club ouvert le ${dfCourtAn.format(id.fichierLe)}.` : '';
+  $('#p-fichier').textContent = id.fichierLe ? `Dernier fichier de la team ouvert le ${dfCourtAn.format(id.fichierLe)}.` : '';
   // en-tête
   if (p4) {
     const c = p4.contenu, toutes = c.semaines.flatMap((w) => w.seances).filter((x) => x.date);
@@ -1480,10 +1623,10 @@ function rendrePlan() {
   } else {
     $('#p-sur').textContent = 'Mon plan';
     $('#p-titre').textContent = rien ? `Bienvenue, ${id.prenom}` : 'Pas de plan des 4 semaines pour l\'instant';
-    $('#p-sous').textContent = rien ? '' : 'Ton entraîneur t\'a envoyé d\'autres documents : ils sont plus bas.';
+    $('#p-sous').textContent = rien ? '' : 'La team t\'a envoyé d\'autres documents : ils sont plus bas.';
   }
-  // mot du coach
-  $('#p-mot').innerHTML = se ? `<article class="ia-res"><header><div><h3>${esc(se.contenu.titre || 'Le mot du coach')}</h3><p class="quand">Bilan de la semaine · ${esc((se.periode && se.periode.lib) || '')} · le ${esc(dfCourt.format(se.creeLe))}</p></div></header>${htmlBilan(se)}</article>` : '';
+  // mot de la team
+  $('#p-mot').innerHTML = se ? `<article class="ia-res"><header><div><h3>${esc(se.contenu.titre || 'Le mot de la team')}</h3><p class="quand">Bilan de la semaine · ${esc((se.periode && se.periode.lib) || '')} · le ${esc(dfCourt.format(se.creeLe))}</p></div></header>${htmlBilan(se)}</article>` : '';
   // plan des 4 semaines
   if (p4) {
     const c = p4.contenu;
@@ -1532,7 +1675,7 @@ function rendreSorties() {
   $('#s-semaines').innerHTML = semaines.map((w, i) => `<div><span>${esc(i === 0 ? 'Cette semaine' : `Sem. du ${dfCourt.format(w.d)}`)}</span><em>${w.t ? `<s style="width:${Math.max(1, (w.t / max) * 78)}%;--c:${c}"></s>` : ''}<b>${esc(w.t ? `${fDuree(w.t)} · ${pl0(w.n, 'séance', 'séances')}` : '—')}</b></em></div>`).join('');
   const aNoter = ss.filter((s) => !s.rpe && s.debut >= plusJours(debutJour(now), -60)).length;
   $('#s-anoter').hidden = !aNoter;
-  $('#s-anoter').textContent = (aNoter > 1 ? `${aNoter} séances récentes n'ont pas d'intensité notée : touche-les` : '1 séance récente n\'a pas d\'intensité notée : touche-la') + ' dans le journal pour indiquer comment c\'était. Ton entraîneur s\'en sert pour suivre ta charge.';
+  $('#s-anoter').textContent = (aNoter > 1 ? `${aNoter} séances récentes n'ont pas d'intensité notée : touche-les` : '1 séance récente n\'a pas d\'intensité notée : touche-la') + ' dans le journal pour indiquer comment c\'était. L\'IA s\'en sert pour adapter tes prochains plans.';
   const liste2 = ss.filter((s) => !etat.filtreNoter || !s.rpe);
   $('#s-vide').hidden = !!ss.length;
   $('#s-liste').innerHTML = liste2.slice(0, etat.journalMax).map((s) => {
@@ -1546,7 +1689,7 @@ function rendreSorties() {
 function rendreEnvoyer() {
   const tout = $('#v-tout').checked, l = etat.seances.filter((s) => tout || aEnvoyer(s)), d = etat.meta.dernierEnvoi;
   $('#v-titre').textContent = l.length ? `${pl0(l.length, 'séance', 'séances')} à envoyer` : 'Tout est envoyé';
-  $('#v-sous').textContent = (d ? `Dernier envoi le ${dfCourtAn.format(d)}.` : 'Aucun envoi pour l\'instant.') + (l.length ? ' Ton entraîneur importe le fichier dans l\'appli du club.' : ' Les nouvelles sorties et les séances que tu complètes apparaîtront ici.');
+  $('#v-sous').textContent = (d ? `Dernier envoi le ${dfCourtAn.format(d)}.` : 'Aucun envoi pour l\'instant.') + (l.length ? ' La team l\'importe dans son appli pour préparer tes prochains plans.' : ' Les nouvelles sorties et les séances que tu complètes apparaîtront ici.');
   $('#v-tout-n').textContent = `(${pl0(etat.seances.length, 'séance', 'séances')})`;
   const sansRpe = l.filter((s) => !s.rpe).length;
   $('#v-anoter').hidden = !sansRpe;
@@ -1561,10 +1704,10 @@ function rendreReglages() {
     ['Prénom', id.prenom],
     ['Catégorie', id.categorie || '—'],
     ['Pratique', [PRAT[id.pratique], ...(id.disciplines || []).filter((d) => d !== id.pratique).map((d) => DISC[d])].filter(Boolean).join(', ')],
-    ['Club', id.riderId ? `Relié à l'appli du club${id.fichierLe ? ` (fichier du ${dfCourtAn.format(id.fichierLe)})` : ''}` : 'Pas encore relié : ouvre le fichier envoyé par ton entraîneur']
+    ['Team', id.riderId ? `Relié à l'appli de la team${id.fichierLe ? ` (fichier du ${dfCourtAn.format(id.fichierLe)})` : ''}` : 'Pas encore relié : ouvre le fichier envoyé par la team']
   ].map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
   const nt = etat.seances.filter((s) => s.aTrace).length;
-  $('#r-chiffres').textContent = `${pl0(etat.seances.length, 'séance', 'séances')}, ${pl0(nt, 'tracé GPS', 'tracés GPS')}, ${pl0(etat.analyses.length, 'plan ou bilan du club', 'plans et bilans du club')}.` + (etat.meta.sauvegarde ? ` Dernière sauvegarde le ${dfCourtAn.format(etat.meta.sauvegarde)}.` : ' Aucune sauvegarde pour l\'instant.');
+  $('#r-chiffres').textContent = `${pl0(etat.seances.length, 'séance', 'séances')}, ${pl0(nt, 'tracé GPS', 'tracés GPS')}, ${pl0(etat.analyses.length, 'plan ou bilan de la team', 'plans et bilans de la team')}.` + (etat.meta.sauvegarde ? ` Dernière sauvegarde le ${dfCourtAn.format(etat.meta.sauvegarde)}.` : ' Aucune sauvegarde pour l\'instant.');
   $('#r-persist').textContent = etat.persiste ? 'Stockage durable activé : le navigateur ne videra pas ces données de lui-même.' : 'Le navigateur peut effacer ces données s\'il manque de place : garde une sauvegarde à jour.';
   $('#r-persist-btn').hidden = !!etat.persiste || !(navigator.storage && navigator.storage.persist);
   rendreInstallation();
@@ -1678,11 +1821,11 @@ async function enregistrerSeance(e) {
   trierSeances();
   $('#dlg-seance').close();
   rendre();
-  toast(ancien ? 'Séance enregistrée.' : 'Séance ajoutée. Pense à l\'envoyer au club.');
+  toast(ancien ? 'Séance enregistrée.' : 'Séance ajoutée. Pense à l\'envoyer à la team.');
 }
 async function supprimerSeance(id) {
   const s = etat.seances.find((x) => x.id === id);
-  if (!s || !(await confirmer('Supprimer cette séance ?', 'Elle disparaîtra de ton espace. Si elle a déjà été envoyée, ton entraîneur la garde dans l\'appli du club.'))) return;
+  if (!s || !(await confirmer('Supprimer cette séance ?', 'Elle disparaîtra de ton espace. Si elle a déjà été envoyée, la team la garde dans son appli.'))) return;
   const t = s.aTrace ? await chargerTrace(id) : null;
   try { await Stock.suppr('seances', id); await Stock.suppr('traces', id); } catch (e) { toast('Suppression impossible.'); return; }
   etat.seances = etat.seances.filter((x) => x.id !== id);
@@ -1802,7 +1945,7 @@ async function importer() {
   if (etat.vue !== 'sorties' && etat.vue !== 'plan') location.hash = '#sorties';
   rendre();
   if (seances.length === 1) ouvrirSeance(seances[0].id, { apresImport: true });
-  else toast(`${seances.length} séances importées. Note leur intensité dans « Mes sorties », puis envoie-les au club.`);
+  else toast(`${seances.length} séances importées. Note leur intensité dans « Mes sorties », puis envoie-les à la team.`);
 }
 
 /* ---------- archive de l'année ---------- */
@@ -1859,12 +2002,12 @@ async function importerArchive() {
   $('#dlg-import').close();
   location.hash = '#sorties';
   rendre();
-  toast(`${pl0(n, 'séance importée', 'séances importées')}. Elles sont prêtes à être envoyées au club.`);
+  toast(`${pl0(n, 'séance importée', 'séances importées')}. Elles sont prêtes à être envoyées à la team.`);
 }
 
-/* ======================= Fichiers échangés avec le club, sauvegarde ======================= */
+/* ======================= Fichiers échangés avec la team, sauvegarde ======================= */
 // Dans Claude : capacité de téléchargement. Ailleurs : partage du téléphone si possible, sinon téléchargement.
-async function partager(nom, blob, titre) {
+async function partager(nom, blob, titre, texte = '') {
   if (!etat.dl && window.claude && typeof window.claude.use === 'function') { try { etat.dl = (await window.claude.use('downloads')) || null; } catch (e) { etat.dl = null; } }
   if (etat.dl) {
     try { const r = await etat.dl.save({ filename: nom, data: blob }); return !!r && (r.status === 'saved' || r.status === 'delivered'); } catch (e) {
@@ -1878,7 +2021,7 @@ async function partager(nom, blob, titre) {
     let ok = false;
     try { ok = navigator.canShare({ files: [fichier] }); } catch (e) { ok = false; }
     if (ok) {
-      try { await navigator.share({ files: [fichier], title: titre }); return true; } catch (e) { if (e && e.name === 'AbortError') return false; }
+      try { await navigator.share(texte ? { files: [fichier], title: titre, text: texte } : { files: [fichier], title: titre }); return true; } catch (e) { if (e && e.name === 'AbortError') return false; }
     }
   }
   try {
@@ -1894,23 +2037,24 @@ async function ouvrirJSON(f) {
   let data = null;
   try { data = JSON.parse(await f.text()); } catch (e) { data = null; }
   const format = data && data.format;
-  if (format === 'team-x-riders-plan') return ouvrirFichierClub(data);
+  if (format === 'team-x-riders-plan') return ouvrirFichierTeam(data);
   if (format === 'team-x-riders-espace-rider') return restaurer(data);
-  if (format === 'team-x-riders-seances') { toast('Ce fichier est celui que tu envoies au club : ton entraîneur l\'ouvre dans l\'appli du club.'); return; }
-  if (format === 'team-x-riders-entrainements') { toast('Ce fichier est une sauvegarde de l\'appli du club : il ne s\'ouvre pas ici.'); return; }
-  toast('Ce fichier n\'a pas été préparé par l\'appli du club Team X-Riders.');
+  if (format === 'team-x-riders-seances') { toast('Ce fichier est celui que tu envoies à la team : il s\'ouvre dans l\'appli de la team.'); return; }
+  if (format === 'team-x-riders-adhesion') { toast('Ce fichier est une demande d\'adhésion : il s\'ouvre dans l\'appli de la team. Envoie-le-lui par WhatsApp ou par e-mail.'); return; }
+  if (format === 'team-x-riders-entrainements') { toast('Ce fichier est une sauvegarde de l\'appli de la team : il ne s\'ouvre pas ici.'); return; }
+  toast('Ce fichier n\'a pas été préparé par l\'appli de la Team X-Riders.');
 }
-async function ouvrirFichierClub(data) {
+async function ouvrirFichierTeam(data) {
   const rr = data.rider && typeof data.rider === 'object' ? data.rider : {};
   const neuve = nettoyerIdentite({ ...rr, riderId: typeof rr.id === 'string' ? rr.id : null, fichierLe: Date.parse(data.exporteLe) || Date.now() });
-  if (!neuve || !neuve.riderId) { toast('Ce fichier du club est incomplet : demande à ton entraîneur de le renvoyer.'); return; }
+  if (!neuve || !neuve.riderId) { toast('Ce fichier de la team est incomplet : demande à la team de le renvoyer.'); return; }
   const id = etat.identite;
   if (id && id.riderId && id.riderId !== neuve.riderId) {
     toast(`Ce fichier est destiné à ${neuve.prenom}, pas à ${id.prenom}. Ouvre-le dans l'espace rider de ${neuve.prenom}, sur son appareil ou dans un autre navigateur.`, { duree: 10000 });
     return;
   }
   if (id && !id.riderId && normaliser(id.prenom) !== normaliser(neuve.prenom)) {
-    if (!(await confirmer(`Ce fichier est au nom de ${neuve.prenom}`, `Ton espace est au nom de ${id.prenom}. Si c'est bien toi, ton espace prendra le nom ${neuve.prenom} et sera relié au club.`, 'C\'est bien moi', 'prim'))) return;
+    if (!(await confirmer(`Ce fichier est au nom de ${neuve.prenom}`, `Ton espace est au nom de ${id.prenom}. Si c'est bien toi, ton espace prendra le nom ${neuve.prenom} et sera relié à la team.`, 'C\'est bien moi', 'prim'))) return;
   }
   const recues = (Array.isArray(data.analyses) ? data.analyses : []).map(nettoyerAnalyse).filter(Boolean).map((a) => Object.assign(a, { riderId: null }));
   const parId = new Map(etat.analyses.map((a) => [a.id, a]));
@@ -1922,10 +2066,10 @@ async function ouvrirFichierClub(data) {
   if (location.hash !== '#plan') location.hash = '#plan'; else { etat.vue = 'plan'; rendre(); }
   rendre();
   window.scrollTo(0, 0);
-  toast(recues.length ? `Fichier du club ouvert : ${types.join(', ')}.` : 'Fichier du club ouvert : ta fiche et tes courses sont à jour.');
+  toast(recues.length ? `Fichier de la team ouvert : ${types.join(', ')}.` : 'Fichier de la team ouvert : ta fiche et tes courses sont à jour.');
 }
 
-/* ---------- envoi au club ---------- */
+/* ---------- envoi à la team ---------- */
 let prepa = 0;
 async function preparerEnvoi() {
   const n = ++prepa, tout = $('#v-tout').checked, gps = $('#v-gps').checked, ss = etat.seances.filter((s) => tout || aEnvoyer(s));
@@ -1936,9 +2080,9 @@ async function preparerEnvoi() {
   if (n !== prepa) return;
   etat.envoi = { seances: ss, traces, gps };
   $('#v-envoyer').disabled = !ss.length;
-  $('#v-envoyer').textContent = ss.length ? `Envoyer ${pl0(ss.length, 'séance', 'séances')} au club` : 'Envoyer au club';
+  $('#v-envoyer').textContent = ss.length ? `Envoyer ${pl0(ss.length, 'séance', 'séances')} à la team` : 'Envoyer à la team';
 }
-async function envoyerAuClub() {
+async function envoyerALaTeam() {
   const e = etat.envoi, id = etat.identite;
   if (!e || !e.seances.length || !id) return;
   const avecTrace = new Set(e.traces.map((t) => t.id));
@@ -1955,7 +2099,7 @@ async function envoyerAuClub() {
   await ecrireMeta('dernierEnvoi', t);
   $('#v-tout').checked = false;
   rendre();
-  toast(etat.dl || !matchMedia('(pointer: coarse)').matches ? `Fichier enregistré : envoie-le à ton entraîneur par WhatsApp ou e-mail.` : `${pl0(maj.length, 'séance envoyée', 'séances envoyées')}.`);
+  toast(etat.dl || !matchMedia('(pointer: coarse)').matches ? `Fichier enregistré : envoie-le à la team par WhatsApp ou e-mail.` : `${pl0(maj.length, 'séance envoyée', 'séances envoyées')}.`);
 }
 
 /* ---------- prénom ---------- */
@@ -2010,7 +2154,7 @@ async function restaurer(data) {
   toast(`Sauvegarde restaurée : ${pl0(seances.length, 'séance', 'séances')}.`);
 }
 async function toutEffacer() {
-  if (!(await confirmer('Tout effacer ?', 'Ton profil, tes séances, tes tracés et les plans du club seront supprimés de cet appareil. Télécharge une sauvegarde avant si tu veux les garder.', 'Tout effacer'))) return;
+  if (!(await confirmer('Tout effacer ?', 'Ton profil, tes séances, tes tracés et les plans de la team seront supprimés de cet appareil. Télécharge une sauvegarde avant si tu veux les garder.', 'Tout effacer'))) return;
   try { for (const s of ['seances', 'traces', 'meta']) await Stock.vider(s); } catch (e) { toast('Effacement impossible.'); return; }
   etat.meta = {}; etat.identite = null; etat.analyses = []; etat.seances = []; etat.traces.clear();
   location.hash = '';
@@ -2040,13 +2184,13 @@ function bandeauInstallation() {
   }
   return `<div class="installer"><p><b>Installe l'appli sur ton iPhone</b> : dans Safari, touche le bouton Partager (le carré avec une flèche), puis « Sur l'écran d'accueil ». ${donnees
     ? 'L\'appli installée ne voit pas les données gardées dans Safari : télécharge d\'abord une sauvegarde dans Réglages, puis restaure-la dans l\'appli.'
-    : 'Fais-le avant d\'ouvrir le fichier du club : l\'appli installée ne voit pas les données gardées dans Safari.'}</p><div class="rang"><button type="button" data-plus-tard>Plus tard</button></div></div>`;
+    : 'Fais-le avant de commencer : l\'appli installée ne voit pas les données gardées dans Safari.'}</p><div class="rang"><button type="button" data-plus-tard>Plus tard</button></div></div>`;
 }
 function rendreInstallation() {
   const m = modeInstallation(), z = $('#r-install');
   if (!z) return;
   const textes = {
-    apercu: '<p class="muet">Cette version sert d\'aperçu. Les riders installent l\'appli depuis la page en ligne du club.</p>',
+    apercu: '<p class="muet">Cette version sert d\'aperçu. Les riders installent l\'appli depuis la page en ligne de la team.</p>',
     installee: '<p>L\'appli est installée sur cet appareil : elle s\'ouvre depuis l\'écran d\'accueil et fonctionne même sans connexion.</p>',
     bouton: '<p>Installe l\'appli : une icône sur l\'écran d\'accueil, une fenêtre à elle, et le fonctionnement sans connexion.</p><div class="rang"><button type="button" class="prim" data-installer>Installer l\'appli</button></div>',
     ios: '<ol class="etapes"><li>Ouvre cette page dans Safari.</li><li>Touche le bouton Partager, le carré avec une flèche.</li><li>Choisis « Sur l\'écran d\'accueil », puis « Ajouter ».</li></ol><p class="aide">L\'appli installée garde ses données à part de Safari : si tu as déjà commencé dans Safari, télécharge une sauvegarde ici et restaure-la dans l\'appli. Une fois installée, elle garde tes données même si tu ne l\'ouvres pas pendant plusieurs semaines.</p>',
@@ -2077,6 +2221,99 @@ function lierInstallation() {
   }
 }
 
+/* ======================= Demande d'adhésion à la team ======================= */
+const membre = () => !!(etat.identite && etat.identite.riderId);
+const demandeEnvoyee = () => (etat.meta.adhesion && nombreOuNul(etat.meta.adhesion.envoyeeLe)) || null;
+function texteAdhesion() {
+  if (membre()) return { texte: 'Tu fais partie de la team.', bouton: '' };
+  const d = demandeEnvoyee();
+  if (d) return { texte: `Demande d'adhésion envoyée le ${dfCourtAn.format(d)}. La team va créer ta fiche et t'envoyer ton premier fichier.`, bouton: 'Modifier et renvoyer ma demande' };
+  return { texte: 'Pas encore membre de la team ? Fais ta demande avec un parent.', bouton: 'Adhérer à la team' };
+}
+function rendreAdhesion() {
+  const t = texteAdhesion();
+  const z = $('#r-adhesion');
+  if (z) z.innerHTML = `<p>${esc(t.texte)}</p>${t.bouton ? `<div class="rang"><button type="button" class="adherer" data-action="adherer">${esc(t.bouton)}</button></div>` : ''}`;
+  const p = $('#p-adhesion'), b = $('#p-adherer');
+  if (p) { p.hidden = membre(); p.textContent = membre() ? '' : t.texte; }
+  if (b) { b.hidden = membre(); b.textContent = t.bouton || 'Adhérer à la team'; }
+}
+function contactForm(n) {
+  return { nom: $(`#ad-k${n}-nom`).value.trim().replace(/\s+/g, ' '), lien: $(`#ad-k${n}-lien`).value, tel: $(`#ad-k${n}-tel`).value.trim(), email: $(`#ad-k${n}-email`).value.trim() };
+}
+function majAgeAdhesion() {
+  const v = $('#ad-naissance').value, a = ageA(v), c = v ? categorie({ naissance: +v.slice(0, 4) }) : null;
+  $('#ad-age').textContent = a === null ? '' : `${a} ans${c ? ` · catégorie ${c.code}${c.nom ? ' · ' + c.nom : ''} pour la saison ${c.annee - 1}-${c.annee}` : ''}${a < 18 ? ' · le responsable légal remplit la demande avec le rider' : ''}`;
+}
+function ouvrirAdhesion() {
+  const prec = etat.meta.adhesion && etat.meta.adhesion.donnees ? nettoyerAdhesion(etat.meta.adhesion.donnees) : null, id = etat.identite;
+  const r = prec || { prenom: id ? id.prenom : '', nom: '', dateNaissance: '', sexe: '', disciplines: id ? id.disciplines : [], niveau: null, licence: '', objectifs: '', courses: '', jours: id ? id.jours : [], dureeMax: id ? id.dureeMax : null, tenue: '', contacts: [], adresse: '', droitImage: null, accordIA: false, accordDonnees: false, message: '' };
+  $('#ad-prenom').value = r.prenom; $('#ad-nom').value = r.nom; $('#ad-naissance').value = r.dateNaissance; $('#ad-sexe').value = r.sexe;
+  $$('#ad-disciplines input').forEach((i) => { i.checked = r.disciplines.includes(i.value); });
+  $('#ad-niveau').value = r.niveau || ''; $('#ad-licence').value = r.licence; $('#ad-objectifs').value = r.objectifs; $('#ad-courses').value = r.courses;
+  $$('#ad-jours input').forEach((i) => { i.checked = r.jours.includes(+i.value); });
+  $('#ad-dureemax').value = r.dureeMax || '';
+  for (const n of [1, 2]) {
+    const k = r.contacts[n - 1] || {};
+    $(`#ad-k${n}-nom`).value = k.nom || ''; $(`#ad-k${n}-lien`).value = k.lien || ''; $(`#ad-k${n}-tel`).value = k.tel || ''; $(`#ad-k${n}-email`).value = k.email || '';
+  }
+  $('.second-contact').open = !!r.contacts[1];
+  $('#ad-adresse').value = r.adresse; $('#ad-tenue').value = r.tenue;
+  $('#ad-photos').checked = r.droitImage === true; $('#ad-ia').checked = r.accordIA; $('#ad-donnees').checked = r.accordDonnees;
+  $('#ad-message').value = r.message;
+  majAgeAdhesion();
+  $('#adhesion-erreur').hidden = true;
+  $('#dlg-adhesion').showModal();
+  if (!matchMedia('(pointer: coarse)').matches) $('#ad-prenom').focus();
+}
+async function envoyerAdhesion(e) {
+  e.preventDefault();
+  const err = (m) => { const p = $('#adhesion-erreur'); p.textContent = m; p.hidden = false; p.scrollIntoView({ block: 'nearest' }); };
+  const prenom = $('#ad-prenom').value.trim().replace(/\s+/g, ' '), nom = $('#ad-nom').value.trim().replace(/\s+/g, ' '), naissance = $('#ad-naissance').value, age = ageA(naissance);
+  if (!prenom || !nom) return err('Indique le prénom et le nom du rider.');
+  if (age === null || age < 4 || age > 99) return err('Vérifie la date de naissance du rider.');
+  const contacts = [contactForm(1), contactForm(2)].filter((k) => k.nom || k.tel || k.email);
+  if (age < 18 && !(contacts[0] && contacts[0].nom && (contacts[0].tel || contacts[0].email))) return err('Pour un rider mineur, indique le nom du responsable légal et un téléphone ou un e-mail.');
+  if (contacts.some((k) => !k.lien)) return err('Indique le lien de chaque contact avec le rider.');
+  if (contacts.some((k) => k.email && !mailLien(k.email))) return err('Vérifie l\'adresse e-mail.');
+  if (!$('#ad-ia').checked || !$('#ad-donnees').checked) return err('Les deux dernières cases sont nécessaires pour envoyer la demande.');
+  const dmax = entier($('#ad-dureemax').value);
+  const data = {
+    format: 'team-x-riders-adhesion', version: 1, exporteLe: new Date().toISOString(),
+    rider: {
+      prenom, nom, dateNaissance: naissance, sexe: $('#ad-sexe').value, disciplines: $$('#ad-disciplines input:checked').map((i) => i.value), niveau: $('#ad-niveau').value || null,
+      licence: $('#ad-licence').value.trim().slice(0, 60), objectifs: $('#ad-objectifs').value.trim().slice(0, 800), courses: $('#ad-courses').value.trim().slice(0, 600),
+      jours: $$('#ad-jours input:checked').map((i) => +i.value), dureeMax: dmax && dmax >= 15 ? dmax : null, tenue: $('#ad-tenue').value
+    },
+    contacts, adresse: $('#ad-adresse').value.trim().slice(0, 300), droitImage: $('#ad-photos').checked,
+    accordIA: true, accordDonnees: true, message: $('#ad-message').value.trim().slice(0, 1000)
+  };
+  const r = data.rider, c = categorie({ naissance: +naissance.slice(0, 4) });
+  const lignes = [
+    'Demande d\'adhésion à la Team X-Riders',
+    `Rider : ${prenom} ${nom}, ${r.sexe === 'F' ? 'née le' : r.sexe === 'G' ? 'né le' : 'date de naissance :'} ${fDateNaissance(naissance)} (${age} ans${c ? ', ' + c.code + (c.nom ? ' · ' + c.nom : '') : ''})${r.sexe ? ' · ' + SEXE[r.sexe] : ''}`,
+    r.disciplines.length || r.niveau ? `Pratique : ${[r.disciplines.map((x) => DISC[x]).join(', '), NIV[r.niveau]].filter(Boolean).join(' · ')}` : '',
+    r.licence ? `Licence : ${r.licence}` : '',
+    ...contacts.map((k) => `${k.lien} : ${[k.nom, k.tel, k.email].filter(Boolean).join(' · ')}`),
+    data.adresse ? `Adresse : ${data.adresse.replace(/\s*\n\s*/g, ', ')}` : '',
+    r.tenue ? `Taille de tenue : ${r.tenue}` : '',
+    `Photos sur les pages de la team : ${data.droitImage ? 'autorisées' : 'non autorisées'}`,
+    data.message ? `Message : ${data.message}` : '',
+    'Le fichier joint s\'ouvre dans l\'appli de la team et crée la fiche du rider.'
+  ].filter(Boolean);
+  const nomFichier = `team-x-riders-adhesion-${slug(prenom + ' ' + nom) || 'rider'}-${isoLocal(Date.now())}.json`;
+  if (!(await partager(nomFichier, new Blob([JSON.stringify(data)], { type: 'application/json' }), `Demande d'adhésion de ${prenom} ${nom}`, lignes.join('\n')))) return;
+  await ecrireMeta('adhesion', { donnees: data, envoyeeLe: Date.now() });
+  if (!etat.identite) {
+    const p0 = r.disciplines.find((x) => PRAT[x]) || 'vtt';
+    await enregistrerIdentite(nettoyerIdentite({ prenom, pratique: p0, disciplines: r.disciplines, jours: r.jours, dureeMax: r.dureeMax }));
+  }
+  $('#dlg-adhesion').close();
+  if (location.hash !== '#plan') location.hash = '#plan';
+  rendre();
+  toast(etat.dl || !matchMedia('(pointer: coarse)').matches ? 'Demande enregistrée dans un fichier : envoie-le à la team par WhatsApp ou e-mail.' : 'Demande d\'adhésion envoyée.', { duree: 9000 });
+}
+
 /* ======================= Navigation et événements ======================= */
 function route() {
   const h = location.hash.replace('#', ''), avant = etat.vue;
@@ -2085,10 +2322,11 @@ function route() {
   rendre();
 }
 function action(nom) {
-  if (nom === 'fichier-club') $('#f-club').click();
+  if (nom === 'fichier-team') $('#f-team').click();
   else if (nom === 'sans-fichier') ouvrirPrenom();
   else if (nom === 'import') ouvrirImport();
   else if (nom === 'ajout') ouvrirSeance();
+  else if (nom === 'adherer') ouvrirAdhesion();
 }
 function prevueDe(cle) {
   const p4 = dernierPlan('plan4'), [i, j] = String(cle).split('.').map(Number);
@@ -2113,12 +2351,14 @@ function lier() {
   document.addEventListener('keydown', (e) => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ligne[data-id]')) { e.preventDefault(); ouvrirSeance(e.target.dataset.id); }
   });
-  $('#f-club').onchange = (e) => { const fi = e.target.files[0]; if (fi) ouvrirJSON(fi); e.target.value = ''; };
+  $('#f-team').onchange = (e) => { const fi = e.target.files[0]; if (fi) ouvrirJSON(fi); e.target.value = ''; };
   // séance
   $('#form-seance').addEventListener('submit', enregistrerSeance);
   $('#f-rpe').addEventListener('change', majRpe);
   $('#btn-suppr').onclick = () => { if (seanceEdit) supprimerSeance(seanceEdit); };
   $('#form-prenom').addEventListener('submit', enregistrerPrenom);
+  $('#form-adhesion').addEventListener('submit', envoyerAdhesion);
+  $('#ad-naissance').addEventListener('input', majAgeAdhesion);
   // journal
   $('#s-filtre').onchange = (e) => { etat.filtreNoter = e.target.checked; etat.journalMax = 30; rendreSorties(); };
   $('#s-plus').onclick = () => { etat.journalMax += 30; rendreSorties(); };
@@ -2164,7 +2404,7 @@ function lier() {
   // envoi
   $('#v-tout').onchange = () => rendreEnvoyer();
   $('#v-gps').onchange = () => { try { localStorage.setItem('txr-rider-gps', $('#v-gps').checked ? '1' : '0'); } catch (e) { /* facultatif */ } preparerEnvoi(); };
-  $('#v-envoyer').onclick = envoyerAuClub;
+  $('#v-envoyer').onclick = envoyerALaTeam;
   // réglages
   $('#r-prenom-btn').onclick = ouvrirPrenom;
   $('#r-sauver').onclick = sauvegarder;
@@ -2182,6 +2422,12 @@ function preparer() {
   $('#f-pratique').innerHTML = PRATIQUES.map(([k, l]) => `<label><input type="radio" name="pratique" value="${k}"><span>${l}</span></label>`).join('');
   $('#f-rpe').innerHTML = RPE.slice(1).map((l, i) => `<label title="${l}"><input type="radio" name="rpe" value="${i + 1}" aria-label="${i + 1} sur 10, ${l.toLowerCase()}"><span>${i + 1}</span></label>`).join('');
   $('#f-ressenti').innerHTML = RESSENTI.slice(1).map((l, i) => `<label><input type="radio" name="ressenti" value="${i + 1}"><span>${l}</span></label>`).join('');
+  $('#ad-sexe').innerHTML = '<option value="">Non précisé</option>' + SEXES.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
+  $('#ad-niveau').innerHTML = '<option value="">Non précisé</option>' + NIVEAUX.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
+  for (const s of ['#ad-k1-lien', '#ad-k2-lien']) $(s).innerHTML = '<option value="">Choisir</option>' + LIENS.map((l) => `<option>${l}</option>`).join('');
+  $('#ad-tenue').innerHTML = '<option value="">Non précisée</option>' + TAILLES.map((t) => `<option>${t}</option>`).join('');
+  $('#ad-disciplines').innerHTML = DISCIPLINES.map(([k, l]) => `<label><input type="checkbox" value="${k}"><span>${l}</span></label>`).join('');
+  $('#ad-jours').innerHTML = JOURS.map((j, i) => `<label><input type="checkbox" value="${i}" aria-label="${JOURS_LONG[i]}"><span>${j}</span></label>`).join('');
   $('#a-periode').innerHTML = periodesArchive().map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('');
   try { $('#v-gps').checked = localStorage.getItem('txr-rider-gps') === '1'; } catch (e) { /* facultatif */ }
   const logo = $('#logo');
