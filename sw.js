@@ -1,5 +1,5 @@
 // Mon espace rider : garde l'appli disponible sans connexion. La page est toujours reprise en ligne quand le réseau répond.
-const VERSION = 'txr-rider-3659b84a566d';
+const VERSION = 'txr-rider-4cf97fbb7582';
 const POLICES = 'txr-rider-polices';
 const COQUILLE = ['./', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png', 'icone-maskable-512.png'];
 
