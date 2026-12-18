@@ -460,7 +460,7 @@ details.pan>summary h2{font-size:18px}
 
   <section class="pan adh-form" id="a-envoi" hidden>
     <h2>Envoyez votre demande à la team</h2>
-    <p class="etat-alerte" id="a-auto-echec" role="alert" hidden>L'envoi automatique n'a pas abouti : envoyez la demande vous-même, par e-mail ou par WhatsApp.</p>
+    <p class="etat-alerte" id="a-auto-echec" role="alert" hidden>La team n'a pas confirmé la réception de la demande : envoyez-la vous-même, par e-mail ou par WhatsApp.</p>
     <p class="aide">Votre demande est écrite. Choisissez comment l'envoyer : votre messagerie s'ouvre avec le message prêt, il ne reste qu'à appuyer sur « Envoyer ».</p>
     <div class="envoi-choix">
       <a class="btn" id="a-mail" href="mailto:">Envoyer par e-mail</a>
@@ -844,17 +844,17 @@ async function preparer(e, envoyer = true) {
     const b = $('#a-bouton');
     b.disabled = true; b.textContent = 'Envoi en cours…';
     const ctl = new AbortController(), delai = setTimeout(() => ctl.abort(), 20000);
+    let confirme = false;
     try {
-      await fetch(ADRESSE_ENVOI, { method: 'POST', mode: 'no-cors', signal: ctl.signal, body: JSON.stringify({ type: 'adhesion', sujet, corps, email: (ad.contacts[0] && ad.contacts[0].email) || '', piege: $('#a-site').value, demande: ad }) });
-      clearTimeout(delai);
-      b.disabled = false; b.textContent = 'Envoyer ma demande';
-      envoye(true);
-      return;
-    } catch (x) {
-      clearTimeout(delai);
-      $('#a-auto-echec').hidden = false;
-    }
+      // requête simple (texte brut, sans en-tête ajouté) : la réponse du script est lisible, sans requête préalable
+      const rep = await fetch(ADRESSE_ENVOI, { method: 'POST', signal: ctl.signal, body: JSON.stringify({ type: 'adhesion', sujet, corps, email: (ad.contacts[0] && ad.contacts[0].email) || '', piege: $('#a-site').value, demande: ad }) });
+      const j = await rep.json();
+      confirme = !!j && j.ok === true;
+    } catch (x) { confirme = false; } // pas de réseau, délai dépassé, page d'erreur de Google ou accès refusé
+    clearTimeout(delai);
     b.disabled = false; b.textContent = 'Envoyer ma demande';
+    if (confirme) { envoye(true); return; }
+    $('#a-auto-echec').hidden = false;
   }
   $('#a-texte').value = corps;
   $('#a-mail').href = `mailto:${TEAM.email ? encodeURIComponent(TEAM.email).replace(/%40/gi, '@') : ''}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps.replace(/\n/g, '\r\n'))}`;
