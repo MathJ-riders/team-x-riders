@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adhérer à la Team X-Riders</title>
+<meta name="claude:search" content="Page d'adhésion d'une team de cyclisme, la Team X-Riders (VTT, cyclo-cross, route) : un formulaire court pour demander l'adhésion d'un rider, avec ou sans plans d'entraînement. La demande s'écrit sur la page puis part par e-mail ou par WhatsApp depuis la messagerie de la famille. Fond bleu nuit, logo aux couleurs d'une aurore boréale. Autres noms : inscription, bulletin ou formulaire d'adhésion.">
+<meta name="description" content="Demande d'adhésion à la Team X-Riders : quelques informations, envoyées à la team par e-mail ou par WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Team X-Riders">
+<meta property="og:title" content="Adhérer à la Team X-Riders">
+<meta property="og:description" content="VTT, cyclo-cross, route : la demande d'adhésion en deux minutes, sans compte ni application. Adhésion seule ou avec les plans d'entraînement.">
+<meta name="theme-color" content="#0E1640">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" crossorigin rel="stylesheet">
+<style>:root{color-scheme:dark;--bg:#0E1640;--pan:#151E52;--pan2:#1C2762;--creux:#0B1236;--ink:#F4F2FC;--ink2:#BBB7DE;--ink3:#9490C2;--trait:rgba(255,255,255,.10);--grille:rgba(255,255,255,.09);--axe:rgba(255,255,255,.28);--menthe:#4FE0B4;--magenta:#E8509E;--lavande:#C8B6F2;--r:20px;--f:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;--fd:'Unbounded','Jost',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(18px,2vw,21px)}h3{font-size:16px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:transparent;color:var(--ink);font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{background:rgba(255,255,255,.07)}button:disabled{opacity:.45;cursor:default}
+.prim{background:var(--menthe);border-color:var(--menthe);color:#0E1640;font-weight:600}.prim:hover{background:#86EDCF}
+.danger{border-color:rgba(232,80,158,.7);color:#F9B3D6}.lien{border:0;min-height:36px;padding:0 6px;color:var(--lavande);text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--lavande);outline-offset:2px}
+input,select,textarea{min-height:44px;font-size:16px;background:var(--creux);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 12px;width:100%}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0;accent-color:var(--menthe)}textarea{min-height:88px;resize:vertical}
+label{display:grid;gap:6px;font-size:14px;color:var(--ink2)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.pan{background:var(--pan);border-radius:var(--r);padding:clamp(16px,2.4vw,26px)}
+.muet{color:var(--ink2)}.petit{font-size:14px}.scroll{overflow-x:auto}[hidden]{display:none!important}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--trait);vertical-align:middle}th{font-weight:500;color:var(--ink2);font-size:14px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--trait)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}}
+.tete{background:radial-gradient(55% 150% at 6% -55%,rgba(232,80,158,.34),transparent 70%),radial-gradient(45% 130% at 52% -70%,rgba(200,182,242,.24),transparent 70%),radial-gradient(42% 150% at 100% -45%,rgba(79,224,180,.30),transparent 70%);padding-top:max(10px,env(safe-area-inset-top))}
+.tete .wrap{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding-top:10px}
+.marque{display:block;line-height:0;padding-block:6px;border-radius:8px}
+.logo{display:block;height:clamp(40px,5.4vw,58px);width:auto;max-width:100%}
+.logo-txt{font-family:var(--fd);font-weight:800;font-size:26px;font-style:italic;color:var(--ink);line-height:1.2}
+.onglets{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.onglets a{flex:none;display:block;padding:12px 14px 10px;color:var(--ink2);text-decoration:none;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+.onglets a:hover{color:var(--ink)}.onglets a[aria-current=page]{color:var(--ink);border-bottom-color:var(--menthe)}
+claude-share{flex:none}
+@media(max-width:760px){.onglets{margin-left:-10px;width:calc(100% + 10px)}.onglets a{padding-inline:10px}}
+.barre{border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);background:rgba(11,18,54,.55)}
+.barre .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-block:12px}
+.puces{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto}
+.puce{min-height:40px;padding:0 14px;font-size:15px;border-color:rgba(255,255,255,.18)}
+.puce i,.pastille{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c,#fff);flex:none}
+.puce[aria-pressed=true]{background:var(--ink);color:#0E1640;border-color:var(--ink);font-weight:600}
+.selects{display:flex;gap:10px;flex-wrap:wrap}
+.selects label{display:flex;align-items:center;gap:8px;font-size:14px}.selects select{width:auto;min-height:40px;padding:4px 10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+@media(max-width:600px){.barre .selects{flex:1 1 100%}.selects label{flex:1}.selects select{width:100%}.selects .lib{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.barre .actions{flex:1 1 100%}.barre .actions button{flex:1;padding:0 10px}}
+.bandeaux{display:grid;gap:10px;padding-top:14px}.bandeaux:empty{display:none}
+.bandeau{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 16px;border-radius:14px;background:rgba(232,80,158,.12);border:1px solid rgba(232,80,158,.35)}
+.bandeau.info{background:rgba(200,182,242,.10);border-color:rgba(200,182,242,.3)}
+.bandeau p{flex:1 1 280px}.bandeau button{min-height:40px}
+.vue{padding-bottom:64px}
+.fiche-tete{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding-top:26px}
+.fiche-id{display:flex;align-items:center;gap:16px;flex:1 1 460px;min-width:0}.fiche-cote{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-left:auto}
+.fiche-id .pastille{width:22px;height:22px}
+.rider-nom{font-family:var(--fd);font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.05;overflow-wrap:anywhere}
+.rider-meta{color:var(--ink2);margin-top:6px}
+.prochaine{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--pan);color:var(--ink)}
+.prochaine b{color:var(--menthe);font-weight:600}
+@media(max-width:600px){.prochaine{flex-direction:column;align-items:flex-start;gap:2px;width:100%}.fiche-cote{align-items:flex-start;width:100%;margin-left:0}}
+.tetebord{padding-block:24px 8px;display:grid;gap:10px}
+.tetebord h1{font-size:clamp(25px,3.4vw,40px);max-width:30ch;line-height:1.08}
+.contexte{display:flex;align-items:center;gap:8px;color:var(--ink2);font-weight:500}
+.evol{color:var(--ink2);font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 0;margin-top:14px;border-top:1px solid var(--trait)}
+.kpi{padding:14px 18px 6px 0}
+.kpi+.kpi{padding-left:18px;border-left:1px solid var(--trait)}
+.kpi span{display:block;font-size:14px;color:var(--ink2)}
+.kpi b{display:block;font-size:clamp(24px,2.8vw,32px);font-weight:600;line-height:1.2;margin-top:2px}
+.kpi small{display:block;font-size:13px;color:var(--ink3);margin-top:2px}
+@media(max-width:520px){.kpi+.kpi{border-left:0;padding-left:0}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pile{display:grid;gap:16px;margin-top:18px}
+.grille2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.pan-tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:8px}
+.seg{display:inline-flex;background:var(--creux);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{min-height:38px;padding:0 14px;border:0;font-size:15px}
+@media(max-width:600px){.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}.seg button{padding:0 4px;font-size:14px}}
+.seg button[aria-checked=true]{background:var(--pan2);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.legende{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink2);margin-bottom:4px}
+.legende span{display:inline-flex;align-items:center;gap:6px}.legende i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.graph{position:relative;width:100%;touch-action:pan-y}.graph svg{display:block;width:100%;overflow:visible}
+.graph text{font-family:var(--f);font-size:13px;fill:var(--ink2)}
+.tip{position:absolute;z-index:4;pointer-events:none;background:#0A1033;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;box-shadow:0 10px 28px rgba(0,0,0,.4);min-width:150px;max-width:270px}
+.tip p{display:flex;align-items:center;gap:6px;color:var(--ink2)}.tip p b{color:var(--ink);font-size:15px;font-weight:600;margin-left:auto;padding-left:12px}
+.tip .t{color:var(--ink);font-weight:600;margin-bottom:4px}.tip i{display:inline-block;width:12px;height:3px;border-radius:2px;background:var(--c);flex:none}
+.note{font-size:14px;color:var(--ink3);margin-top:6px}
+details.donnees{margin-top:10px}details.donnees summary{cursor:pointer;color:var(--lavande);font-size:14px;min-height:36px;display:flex;align-items:center;width:max-content}
+.barres{display:grid;gap:10px;margin-top:10px}
+.barres div{display:grid;grid-template-columns:minmax(96px,30%) 1fr;align-items:center;gap:12px;font-size:15px}
+.barres em{font-style:normal;display:flex;align-items:center;gap:10px}
+.barres em s{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--c);text-decoration:none;min-width:3px}
+.barres em b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.liste{display:grid;margin-top:8px}
+.ligne{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 4px;border-bottom:1px solid var(--trait);cursor:pointer;border-radius:10px}
+.ligne:hover{background:rgba(255,255,255,.04)}.ligne:last-child{border-bottom:0}
+.ligne small{grid-column:1/-1;color:var(--ink3);font-size:13px;display:block}.ligne small .pastille{margin-right:6px;vertical-align:-1px}
+.ligne b{font-weight:600;font-variant-numeric:tabular-nums}.ligne span{color:var(--ink2)}
+.badge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:500;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--ink2);white-space:nowrap}
+.badge.alerte{background:rgba(232,80,158,.18);color:#FBC3DF}
+.vide-bord{display:grid;gap:14px;justify-items:start;padding-block:28px}
+.ia{margin-top:16px}
+.ia-choix{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:14px}
+.ia-carte{display:grid;gap:10px;align-content:space-between;background:var(--creux);border-radius:16px;padding:16px}
+.ia-carte h3{font-family:var(--f);font-weight:600;font-size:17px;letter-spacing:0}
+.ia-carte p{font-size:14px;color:var(--ink2)}
+.ia-carte select{min-height:40px;padding:4px 10px;font-size:15px}
+.ia-cours{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(79,224,180,.10);border:1px solid rgba(79,224,180,.35)}
+.ia-cours p{flex:1 1 240px}
+.ia-liste{display:grid;gap:14px;margin-top:16px}
+.ia-res{background:var(--creux);border-radius:18px;padding:clamp(16px,2.2vw,22px);display:grid;gap:12px}
+.ia-res header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:flex-start}
+.ia-res h3{font-size:18px}
+.ia-res .quand{font-size:14px;color:var(--ink3);margin-top:4px}
+.ia-res ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.ia-res h4{margin:4px 0 0;font-size:15px;color:var(--lavande);font-weight:600}
+.ia-res .msg{border-left:3px solid var(--menthe);padding:6px 12px;font-weight:500}
+.ia-chiffres{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2)}.ia-chiffres b{color:var(--ink)}
+.plan-sem{border-top:1px solid var(--trait);padding-top:10px;display:grid;gap:8px}
+.plan-sem h4{color:var(--ink)}.plan-sem h4 span{color:var(--ink2);font-weight:400}
+.plan-s{display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:2px 14px;padding:8px 0}
+.plan-s .d{color:var(--menthe);font-weight:600;font-size:15px}.plan-s .q{font-size:14px;color:var(--ink2)}
+.plan-s p{grid-column:2}
+@media(max-width:520px){.plan-s{grid-template-columns:1fr}.plan-s p{grid-column:1}}
+.blocs{display:grid;gap:8px}
+.bloc{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:4px 14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04)}
+.bloc .d{font-size:14px;color:var(--ink2)}
+@media(max-width:520px){.bloc{grid-template-columns:1fr}}
+.fiche-pan dl{display:grid;gap:10px;margin:8px 0 0}.fiche-pan dt{font-size:13px;color:var(--ink2)}.fiche-pan dd{margin:0}
+.courses{display:grid;gap:8px;margin-top:8px}
+.course-l{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--creux)}
+.course-l .prio{font-weight:700;color:#0E1640;background:var(--menthe);border-radius:8px;padding:2px 8px;font-size:13px}
+.course-l .prio.B{background:var(--lavande)}.course-l .prio.C{background:#8B8FB5}
+.course-l small{grid-column:2/-1;color:var(--ink3)}
+.contact-l{padding:10px 0;border-bottom:1px solid var(--trait)}.contact-l:last-child{border-bottom:0}
+.contact-l a{color:var(--lavande);text-underline-offset:3px}
+.accueil{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center;gap:28px;padding-block:28px 40px}
+.accueil h1{font-size:clamp(28px,4vw,46px);line-height:1.08;margin-bottom:14px}
+.accueil p{font-size:17px;max-width:52ch;color:var(--ink2)}
+.accueil .actions{margin:22px 0 0;justify-content:flex-start}
+.paysage{width:100%;height:auto;border-radius:24px;display:block}
+.tete-vue{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;padding-block:28px 16px}
+.tete-vue h1{font-size:clamp(28px,4vw,40px)}
+.outils{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:14px}
+.outils input[type=search]{flex:1 1 280px;width:auto}
+.bascule{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);min-height:44px;cursor:pointer}
+#t-journal tbody tr{cursor:pointer}#t-journal tbody tr:hover{background:rgba(255,255,255,.04)}
+#t-journal td:first-child{white-space:nowrap}
+.rid{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.plus{display:flex;justify-content:center;margin-top:14px}
+.cartes{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.carte-rider{display:grid;gap:14px;align-content:start}
+.carte-rider header{display:flex;align-items:center;gap:12px}
+.carte-rider header i{width:18px;height:18px;border-radius:50%;background:var(--c);flex:none}
+.carte-rider h2{font-size:22px}.carte-rider header p{font-size:14px;color:var(--ink2);margin-top:4px}
+.carte-rider dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0}
+.carte-rider dt{font-size:13px;color:var(--ink2)}.carte-rider dd{margin:0;font-weight:600;font-size:17px}
+.carte-rider .contacts{font-size:15px;display:grid;gap:6px;border-top:1px solid var(--trait);padding-top:12px}
+.carte-rider .contacts a{color:var(--lavande);text-underline-offset:3px}
+.carte-rider .actions{margin:0}
+.carte-rider .etiquettes{display:flex;flex-wrap:wrap;gap:6px}
+.carte-rider header i.vide{background:transparent;border:2px dashed rgba(200,182,242,.55)}
+.badge.plans{background:rgba(79,224,180,.16);color:#8FF0D2}.badge.seule{background:transparent;color:var(--lavande);border:1px solid rgba(200,182,242,.45)}
+.badge.nouveau{background:rgba(232,80,158,.18);color:#FBC3DF}
+.lien-adh{display:grid;gap:10px;margin-bottom:16px}.lien-adh h2{font-size:18px}.lien-adh p{margin:0;max-width:90ch}
+.lien-ligne{display:grid;gap:6px}.lien-ligne label{font-size:14px;color:var(--ink2)}
+.lien-ligne .rang input{flex:1 1 320px;min-width:0}.lien-ligne .aide{margin:0}
+.lien-ligne textarea{min-height:0;resize:vertical}.partage-adh>*{flex:1 1 190px}
+.outils-adh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:16px}
+.outils-adh input[type=search]{flex:0 1 340px;min-width:min(100%,240px)}
+.accord-plans{align-items:flex-start;padding:10px 14px;border-radius:14px;background:var(--creux);border:1px solid var(--trait)}
+.accord-plans input{margin-top:4px;flex:none}.accord-plans small{display:block;color:var(--ink3);font-size:13.5px;margin-top:2px}
+.accueil-adh{margin-top:10px;color:var(--lavande)}
+.sv{display:grid;gap:12px;align-content:start}
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:4px 0}
+.chiffres div{background:var(--creux);border-radius:14px;padding:12px 14px}
+.chiffres dt{font-size:13px;color:var(--ink2)}.chiffres dd{margin:0;font-size:22px;font-weight:600}
+.rang{display:flex;flex-wrap:wrap;gap:10px}
+.etat-ok{color:#8FF0D2}.etat-alerte{color:#FBC3DF}
+dialog.dlg{border:0;border-radius:22px;background:var(--pan);color:var(--ink);padding:0;width:min(680px,calc(100vw - 20px));max-height:calc(100dvh - 20px);box-shadow:0 24px 80px rgba(0,0,0,.5)}
+dialog.dlg.large{width:min(1000px,calc(100vw - 20px))}dialog.dlg.etroit{width:min(480px,calc(100vw - 20px))}
+dialog::backdrop{background:rgba(4,7,28,.72)}
+@media(max-width:600px){dialog.dlg,dialog.dlg.large,dialog.dlg.etroit{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}}
+.dlg form,.dlg .corps{display:grid;gap:16px;padding:clamp(18px,3vw,28px)}
+.dlg-tete{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dlg-tete h2{font-size:clamp(20px,2.6vw,26px)}
+.fermer{min-width:44px;padding:0;border-color:transparent;font-size:22px;line-height:1}
+.champs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix label{display:block;position:relative}
+.choix input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.choix span{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:var(--ink);font-size:15px}
+.choix input:checked+span{background:var(--ink);color:#0E1640;border-color:var(--ink);font-weight:600}
+.choix input:focus-visible+span{outline:2px solid var(--lavande);outline-offset:2px}
+.choix.rond span{padding:0;width:44px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:14px;color:var(--ink2);padding:0;margin-bottom:6px}
+.aide{font-size:14px;color:var(--ink3)}
+.pied{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding-top:4px}
+.pied .gauche{margin-right:auto}
+.duree{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+details.plus-champs summary{cursor:pointer;color:var(--lavande);min-height:40px;display:flex;align-items:center;width:max-content}
+.section-form{display:grid;gap:14px;padding-top:16px;border-top:1px solid var(--trait)}
+.section-form h3{font-family:var(--f);font-weight:600;font-size:16px;color:var(--lavande);letter-spacing:0}
+.lignes-dyn{display:grid;gap:10px}
+.course,.contact{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr)) 44px;align-items:end;padding:12px;border-radius:14px;background:var(--creux)}
+.course input,.course select,.contact input,.contact select{background:var(--pan)}
+.retirer{min-width:44px;padding:0;font-size:20px}
+.depot{display:grid;place-items:center;gap:8px;text-align:center;padding:26px 16px;border:2px dashed rgba(200,182,242,.4);border-radius:18px;background:var(--creux);cursor:pointer}
+.depot.survol{border-color:var(--menthe);background:rgba(79,224,180,.08)}
+.depot b{font-size:18px}
+.lot{display:grid;gap:8px}
+.fic{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--creux)}
+.fic .nom{font-weight:500;overflow-wrap:anywhere}.fic .det{grid-column:2/-1;font-size:14px;color:var(--ink2)}
+.fic select{width:auto;min-height:38px;padding:2px 8px;font-size:15px}
+.fic.erreur .det{color:#FBC3DF}
+.jauge{height:10px;border-radius:999px;background:var(--creux);overflow:hidden}.jauge i{display:block;height:100%;width:0;background:var(--menthe);border-radius:999px}
+.bilan-archive{display:grid;gap:10px;padding:14px 16px;border-radius:14px;background:var(--creux)}
+.bilan-archive ul{margin:0;padding-left:20px;display:grid;gap:2px}
+details.aide-export summary{cursor:pointer;color:var(--lavande);min-height:40px;display:flex;align-items:center;width:max-content}
+details.aide-export div{display:grid;gap:8px;font-size:14px;color:var(--ink2);padding-top:4px}
+.det-tete{display:grid;gap:6px}
+.det-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--ink2);align-items:center}
+.mesures{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 18px;padding:14px 0;border-block:1px solid var(--trait)}
+.mesures span{display:block;font-size:13px;color:var(--ink2)}.mesures b{font-size:22px;font-weight:600}.mesures small{display:block;color:var(--ink3);font-size:13px}
+.det-traces{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start}
+.carte{position:relative;background:var(--creux);border-radius:16px;overflow:hidden}
+.carte svg{display:block;width:100%}
+.det-notes{white-space:pre-wrap;background:var(--creux);border-radius:14px;padding:14px 16px}
+#dm-corps dl{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:8px 18px;margin:0}#dm-corps dt{color:var(--ink2)}#dm-corps dd{margin:0}
+@media(max-width:560px){#dm-corps dl{grid-template-columns:1fr;gap:2px}#dm-corps dd{margin-bottom:8px}}
+#dm-corps .nw{white-space:nowrap}
+.explication-bloc{margin-top:14px;border-top:1px solid var(--trait);padding-top:12px}.explication-bloc>summary{cursor:pointer;font-weight:600;color:var(--lav,#c9b8ff);padding-block:4px}
+.explication{display:grid;gap:8px;max-width:78ch;line-height:1.55}.explication h4{margin:12px 0 0}.explication ul{margin:0;padding-left:1.2em;display:grid;gap:6px}.explication p{margin:0}
+.explication mark{background:rgba(79,224,180,.16);color:inherit;border-radius:6px;padding:1px 4px}.explication a{color:inherit}
+.videos{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:2px 0 0}
+.videos-l{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-right:2px}
+.videos a{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:5px 13px;border-radius:999px;background:rgba(200,182,242,.12);border:1px solid rgba(200,182,242,.32);color:var(--lavande);text-decoration:none;font-size:14.5px;font-weight:500;line-height:1.25}
+.videos a:hover{background:rgba(200,182,242,.22);color:var(--ink)}.videos a svg{flex:none}
+.videos-tout>summary{cursor:pointer;color:var(--lavande);padding-block:2px}
+.explication .videos-liste{display:block;columns:2 240px;column-gap:28px;margin-top:8px}.explication .videos-liste li{break-inside:avoid;margin-bottom:6px}.explication .videos-liste a{color:var(--lavande);text-underline-offset:3px}.explication .videos-liste .muet{white-space:nowrap}
+.bloc-r{margin-top:16px}
+.recomp,#recomp-corps{display:grid;gap:18px}
+.r-grille{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.r-carte{display:grid;align-content:start;gap:4px;padding:14px 16px;border-radius:16px;background:var(--creux);border:1px solid var(--trait)}
+.r-carte p{margin:0;color:var(--ink2);font-size:14.5px}.r-carte small{font-size:13px}
+.r-lib{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.r-gros{font-family:var(--fd);font-size:26px;font-weight:600;line-height:1.15;color:var(--ink)}.r-gros.ok{color:var(--menthe)}
+.r-pips{display:flex;gap:6px;margin:2px 0}.r-pips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--lavande)}.r-pips i.fait{background:var(--menthe);border-color:var(--menthe)}
+.r-barre{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 2px}.r-barre i{display:block;height:100%;border-radius:999px;background:var(--lavande)}.r-barre.plein i{background:var(--menthe)}
+.r-bloc{display:grid;gap:8px}
+.r-bande{display:flex;flex-wrap:wrap;gap:5px}
+.r-sem{display:inline-block;width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.r-sem.validee{background:var(--menthe);border-color:var(--menthe)}
+.r-sem.joker{background:rgba(200,182,242,.35);border-color:var(--lavande)}
+.r-sem.pause{background:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 3px,transparent 3px 6px);border-color:rgba(255,255,255,.28)}
+.r-sem.manquee{background:rgba(232,80,158,.22);border-color:rgba(232,80,158,.6)}
+.r-sem.en-cours{background:transparent;border:2px dashed var(--lavande)}.r-sem.repos{background:transparent}
+.r-legende{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font-size:13px;color:var(--ink3)}.r-legende span{display:inline-flex;align-items:center;gap:6px}.r-legende .r-sem{width:12px;height:12px;border-radius:3px}
+.r-badges{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.r-badge{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;border:1px dashed rgba(255,255,255,.2);color:var(--ink3)}
+.r-badge svg{flex:none;margin-top:1px}.r-badge b{display:block;color:var(--ink2);font-weight:600}.r-badge small{display:block;font-size:13px;line-height:1.4}
+.r-badge.gagne{border-style:solid;border-color:rgba(79,224,180,.45);background:rgba(79,224,180,.08);color:var(--menthe)}.r-badge.gagne b{color:var(--ink)}.r-badge.gagne small{color:var(--ink2)}
+.r-defi{display:grid;gap:8px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(232,80,158,.16),rgba(79,224,180,.10));border:1px solid rgba(200,182,242,.28)}
+.r-defi p{margin:0;font-size:16px;color:var(--ink)}.r-defi small{display:block;font-size:13px}
+.r-pause{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding-top:14px;border-top:1px solid var(--trait)}
+.r-pause p{margin:0;color:var(--ink2);font-size:14.5px;max-width:62ch}.r-pause.seul{border-top:0;padding-top:0}
+.r-resume{display:grid;gap:8px;padding:14px 16px;border-radius:16px;background:var(--creux);border:1px solid rgba(200,182,242,.3);color:var(--ink);text-decoration:none}
+.r-resume:hover{border-color:var(--lavande)}.r-resume.ok{border-color:rgba(79,224,180,.55)}
+.r-res-semaine{font-weight:600}.r-resume.ok .r-res-semaine{color:var(--menthe)}
+.r-res-chiffres{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--ink2);font-size:14.5px}.r-res-chiffres b{color:var(--ink)}
+.r-res-voir{color:var(--lavande);font-size:14.5px;font-weight:500}
+.reception{display:grid;gap:12px;margin-bottom:18px}.reception p{margin:0}
+#rec-auto{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:var(--creux);border:1px solid var(--trait)}
+.rec-liste{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rec-liste li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:8px 12px;border-radius:12px;border:1px solid var(--trait);font-size:14.5px}
+.rec-liste li.ok{border-color:rgba(79,224,180,.35)}.rec-liste li.alerte{border-color:rgba(232,80,158,.45)}
+.rec-liste li span{color:var(--ink2);flex:1 1 220px}.rec-liste li small{color:var(--ink3);font-size:13px}
+.rec-associer{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}.rec-associer select{min-height:36px;padding:4px 10px;max-width:320px}
+.rec-cle{font-size:13.5px}
+.videos a.fait{border-color:rgba(79,224,180,.55);background:rgba(79,224,180,.12);color:var(--menthe)}
+.ex-etoiles{color:#FFD166;font-weight:600;white-space:nowrap}
+.ex-bloc{display:grid;gap:6px;margin-top:2px}
+.ex-liste,.ex-recap{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ex{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 6px 6px 12px;border-radius:14px;border:1px solid rgba(200,182,242,.3);background:rgba(200,182,242,.06)}
+.ex.fait{border-color:rgba(79,224,180,.55);background:rgba(79,224,180,.08)}
+.ex-titre{display:inline-flex;align-items:center;gap:8px;flex:1 1 180px;color:var(--lavande);text-decoration:none;font-weight:500;min-height:36px}
+.ex-btn{min-height:40px;padding:6px 14px;border-radius:999px;font-size:14.5px;white-space:nowrap}
+.ex-btn[aria-pressed="true"]{background:var(--menthe);border-color:var(--menthe);color:#0B1236;font-weight:600}
+.ex-recap li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 12px;border-radius:12px;border:1px solid var(--trait)}
+.ex-recap a{display:inline-flex;align-items:center;gap:8px;flex:1 1 200px;color:var(--lavande);text-decoration:none}.ex-recap small{color:var(--ink3)}.explication ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.zones-fc{border-collapse:collapse;width:100%;max-width:560px;font-size:14px}.zones-fc caption{text-align:left;font-weight:600;padding-bottom:6px}.zones-fc th,.zones-fc td{text-align:left;padding:6px 8px;border-top:1px solid var(--trait)}
+@media(max-width:480px){.zones-fc td:nth-child(3){display:none}}@media(max-width:560px){#dm-corps .nw{white-space:normal;overflow-wrap:anywhere}}
+.pied .espace{flex:1}.e-coller textarea{min-height:96px;font-size:14px}#dc-texte{min-height:240px;font-size:14px;line-height:1.5}
+.dm-note{padding:10px 12px;border-radius:12px;background:var(--creux);color:var(--ink2)}
+.e-bloc{display:grid;gap:10px;padding-block:6px 14px;border-bottom:1px solid var(--trait)}.e-bloc:last-of-type{border-bottom:0}.e-bloc h3{margin:0;font-size:17px}
+.e-liste{display:grid;gap:8px}.e-ligne{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--creux);cursor:pointer}
+.e-ligne input{width:20px;height:20px;margin-top:2px}.e-ligne small{display:block;color:var(--ink3);font-size:13px;margin-top:2px}
+.toasts{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;gap:8px;z-index:50;width:min(560px,calc(100vw - 24px))}
+.toast{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 18px;border-radius:16px;background:#F4F2FC;color:#0E1640;box-shadow:0 12px 32px rgba(0,0,0,.45);font-weight:500}
+.toast p{flex:1}.toast button{min-height:38px;color:#0E1640;border-color:rgba(14,22,64,.35);font-weight:600}</style>
+<style>.etroite{max-width:840px}
+.tete .wrap{flex-wrap:nowrap}
+.moi{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.moi .pastille{width:14px;height:14px}
+.moi b{display:block;font-family:var(--fd);font-weight:600;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.moi small{display:block;color:var(--ink2);font-size:13px;white-space:nowrap}
+.onglets .compte{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--magenta);color:#fff;font-size:12px;font-weight:600;margin-left:4px;vertical-align:1px}
+@media(max-width:760px){.tete .wrap{flex-wrap:wrap}.moi{margin-right:0;margin-left:auto}.onglets{flex:1 1 100%;margin-left:-10px}.onglets a{flex:1 1 0;text-align:center;padding-inline:6px}}
+.vue{display:grid;gap:18px;padding-block:22px 120px}
+.tetevue{display:grid;gap:6px;padding-top:4px}
+.tetevue h1,.accueil h1{font-family:var(--fd);font-weight:800;font-size:clamp(26px,5vw,40px);line-height:1.08}
+.sur{color:var(--lavande);font-weight:500;font-size:14px;letter-spacing:.02em}
+.accueil{display:grid;gap:16px;padding-top:5vh;max-width:640px}
+.accueil .intro{font-size:18px;color:var(--ink2)}
+.vide{display:grid;gap:10px}
+.pied-vue{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.note-alerte{padding:12px 14px;border-radius:14px;background:rgba(232,80,158,.12);border:1px solid rgba(232,80,158,.4);color:#F9D3E7}
+.h-pan{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
+.pan{display:grid;gap:10px}
+.kpis{margin-top:0}
+.semaine{display:grid;gap:10px}
+.semaine>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.semaine>header h2{font-size:18px}
+.semaine>header span{color:var(--ink2);font-size:14px}
+.semaine.courante{outline:1px solid rgba(79,224,180,.45)}
+.ps{display:grid;grid-template-columns:104px 1fr;gap:4px 16px;padding:14px 16px;border-radius:16px;background:var(--creux);border-left:4px solid rgba(255,255,255,.14)}
+.ps.faite{border-left-color:var(--menthe)}.ps.auj{border-left-color:var(--lavande)}.ps.manquee{border-left-color:rgba(232,80,158,.6)}
+.ps-d{display:grid;gap:6px;align-content:start}.ps-d b{font-weight:600}
+.etiq{justify-self:start;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--ink2);white-space:nowrap}
+.faite .etiq{background:rgba(79,224,180,.16);color:var(--menthe)}.auj .etiq{background:rgba(200,182,242,.18);color:var(--lavande)}.manquee .etiq{background:rgba(232,80,158,.16);color:#FBC3DF}
+.ps-c{display:grid;gap:6px}.ps-c h3{font-family:var(--f);font-size:17px;font-weight:600}.ps-c .q{font-size:14px;color:var(--ink2)}
+.ps-fait{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:15px;color:var(--menthe)}
+.ps-c .rang button{min-height:40px}
+@media(max-width:560px){.ps{grid-template-columns:1fr}.ps-d{grid-auto-flow:column;justify-content:start;align-items:center;gap:10px}}
+.progres{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink2)}
+.progres i{flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.progres i s{display:block;height:100%;background:var(--menthe);border-radius:999px}
+.courses-r{display:grid;gap:8px}
+details.pan>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details.pan>summary::-webkit-details-marker{display:none}
+details.pan>summary::after{content:"+";font-size:22px;color:var(--ink2)}details.pan[open]>summary::after{content:"−"}
+details.pan>summary h2{font-size:18px}
+.infos{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}.infos dt{color:var(--ink2)}.infos dd{margin:0}
+.envoi{gap:14px}
+.duree{display:flex;align-items:center;gap:8px}.duree input{width:5.5em}.duree span{color:var(--ink2)}
+.champs.trois{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.envoi-choix{display:flex;flex-wrap:wrap;gap:10px}.envoi-choix>*{flex:1 1 200px}.inactif{opacity:.45;pointer-events:none}
+.v-groupe{display:grid;gap:10px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(79,224,180,.12),rgba(200,182,242,.10));border:1px solid rgba(79,224,180,.4)}
+.v-groupe h2{margin:0;font-size:18px}.v-groupe .aide{margin:0}.v-groupe .rang>*{flex:1 1 220px}
+.v-auto{display:grid;gap:10px;margin-bottom:16px;border:1px solid rgba(79,224,180,.35)}.v-auto h2{font-size:18px;margin:0}.v-auto .aide{margin:0}
+.v-relier{display:grid;gap:6px}.accueil-lien{margin-top:18px;padding:14px;border-radius:14px;background:var(--creux);border:1px solid var(--trait)}.v-relier label{font-size:14px;color:var(--ink2)}.v-relier .rang input{flex:1 1 240px;min-width:0}
+.v-ou{margin:4px 0 0;color:var(--ink2);font-weight:600}
+.v-confirmer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--creux)}.v-confirmer p{margin:0;flex:1 1 160px;font-weight:600}
+.v-plus summary{cursor:pointer;color:var(--ink2);padding-block:4px}#v-texte{margin-top:10px;width:100%;min-height:180px;font-size:14px;line-height:1.5}
+#adh-texte{min-height:210px;font-size:14px;line-height:1.5}
+.champs.deux{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.pied .espace{flex:1}
+.installer{display:grid;gap:10px;margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,rgba(232,80,158,.18),rgba(200,182,242,.12) 50%,rgba(79,224,180,.16));border:1px solid rgba(200,182,242,.35)}
+.etapes{margin:0;padding-left:22px;display:grid;gap:4px}
+.adherer{border-color:var(--lavande);color:var(--ink)}
+.adherer-accueil{display:grid;gap:10px;margin-top:8px;padding:16px;border-radius:16px;background:linear-gradient(120deg,rgba(232,80,158,.16),rgba(79,224,180,.12));border:1px solid rgba(200,182,242,.3)}
+.note-adhesion{color:var(--ink2)}
+.accord{align-items:flex-start;min-height:0;padding-block:6px}.accord input{margin-top:5px;flex:none;width:20px;height:20px}
+.second-contact summary{cursor:pointer;color:var(--lavande);padding-block:6px}
+@media(max-width:560px){#s-semaines div{grid-template-columns:1fr;gap:4px}#s-semaines span{font-size:14px}}</style>
+<style>
+.adh-page{display:grid;gap:18px;padding-block:22px 120px}
+.adh-page .tetevue p.muet{font-size:17px;max-width:62ch}
+.adh-form{display:grid;gap:22px}
+.adh-form h2{font-size:20px;margin:0}
+.adh-form>.section-form:first-child{border-top:0;padding-top:0}
+.adh-form .champs.deux{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.adh-form fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+.adh-form legend{font-weight:600;margin-bottom:6px;padding:0}
+.choix-plans{display:grid;gap:10px}
+.choix-plans label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid var(--trait);background:var(--creux);cursor:pointer}
+.choix-plans label:has(input:checked){border-color:var(--menthe);background:rgba(79,224,180,.08)}
+.choix-plans input{margin-top:4px;accent-color:var(--menthe);width:18px;height:18px}
+.choix-plans b{display:block}.choix-plans small{display:block;color:var(--ink2);font-size:14px;margin-top:2px}
+.adh-facultatif summary{cursor:pointer;color:var(--lavande);font-weight:500;padding-block:4px}
+.adh-facultatif[open] summary{margin-bottom:12px}
+.merci h2{font-family:var(--fd);font-size:28px;margin:0}
+</style>
+</head>
+<body>
+<header class="tete"><div class="wrap"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHJvbGU9ImltZyIgd2lkdGg9IjEyNzEuNSIgaGVpZ2h0PSIzMjQuNTUiIHZpZXdCb3g9Ii01MS4xMyAtMTAwLjg5IDEyNzEuNSAzMjQuNTUiPjx0aXRsZT5UZWFtIFgtUmlkZXJzPC90aXRsZT48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InRiIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRTg1MDlFIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNDOEI2RjIiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0RkUwQjQiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9InRmIiB4PSItNjAlIiB5PSItNjAlIiB3aWR0aD0iMjIwJSIgaGVpZ2h0PSIyMjAlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI0MC4wNSI+PC9mZUdhdXNzaWFuQmx1cj48L2ZpbHRlcj48Y2xpcFBhdGggaWQ9InRjIj48cGF0aCBkPSJNMTExLjIgODhWNTYuMkwxODcuMiAxNTBIMTIzLjhMNzkgOTAuNkgxMDVMNTkuOCAxNTBILTIuOEw3My44IDU2LjJWODhMMSAwSDY1LjZMMTA2IDUzLjRIODBMMTE5LjYgMEgxODMuNFpNMTc5LjIgNjAuNkgyMzUuNlYxMDAuMkgxNzkuMlpNMjkzLjQgNjQuMkgzNDMuOFEzNTEuNCA2NC4yIDM1NS42IDYwLjZRMzU5LjggNTcgMzU5LjggNTAuMlEzNTkuOCA0My40IDM1NS42IDM5LjhRMzUxLjQgMzYuMiAzNDMuOCAzNi4ySDI4Ni4yTDMwOS40IDEzVjE1MEgyNTcuOFYwSDM1MS44UTM2OS44IDAgMzgzLjMgNi4zUTM5Ni44IDEyLjYgNDA0LjMgMjMuOFE0MTEuOCAzNSA0MTEuOCA1MC4yUTQxMS44IDY1IDQwNC4zIDc2LjNRMzk2LjggODcuNiAzODMuMyA5My44UTM2OS44IDEwMCAzNTEuOCAxMDBIMjkzLjRaTTMxMSA3OS44SDM2OEw0MTcuOCAxNTBIMzU4LjhaTTU5My42OSAwUTYyMS4wOSAwIDY0MS41OSA5LjNRNjYyLjA5IDE4LjYgNjczLjQ5IDM1LjRRNjg0Ljg5IDUyLjIgNjg0Ljg5IDc1UTY4NC44OSA5Ny42IDY3My40OSAxMTQuNVE2NjIuMDkgMTMxLjQgNjQxLjU5IDE0MC43UTYyMS4wOSAxNTAgNTkzLjY5IDE1MEg1MTQuMDlWMFpNNTY1LjI5IDEyNyA1NDIuMDkgMTA0SDU5Ny42OVE2MDguNjkgMTA0IDYxNi41OSAxMDAuNVE2MjQuNDkgOTcgNjI4LjY5IDkwLjVRNjMyLjg5IDg0IDYzMi44OSA3NVE2MzIuODkgNjUuOCA2MjguNjkgNTkuNFE2MjQuNDkgNTMgNjE2LjU5IDQ5LjVRNjA4LjY5IDQ2IDU5Ny42OSA0Nkg1NDIuMDlMNTY1LjI5IDIzWk04MzQuODkgNTcuMlY5Mi44SDcyMS44OVY1Ny4yWk03NTcuMjkgNzUgNzQ4LjA5IDEzMC44IDcyOC40OSAxMDkuMkg4NDIuMjlWMTUwSDY5Ny4wOUw3MDguMDkgNzVMNjk3LjA5IDBIODQxLjI5VjQwLjhINzI4LjQ5TDc0OC4wOSAxOS4yWk04OTkuMDkgNjQuMkg5NDkuNDlROTU3LjA5IDY0LjIgOTYxLjI5IDYwLjZROTY1LjQ5IDU3IDk2NS40OSA1MC4yUTk2NS40OSA0My40IDk2MS4yOSAzOS44UTk1Ny4wOSAzNi4yIDk0OS40OSAzNi4ySDg5MS44OUw5MTUuMDkgMTNWMTUwSDg2My40OVYwSDk1Ny40OVE5NzUuNDkgMCA5ODguOTkgNi4zUTEwMDIuNDkgMTIuNiAxMDA5Ljk5IDIzLjhRMTAxNy40OSAzNSAxMDE3LjQ5IDUwLjJRMTAxNy40OSA2NSAxMDA5Ljk5IDc2LjNRMTAwMi40OSA4Ny42IDk4OC45OSA5My44UTk3NS40OSAxMDAgOTU3LjQ5IDEwMEg4OTkuMDlaTTkxNi42OSA3OS44SDk3My42OUwxMDIzLjQ5IDE1MEg5NjQuNDlaTTEwMzIuNDkgMTAwLjZIMTA4NC44OVExMDg1LjY5IDEwNSAxMDg5LjQ5IDEwOC4xUTEwOTMuMjkgMTExLjIgMTA5OS44OSAxMTIuOVExMTA2LjQ5IDExNC42IDExMTUuNjkgMTE0LjZRMTEyNy42OSAxMTQuNiAxMTM0LjM5IDExMi4yUTExNDEuMDkgMTA5LjggMTE0MS4wOSAxMDQuNFExMTQxLjA5IDEwMC44IDExMzcuMjkgOTguM1ExMTMzLjQ5IDk1LjggMTEyMS42OSA5NUwxMDk2Ljg5IDkzLjRRMTA2My4wOSA5MS4yIDEwNDguMDkgNzlRMTAzMy4wOSA2Ni44IDEwMzMuMDkgNDYuOFExMDMzLjA5IDMwIDEwNDIuNjkgMTguOFExMDUyLjI5IDcuNiAxMDY5LjU5IDJRMTA4Ni44OSAtMy42IDExMTAuMDkgLTMuNlExMTMyLjY5IC0zLjYgMTE1MC4xOSAyLjdRMTE2Ny42OSA5IDExNzcuOTkgMjAuNFExMTg4LjI5IDMxLjggMTE4OS4yOSA0N0gxMTM2Ljg5UTExMzYuMjkgNDMuNCAxMTMyLjk5IDQwLjhRMTEyOS42OSAzOC4yIDExMjMuNjkgMzYuOFExMTE3LjY5IDM1LjQgMTEwOS4wOSAzNS40UTEwOTguMDkgMzUuNCAxMDkxLjc5IDM3LjZRMTA4NS40OSAzOS44IDEwODUuNDkgNDQuOFExMDg1LjQ5IDQ4LjIgMTA4OS4xOSA1MC42UTEwOTIuODkgNTMgMTEwMy40OSA1My44TDExMzEuNDkgNTUuNlExMTUzLjQ5IDU3IDExNjcuMDkgNjIuMVExMTgwLjY5IDY3LjIgMTE4Ni45OSA3Ni4yUTExOTMuMjkgODUuMiAxMTkzLjI5IDk4LjRRMTE5My4yOSAxMTUgMTE4My40OSAxMjcuNFExMTczLjY5IDEzOS44IDExNTUuOTkgMTQ2LjdRMTEzOC4yOSAxNTMuNiAxMTE0LjY5IDE1My42UTEwOTAuMjkgMTUzLjYgMTA3MS44OSAxNDdRMTA1My40OSAxNDAuNCAxMDQzLjE5IDEyOC40UTEwMzIuODkgMTE2LjQgMTAzMi40OSAxMDAuNloiIHRyYW5zZm9ybT0ic2tld1goLTkpIj48L3BhdGg+PC9jbGlwUGF0aD48L2RlZnM+PGcgY2xpcC1wYXRoPSJ1cmwoI3RjKSI+PHJlY3QgeD0iLTI3LjEzIiB5PSItMTkuNDYiIHdpZHRoPSIxMjIzLjUiIGhlaWdodD0iMTczLjA2IiBmaWxsPSJ1cmwoI3RiKSI+PC9yZWN0PjxnIGZpbHRlcj0idXJsKCN0ZikiPjxlbGxpcHNlIGN4PSIxOTMuMSIgY3k9IjExMC4zNCIgcng9IjI0NC43IiByeT0iNjkuMjIiIGZpbGw9IiMyQTNGQjAiIGZpbGwtb3BhY2l0eT0iMC43NSIgdHJhbnNmb3JtPSJyb3RhdGUoLTIwIDE5My4xIDExMC4zNCkiPjwvZWxsaXBzZT48ZWxsaXBzZSBjeD0iNDg2Ljc0IiBjeT0iMzIuNDYiIHJ4PSIxOTUuNzYiIHJ5PSI0OC40NiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjg1IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjUgNDg2Ljc0IDMyLjQ2KSI+PC9lbGxpcHNlPjxlbGxpcHNlIGN4PSI3MzEuNDQiIGN5PSIxMTguOTkiIHJ4PSIyMjAuMjMiIHJ5PSI2MC41NyIgZmlsbD0iIzJBM0ZCMCIgZmlsbC1vcGFjaXR5PSIwLjYiIHRyYW5zZm9ybT0icm90YXRlKC0yMCA3MzEuNDQgMTE4Ljk5KSI+PC9lbGxpcHNlPjxlbGxpcHNlIGN4PSI5NTEuNjciIGN5PSIyMy44MSIgcng9IjE3MS4yOSIgcnk9IjUxLjkyIiBmaWxsPSIjRjZCM0Q5IiBmaWxsLW9wYWNpdHk9IjAuOCIgdHJhbnNmb3JtPSJyb3RhdGUoLTE1IDk1MS42NyAyMy44MSkiPjwvZWxsaXBzZT48ZWxsaXBzZSBjeD0iMTEzNS4xOSIgY3k9IjEwMS42OCIgcng9IjE0Ni44MiIgcnk9IjY5LjIyIiBmaWxsPSIjNEZFMEI0IiBmaWxsLW9wYWNpdHk9IjAuOSIgdHJhbnNmb3JtPSJyb3RhdGUoLTE1IDExMzUuMTkgMTAxLjY4KSI+PC9lbGxpcHNlPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJza2V3WCgtOSkiPjxwYXRoIGQ9Ik00MjcuODIgLTE5LjIzIDQyNi42NyAtMTkuMDMgNDI0LjQxIC0xOC40MiA0MjMuMzEgLTE4LjAyIDQyMS4xOSAtMTcuMDMgNDIwLjE4IC0xNi40NSA0MTguMjYgLTE1LjExIDQxNy4zNyAtMTQuMzUgNDE1LjcyIC0xMi43IDQxNC45NiAtMTEuODEgNDEzLjYyIC05Ljg5IDQxMy4wNCAtOC44OCA0MTIuMDUgLTYuNzYgNDExLjY1IC01LjY2IDQxMS4wNCAtMy40IDQxMC44NCAtMi4yNSA0MTAuNjQgMC4wOCA0MTAuNjEgMC42NyA0MTAuNjEgNi44NiA0MTAuNjcgNy43MyA0MTAuODQgOC41OSA0MTEuMTIgOS40MyA0MTEuNTEgMTAuMjEgNDEyIDEwLjk0IDQxMi41OCAxMS42IDQxMy4yNCAxMi4xOCA0MTMuOTcgMTIuNjcgNDE0Ljc1IDEzLjA2IDQxNS41OCAxMy4zNCA0MTYuNDQgMTMuNTEgNDE3LjMyIDEzLjU3IDQxOC4yIDEzLjUxIDQxOS4wNiAxMy4zNCA0MTkuODkgMTMuMDYgNDIwLjY3IDEyLjY3IDQyMS40IDEyLjE4IDQyMi4wNiAxMS42IDQyMi42NCAxMC45NCA0MjMuMTMgMTAuMjEgNDIzLjUyIDkuNDMgNDIzLjggOC41OSA0MjMuOTcgNy43MyA0MjQuMDMgNi44NiA0MjQuMDMgMC45NiA0MjQuMTYgLTAuNDkgNDI0LjQ2IC0xLjYyIDQyNC45NSAtMi42OCA0MjUuNjIgLTMuNjMgNDI2LjQ0IC00LjQ1IDQyNy4zOSAtNS4xMiA0MjguNDUgLTUuNjEgNDI5LjU4IC01LjkxIDQzMS4wMyAtNi4wNCA0NDcuODcgLTYuMDQgNDQ3Ljg3IDI2Ljk0IDQzMS43NyAyNi45NCA0MzEuMTggMjYuOTcgNDI4Ljg1IDI3LjE3IDQyOC4yNyAyNy4yNSA0MjcuNyAyNy4zNyA0MjUuNDQgMjcuOTggNDI0Ljg5IDI4LjE1IDQyNC4zNCAyOC4zOCA0MjIuMjMgMjkuMzcgNDIxLjcxIDI5LjY0IDQyMS4yMSAyOS45NSA0MTkuMyAzMS4yOSA0MTguODMgMzEuNjUgNDE4LjQgMzIuMDQgNDE2Ljc1IDMzLjcgNDE2LjM1IDM0LjEzIDQxNiAzNC41OSA0MTQuNjUgMzYuNTEgNDE0LjM0IDM3IDQxNC4wNyAzNy41MiA0MTMuMDggMzkuNjQgNDEyLjg2IDQwLjE4IDQxMi42OCA0MC43NCA0MTIuMDggNDMgNDExLjk1IDQzLjU3IDQxMS44NyA0NC4xNSA0MTEuNjcgNDYuNDggNDExLjY0IDQ3LjA2IDQxMS42NCA5Mi40NyA0MTAuMSA5Mi40NyA0MDkuNzcgOTIuNDggNDA5LjQ0IDkyLjUxIDQwOS4xMSA5Mi41NyA0MDguNzkgOTIuNjQgNDA4LjQ4IDkyLjc0IDQwOC4xNyA5Mi44NSA0MDcuODcgOTIuOTkgNDA3LjU4IDkzLjE0IDQwNy4zIDkzLjMyIDQwNy4wMyA5My41MSA0MDYuNzggOTMuNzIgNDA2LjU0IDkzLjk0IDQwNi4zMSA5NC4xOCA0MDYuMSA5NC40NCA0MDUuOTEgOTQuNyA0MDUuNzQgOTQuOTggNDA1LjU4IDk1LjI3IDQwNS40NSA5NS41NyA0MDUuMzMgOTUuODggNDA1LjI0IDk2LjIgNDA1LjE2IDk2LjUyIDQwNS4xMSA5Ni44NCA0MDUuMDggOTcuMTcgNDA1LjA3IDk3LjUgNDA1LjA4IDk3LjgzIDQwNS4xMSA5OC4xNiA0MDUuMTYgOTguNDggNDA1LjI0IDk4LjggNDA1LjMzIDk5LjEyIDQwNS40NSA5OS40MyA0MDUuNTggOTkuNzMgNDA1Ljc0IDEwMC4wMiA0MDUuOTEgMTAwLjMgNDA2LjEgMTAwLjU2IDQwNi4zMSAxMDAuODIgNDA2LjU0IDEwMS4wNiA0MDYuNzggMTAxLjI4IDQwNy4wMyAxMDEuNDkgNDA3LjMgMTAxLjY4IDQwNy41OCAxMDEuODYgNDA3Ljg3IDEwMi4wMSA0MDguMTcgMTAyLjE1IDQwOC40OCAxMDIuMjYgNDA4Ljc5IDEwMi4zNiA0MDkuMTEgMTAyLjQzIDQwOS40NCAxMDIuNDkgNDA5Ljc3IDEwMi41MiA0MTAuMSAxMDIuNTMgNDMyLjggMTAyLjUzIDQzMi44IDEyNC4yIDQzMi44NiAxMjUuODkgNDMzLjAyIDEyNy41NyA0MzMuMyAxMjkuMjMgNDMzLjY4IDEzMC44OCA0MzQuMTcgMTMyLjQ5IDQzNC43NiAxMzQuMDcgNDM1LjQ2IDEzNS42MSA0MzYuMjYgMTM3LjEgNDM3LjE1IDEzOC41MyA0MzguMTMgMTM5LjkxIDQzOS4yIDE0MS4yMSA0NDAuMzYgMTQyLjQ0IDQ0MS41OSAxNDMuNiA0NDIuODkgMTQ0LjY3IDQ0NC4yNyAxNDUuNjUgNDQ1LjcgMTQ2LjU0IDQ0Ny4xOSAxNDcuMzQgNDQ4LjczIDE0OC4wNCA0NTAuMzEgMTQ4LjYzIDQ1MS45MiAxNDkuMTIgNDUzLjU3IDE0OS41IDQ1NS4yMyAxNDkuNzggNDU2LjkxIDE0OS45NCA0NTguNiAxNTAgNDYwLjI5IDE0OS45NCA0NjEuOTcgMTQ5Ljc4IDQ2My42MyAxNDkuNSA0NjUuMjggMTQ5LjEyIDQ2Ni44OSAxNDguNjMgNDY4LjQ3IDE0OC4wNCA0NzAuMDEgMTQ3LjM0IDQ3MS41IDE0Ni41NCA0NzIuOTMgMTQ1LjY1IDQ3NC4zMSAxNDQuNjcgNDc1LjYxIDE0My42IDQ3Ni44NCAxNDIuNDQgNDc4IDE0MS4yMSA0NzkuMDcgMTM5LjkxIDQ4MC4wNSAxMzguNTMgNDgwLjk0IDEzNy4xIDQ4MS43NCAxMzUuNjEgNDgyLjQ0IDEzNC4wNyA0ODMuMDMgMTMyLjQ5IDQ4My41MiAxMzAuODggNDgzLjkgMTI5LjIzIDQ4NC4xOCAxMjcuNTcgNDg0LjM0IDEyNS44OSA0ODQuNCAxMjQuMiA0ODQuNCAxMDIuNTMgNTA3LjEgMTAyLjUzIDUwNy40MyAxMDIuNTIgNTA3Ljc2IDEwMi40OSA1MDguMDkgMTAyLjQzIDUwOC40MSAxMDIuMzYgNTA4LjcyIDEwMi4yNiA1MDkuMDMgMTAyLjE1IDUwOS4zMyAxMDIuMDEgNTA5LjYyIDEwMS44NiA1MDkuOSAxMDEuNjggNTEwLjE3IDEwMS40OSA1MTAuNDIgMTAxLjI4IDUxMC42NiAxMDEuMDYgNTEwLjg5IDEwMC44MiA1MTEuMSAxMDAuNTYgNTExLjI5IDEwMC4zIDUxMS40NiAxMDAuMDIgNTExLjYyIDk5LjczIDUxMS43NSA5OS40MyA1MTEuODcgOTkuMTIgNTExLjk2IDk4LjggNTEyLjA0IDk4LjQ4IDUxMi4wOSA5OC4xNiA1MTIuMTIgOTcuODMgNTEyLjEzIDk3LjUgNTEyLjEyIDk3LjE3IDUxMi4wOSA5Ni44NCA1MTIuMDQgOTYuNTIgNTExLjk2IDk2LjIgNTExLjg3IDk1Ljg4IDUxMS43NSA5NS41NyA1MTEuNjIgOTUuMjcgNTExLjQ2IDk0Ljk4IDUxMS4yOSA5NC43IDUxMS4xIDk0LjQ0IDUxMC44OSA5NC4xOCA1MTAuNjYgOTMuOTQgNTEwLjQyIDkzLjcyIDUxMC4xNyA5My41MSA1MDkuOSA5My4zMiA1MDkuNjIgOTMuMTQgNTA5LjMzIDkyLjk5IDUwOS4wMyA5Mi44NSA1MDguNzIgOTIuNzQgNTA4LjQxIDkyLjY0IDUwOC4wOSA5Mi41NyA1MDcuNzYgOTIuNTEgNTA3LjQzIDkyLjQ4IDUwNy4xIDkyLjQ3IDUwNS41NiA5Mi40NyA1MDUuNTYgNDcuMDYgNTA1LjUzIDQ2LjQ4IDUwNS4zMyA0NC4xNSA1MDUuMjUgNDMuNTcgNTA1LjEyIDQzIDUwNC41MiA0MC43NCA1MDQuMzQgNDAuMTggNTA0LjEyIDM5LjY0IDUwMy4xMyAzNy41MiA1MDIuODYgMzcgNTAyLjU1IDM2LjUxIDUwMS4yIDM0LjU5IDUwMC44NSAzNC4xMyA1MDAuNDUgMzMuNyA0OTguOCAzMi4wNCA0OTguMzcgMzEuNjUgNDk3LjkgMzEuMjkgNDk1Ljk5IDI5Ljk1IDQ5NS40OSAyOS42NCA0OTQuOTcgMjkuMzcgNDkyLjg2IDI4LjM4IDQ5Mi4zMSAyOC4xNSA0OTEuNzYgMjcuOTggNDg5LjUgMjcuMzcgNDg4LjkzIDI3LjI1IDQ4OC4zNSAyNy4xNyA0ODYuMDIgMjYuOTcgNDg1LjQzIDI2Ljk0IDQ2OS4zMyAyNi45NCA0NjkuMzMgLTYuMDQgNDg2LjE3IC02LjA0IDQ4Ny42MiAtNS45MSA0ODguNzUgLTUuNjEgNDg5LjgxIC01LjEyIDQ5MC43NiAtNC40NSA0OTEuNTggLTMuNjMgNDkyLjI1IC0yLjY4IDQ5Mi43NCAtMS42MiA0OTMuMDQgLTAuNDkgNDkzLjE3IDAuOTYgNDkzLjE3IDYuODYgNDkzLjIzIDcuNzMgNDkzLjQgOC41OSA0OTMuNjggOS40MyA0OTQuMDcgMTAuMjEgNDk0LjU2IDEwLjk0IDQ5NS4xNCAxMS42IDQ5NS44IDEyLjE4IDQ5Ni41MyAxMi42NyA0OTcuMzEgMTMuMDYgNDk4LjE0IDEzLjM0IDQ5OSAxMy41MSA0OTkuODggMTMuNTcgNTAwLjc2IDEzLjUxIDUwMS42MiAxMy4zNCA1MDIuNDUgMTMuMDYgNTAzLjIzIDEyLjY3IDUwMy45NiAxMi4xOCA1MDQuNjIgMTEuNiA1MDUuMiAxMC45NCA1MDUuNjkgMTAuMjEgNTA2LjA4IDkuNDMgNTA2LjM2IDguNTkgNTA2LjUzIDcuNzMgNTA2LjU5IDYuODYgNTA2LjU5IDAuNjcgNTA2LjU2IDAuMDggNTA2LjM2IC0yLjI1IDUwNi4xNiAtMy40IDUwNS41NSAtNS42NiA1MDUuMTUgLTYuNzYgNTA0LjE2IC04Ljg4IDUwMy41OCAtOS44OSA1MDIuMjQgLTExLjgxIDUwMS40OCAtMTIuNyA0OTkuODMgLTE0LjM1IDQ5OC45NCAtMTUuMTEgNDk3LjAyIC0xNi40NSA0OTYuMDEgLTE3LjAzIDQ5My44OSAtMTguMDIgNDkyLjc5IC0xOC40MiA0OTAuNTMgLTE5LjAzIDQ4OS4zOCAtMTkuMjMgNDg3LjA1IC0xOS40MyA0ODYuNDYgLTE5LjQ2IDQ1OC42IC0xOS40NiA0MzAuNzQgLTE5LjQ2IDQzMC4xNSAtMTkuNDNaTTQyNS45OCA0My43MiA0MjYuNjUgNDIuNzcgNDI3LjQ3IDQxLjk1IDQyOC40MyA0MS4yOCA0MjkuNDggNDAuNzggNDMwLjYxIDQwLjQ4IDQzMi4wNiA0MC4zNiA0ODUuMTQgNDAuMzYgNDg2LjU5IDQwLjQ4IDQ4Ny43MiA0MC43OCA0ODguNzcgNDEuMjggNDg5LjczIDQxLjk1IDQ5MC41NSA0Mi43NyA0OTEuMjIgNDMuNzIgNDkxLjcxIDQ0Ljc4IDQ5Mi4wMSA0NS45IDQ5Mi4xNCA0Ny4zNiA0OTIuMTQgOTIuNDcgNDg0LjQgOTIuNDcgNDg0LjQgNzAuOCA0ODQuMzQgNjkuMTEgNDg0LjE4IDY3LjQzIDQ4My45IDY1Ljc3IDQ4My41MiA2NC4xMiA0ODMuMDMgNjIuNTEgNDgyLjQ0IDYwLjkzIDQ4MS43NCA1OS4zOSA0ODAuOTQgNTcuOSA0ODAuMDUgNTYuNDcgNDc5LjA3IDU1LjA5IDQ3OCA1My43OSA0NzYuODQgNTIuNTYgNDc1LjYxIDUxLjQgNDc0LjMxIDUwLjMzIDQ3Mi45MyA0OS4zNSA0NzEuNSA0OC40NiA0NzAuMDEgNDcuNjYgNDY4LjQ3IDQ2Ljk2IDQ2Ni44OSA0Ni4zNyA0NjUuMjggNDUuODggNDYzLjYzIDQ1LjUgNDYxLjk3IDQ1LjIyIDQ2MC4yOSA0NS4wNiA0NTguNiA0NSA0NTYuOTEgNDUuMDYgNDU1LjIzIDQ1LjIyIDQ1My41NyA0NS41IDQ1MS45MiA0NS44OCA0NTAuMzEgNDYuMzcgNDQ4LjczIDQ2Ljk2IDQ0Ny4xOSA0Ny42NiA0NDUuNyA0OC40NiA0NDQuMjcgNDkuMzUgNDQyLjg5IDUwLjMzIDQ0MS41OSA1MS40IDQ0MC4zNiA1Mi41NiA0MzkuMiA1My43OSA0MzguMTMgNTUuMDkgNDM3LjE1IDU2LjQ3IDQzNi4yNiA1Ny45IDQzNS40NiA1OS4zOSA0MzQuNzYgNjAuOTMgNDM0LjE3IDYyLjUxIDQzMy42OCA2NC4xMiA0MzMuMyA2NS43NyA0MzMuMDIgNjcuNDMgNDMyLjg2IDY5LjExIDQzMi44IDcwLjggNDMyLjggOTIuNDcgNDI1LjA2IDkyLjQ3IDQyNS4wNiA0Ny4zNiA0MjUuMTkgNDUuOSA0MjUuNDkgNDQuNzhaIiBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjwvcGF0aD48L2c+PHBhdGggZD0iTTQ3OS4yNyAtNjguODhINDg4LjEzVi00MS45Nkg0OTQuODhWLTY4Ljg4SDUwMy43OVYtNzQuOTZINDc5LjI3Wk01NTIuMDEgLTQxLjk2SDU2OC42NVYtNDcuNjZINTUyLjAxWk01NTIuMDEgLTY5LjI1SDU2OC42NVYtNzQuOTZINTUyLjAxWk01NTIuMDEgLTU2LjY3SDU2Ny43MVYtNjIuMjhINTUyLjAxWk01NDcuNjggLTc0Ljk2Vi00MS45Nkg1NTQuMThWLTc0Ljk2Wk02MTkuOTUgLTQ5LjQ1SDYzNy4zOUw2MzYuNTkgLTU0Ljc4SDYyMC43NVpNNjI4LjU3IC02NC4yNiA2MzMuNTIgLTUyLjggNjMzLjQzIC01MS4xIDYzNy42NyAtNDEuOTZINjQ1LjMxTDYyOC41NyAtNzYuODlMNjExLjg0IC00MS45Nkg2MTkuNDNMNjIzLjc2IC01MS4zOUw2MjMuNjIgLTUyLjlaTTY5Ni4yMiAtNjAuNDkgNzA1Ljc5IC00NS4wMiA3MTUuMzYgLTYwLjQ5IDcxNy40OCAtNDEuOTZINzI0LjUxTDcxOS42MSAtNzYuNjFMNzA1Ljc5IC01NS4zTDY5MS45OCAtNzYuNjFMNjg3LjA4IC00MS45Nkg2OTQuMVoiIGZpbGw9IiNGRkZGRkYiPjwvcGF0aD48cGF0aCBkPSJNMjM4LjQ4IDE5Mi4zMyAyMzMuNiAxODAuNkgyMjkuMzVMMjM4LjQ4IDE5OS42NUwyNDcuNjEgMTgwLjZIMjQzLjM0Wk0yNTkuNTkgMTgzLjkySDI2NC40M1YxOTguNkgyNjguMVYxODMuOTJIMjcyLjk2VjE4MC42SDI1OS41OVpNMjg0LjgyIDE4My45MkgyODkuNjVWMTk4LjZIMjkzLjMzVjE4My45MkgyOTguMTlWMTgwLjZIMjg0LjgyWk0zNDguMSAxOTEuOTRRMzQ4LjEgMTkyLjc2IDM0OC43MSAxOTMuMzhRMzQ5LjMxIDE5NCAzNTAuMjEgMTk0UTM1MS4xNCAxOTQgMzUxLjczIDE5My4zOFEzNTIuMzIgMTkyLjc2IDM1Mi4zMiAxOTEuOTRRMzUyLjMyIDE5MS4wNyAzNTEuNzMgMTkwLjQ2UTM1MS4xNCAxODkuODYgMzUwLjIxIDE4OS44NlEzNDkuMzEgMTg5Ljg2IDM0OC43MSAxOTAuNDZRMzQ4LjEgMTkxLjA3IDM0OC4xIDE5MS45NFpNNDA2Ljk5IDE4OS42UTQwNi45OSAxODcuOCA0MDcuOCAxODYuNDlRNDA4LjYxIDE4NS4xOCA0MDkuOTIgMTg0LjQ3UTQxMS4yMyAxODMuNzYgNDEyLjc3IDE4My43NlE0MTQuMDYgMTgzLjc2IDQxNS4wNiAxODQuMVE0MTYuMDYgMTg0LjQzIDQxNi44NyAxODVRNDE3LjY4IDE4NS41NiA0MTguMjggMTg2LjIzVjE4Mi4wOVE0MTcuMTcgMTgxLjIyIDQxNS44NyAxODAuNzNRNDE0LjU3IDE4MC4yNCA0MTIuNTkgMTgwLjI0UTQxMC41NCAxODAuMjQgNDA4Ljc3IDE4MC45MVE0MDcuMDEgMTgxLjU4IDQwNS43MSAxODIuODRRNDA0LjQyIDE4NC4xIDQwMy43MSAxODUuODFRNDAzIDE4Ny41MiA0MDMgMTg5LjZRNDAzIDE5MS42OCA0MDMuNzEgMTkzLjM5UTQwNC40MiAxOTUuMSA0MDUuNzEgMTk2LjM2UTQwNy4wMSAxOTcuNjIgNDA4Ljc3IDE5OC4yOVE0MTAuNTQgMTk4Ljk2IDQxMi41OSAxOTguOTZRNDE0LjU3IDE5OC45NiA0MTUuODcgMTk4LjQ3UTQxNy4xNyAxOTcuOTggNDE4LjI4IDE5Ny4xMVYxOTIuOTdRNDE3LjY4IDE5My42NCA0MTYuODcgMTk0LjJRNDE2LjA2IDE5NC43NyA0MTUuMDYgMTk1LjFRNDE0LjA2IDE5NS40NCA0MTIuNzcgMTk1LjQ0UTQxMS4yMyAxOTUuNDQgNDA5LjkyIDE5NC43M1E0MDguNjEgMTk0LjAyIDQwNy44IDE5Mi43UTQwNi45OSAxOTEuMzcgNDA2Ljk5IDE4OS42Wk00NDEuOTYgMTgwLjYgNDM4LjA4IDE4Ny44NSA0MzQuMjIgMTgwLjZINDMwLjAzTDQzNi4yMiAxOTEuMTdWMTk4LjZINDM5Ljk1VjE5MS4xNEw0NDYuMTUgMTgwLjZaTTQ2MC42IDE4OS42UTQ2MC42IDE4Ny44IDQ2MS40MSAxODYuNDlRNDYyLjIyIDE4NS4xOCA0NjMuNTMgMTg0LjQ3UTQ2NC44NCAxODMuNzYgNDY2LjM5IDE4My43NlE0NjcuNjcgMTgzLjc2IDQ2OC42OCAxODQuMVE0NjkuNjggMTg0LjQzIDQ3MC40OSAxODVRNDcxLjMgMTg1LjU2IDQ3MS44OSAxODYuMjNWMTgyLjA5UTQ3MC43OCAxODEuMjIgNDY5LjQ5IDE4MC43M1E0NjguMTkgMTgwLjI0IDQ2Ni4yMSAxODAuMjRRNDY0LjE1IDE4MC4yNCA0NjIuMzkgMTgwLjkxUTQ2MC42MyAxODEuNTggNDU5LjMzIDE4Mi44NFE0NTguMDMgMTg0LjEgNDU3LjMyIDE4NS44MVE0NTYuNjIgMTg3LjUyIDQ1Ni42MiAxODkuNlE0NTYuNjIgMTkxLjY4IDQ1Ny4zMiAxOTMuMzlRNDU4LjAzIDE5NS4xIDQ1OS4zMyAxOTYuMzZRNDYwLjYzIDE5Ny42MiA0NjIuMzkgMTk4LjI5UTQ2NC4xNSAxOTguOTYgNDY2LjIxIDE5OC45NlE0NjguMTkgMTk4Ljk2IDQ2OS40OSAxOTguNDdRNDcwLjc4IDE5Ny45OCA0NzEuODkgMTk3LjExVjE5Mi45N1E0NzEuMyAxOTMuNjQgNDcwLjQ5IDE5NC4yUTQ2OS42OCAxOTQuNzcgNDY4LjY4IDE5NS4xUTQ2Ny42NyAxOTUuNDQgNDY2LjM5IDE5NS40NFE0NjQuODQgMTk1LjQ0IDQ2My41MyAxOTQuNzNRNDYyLjIyIDE5NC4wMiA0NjEuNDEgMTkyLjdRNDYwLjYgMTkxLjM3IDQ2MC42IDE4OS42Wk00ODYuMzQgMTgwLjZWMTk4LjZINDk3LjE5VjE5NS4zOUg0OTAuMDJWMTgwLjZaTTUxMi4xOCAxODkuNlE1MTIuMTggMTg3Ljg4IDUxMi45IDE4Ni41NFE1MTMuNjIgMTg1LjIgNTE0Ljg4IDE4NC40M1E1MTYuMTQgMTgzLjY2IDUxNy44MiAxODMuNjZRNTE5LjUxIDE4My42NiA1MjAuNzcgMTg0LjQzUTUyMi4wMyAxODUuMiA1MjIuNzMgMTg2LjU0UTUyMy40MiAxODcuODggNTIzLjQyIDE4OS42UTUyMy40MiAxOTEuMzIgNTIyLjcxIDE5Mi42NlE1MjIuMDEgMTk0IDUyMC43NSAxOTQuNzdRNTE5LjQ5IDE5NS41NCA1MTcuODIgMTk1LjU0UTUxNi4xNCAxOTUuNTQgNTE0Ljg4IDE5NC43N1E1MTMuNjIgMTk0IDUxMi45IDE5Mi42NlE1MTIuMTggMTkxLjMyIDUxMi4xOCAxODkuNlpNNTA4LjMgMTg5LjZRNTA4LjMgMTkxLjYzIDUwOSAxOTMuMzdRNTA5LjY5IDE5NS4xIDUxMC45OCAxOTYuMzlRNTEyLjI2IDE5Ny42NyA1MTQgMTk4LjM4UTUxNS43MyAxOTkuMDkgNTE3LjgyIDE5OS4wOVE1MTkuOSAxOTkuMDkgNTIxLjYzIDE5OC4zOFE1MjMuMzcgMTk3LjY3IDUyNC42NCAxOTYuMzlRNTI1LjkyIDE5NS4xIDUyNi42MiAxOTMuMzdRNTI3LjMzIDE5MS42MyA1MjcuMzMgMTg5LjZRNTI3LjMzIDE4Ny41NCA1MjYuNjIgMTg1LjgzUTUyNS45MiAxODQuMTIgNTI0LjYyIDE4Mi44NlE1MjMuMzIgMTgxLjYgNTIxLjYgMTgwLjkyUTUxOS44NyAxODAuMjQgNTE3LjgyIDE4MC4yNFE1MTUuNzggMTgwLjI0IDUxNC4wNSAxODAuOTJRNTEyLjMxIDE4MS42IDUxMS4wMyAxODIuODZRNTA5Ljc0IDE4NC4xMiA1MDkuMDIgMTg1LjgzUTUwOC4zIDE4Ny41NCA1MDguMyAxODkuNlpNNTM5LjE2IDE5My45NUg1NDQuNTNWMTkxLjA0SDUzOS4xNlpNNTYwLjM3IDE4OS42UTU2MC4zNyAxODcuOCA1NjEuMTggMTg2LjQ5UTU2MS45OSAxODUuMTggNTYzLjMgMTg0LjQ3UTU2NC42MiAxODMuNzYgNTY2LjE2IDE4My43NlE1NjcuNDQgMTgzLjc2IDU2OC40NSAxODQuMVE1NjkuNDUgMTg0LjQzIDU3MC4yNiAxODVRNTcxLjA3IDE4NS41NiA1NzEuNjYgMTg2LjIzVjE4Mi4wOVE1NzAuNTYgMTgxLjIyIDU2OS4yNiAxODAuNzNRNTY3Ljk2IDE4MC4yNCA1NjUuOTggMTgwLjI0UTU2My45MiAxODAuMjQgNTYyLjE2IDE4MC45MVE1NjAuNCAxODEuNTggNTU5LjEgMTgyLjg0UTU1Ny44IDE4NC4xIDU1Ny4wOSAxODUuODFRNTU2LjM5IDE4Ny41MiA1NTYuMzkgMTg5LjZRNTU2LjM5IDE5MS42OCA1NTcuMDkgMTkzLjM5UTU1Ny44IDE5NS4xIDU1OS4xIDE5Ni4zNlE1NjAuNCAxOTcuNjIgNTYyLjE2IDE5OC4yOVE1NjMuOTIgMTk4Ljk2IDU2NS45OCAxOTguOTZRNTY3Ljk2IDE5OC45NiA1NjkuMjYgMTk4LjQ3UTU3MC41NiAxOTcuOTggNTcxLjY2IDE5Ny4xMVYxOTIuOTdRNTcxLjA3IDE5My42NCA1NzAuMjYgMTk0LjJRNTY5LjQ1IDE5NC43NyA1NjguNDUgMTk1LjFRNTY3LjQ0IDE5NS40NCA1NjYuMTYgMTk1LjQ0UTU2NC42MiAxOTUuNDQgNTYzLjMgMTk0LjczUTU2MS45OSAxOTQuMDIgNTYxLjE4IDE5Mi43UTU2MC4zNyAxOTEuMzcgNTYwLjM3IDE4OS42Wk01OTAuMiAxOTAuMjIgNTk1LjYgMTk4LjZINTk5Ljk1TDU5NC4wOCAxOTAuMjJaTTU4Ni4xMSAxODAuNlYxOTguNkg1ODkuNzlWMTgwLjZaTTU4OC4zNSAxODMuNzRINTkxLjkyUTU5Mi45IDE4My43NCA1OTMuNjEgMTg0LjA2UTU5NC4zMiAxODQuMzggNTk0LjcgMTg0Ljk4UTU5NS4wOSAxODUuNTkgNTk1LjA5IDE4Ni40NFE1OTUuMDkgMTg3LjI5IDU5NC43IDE4Ny44OVE1OTQuMzIgMTg4LjQ5IDU5My42MSAxODguODJRNTkyLjkgMTg5LjE0IDU5MS45MiAxODkuMTRINTg4LjM1VjE5Mi4wN0g1OTIuMTZRNTk0LjI5IDE5Mi4wNyA1OTUuNzggMTkxLjM1UTU5Ny4yNyAxOTAuNjMgNTk4LjA3IDE4OS4zM1E1OTguODcgMTg4LjAzIDU5OC44NyAxODYuMzNRNTk4Ljg3IDE4NC42MSA1OTguMDcgMTgzLjMzUTU5Ny4yNyAxODIuMDQgNTk1Ljc4IDE4MS4zMlE1OTQuMjkgMTgwLjYgNTkyLjE2IDE4MC42SDU4OC4zNVpNNjE1LjcxIDE4OS42UTYxNS43MSAxODcuODggNjE2LjQzIDE4Ni41NFE2MTcuMTUgMTg1LjIgNjE4LjQxIDE4NC40M1E2MTkuNjcgMTgzLjY2IDYyMS4zNCAxODMuNjZRNjIzLjA0IDE4My42NiA2MjQuMyAxODQuNDNRNjI1LjU2IDE4NS4yIDYyNi4yNSAxODYuNTRRNjI2Ljk1IDE4Ny44OCA2MjYuOTUgMTg5LjZRNjI2Ljk1IDE5MS4zMiA2MjYuMjQgMTkyLjY2UTYyNS41MyAxOTQgNjI0LjI3IDE5NC43N1E2MjMuMDEgMTk1LjU0IDYyMS4zNCAxOTUuNTRRNjE5LjY3IDE5NS41NCA2MTguNDEgMTk0Ljc3UTYxNy4xNSAxOTQgNjE2LjQzIDE5Mi42NlE2MTUuNzEgMTkxLjMyIDYxNS43MSAxODkuNlpNNjExLjgzIDE4OS42UTYxMS44MyAxOTEuNjMgNjEyLjUyIDE5My4zN1E2MTMuMjIgMTk1LjEgNjE0LjUgMTk2LjM5UTYxNS43OSAxOTcuNjcgNjE3LjUyIDE5OC4zOFE2MTkuMjYgMTk5LjA5IDYyMS4zNCAxOTkuMDlRNjIzLjQyIDE5OS4wOSA2MjUuMTYgMTk4LjM4UTYyNi45IDE5Ny42NyA2MjguMTcgMTk2LjM5UTYyOS40NCAxOTUuMSA2MzAuMTUgMTkzLjM3UTYzMC44NiAxOTEuNjMgNjMwLjg2IDE4OS42UTYzMC44NiAxODcuNTQgNjMwLjE1IDE4NS44M1E2MjkuNDQgMTg0LjEyIDYyOC4xNCAxODIuODZRNjI2Ljg0IDE4MS42IDYyNS4xMiAxODAuOTJRNjIzLjQgMTgwLjI0IDYyMS4zNCAxODAuMjRRNjE5LjMxIDE4MC4yNCA2MTcuNTcgMTgwLjkyUTYxNS44NCAxODEuNiA2MTQuNTUgMTgyLjg2UTYxMy4yNyAxODQuMTIgNjEyLjU1IDE4NS44M1E2MTEuODMgMTg3LjU0IDYxMS44MyAxODkuNlpNNjQ2LjA4IDE5Mi41NiA2NDMuNDYgMTk0LjQxUTY0NC4wNSAxOTUuNjcgNjQ1LjEgMTk2Ljc1UTY0Ni4xNiAxOTcuODMgNjQ3LjU4IDE5OC40NlE2NDkuMDEgMTk5LjA5IDY1MC42NiAxOTkuMDlRNjUxLjg5IDE5OS4wOSA2NTMuMDEgMTk4LjcyUTY1NC4xMyAxOTguMzQgNjU1LjAzIDE5Ny42NFE2NTUuOTMgMTk2LjkzIDY1Ni40NCAxOTUuOVE2NTYuOTYgMTk0Ljg3IDY1Ni45NiAxOTMuNTZRNjU2Ljk2IDE5Mi40IDY1Ni41OCAxOTEuNTJRNjU2LjIxIDE5MC42MyA2NTUuNTUgMTg5Ljk3UTY1NC45IDE4OS4zMiA2NTQuMDkgMTg4Ljg1UTY1My4yOCAxODguMzkgNjUyLjQgMTg4LjA4UTY1MS4wNCAxODcuNjIgNjUwLjE0IDE4Ny4xN1E2NDkuMjQgMTg2LjcyIDY0OC44IDE4Ni4yMlE2NDguMzcgMTg1LjcyIDY0OC4zNyAxODUuMDVRNjQ4LjM3IDE4NC4zOCA2NDguOTEgMTgzLjg4UTY0OS40NSAxODMuMzggNjUwLjUzIDE4My4zOFE2NTEuMzUgMTgzLjM4IDY1MS45OSAxODMuN1E2NTIuNjQgMTg0LjAyIDY1My4xNCAxODQuNTVRNjUzLjY0IDE4NS4wNyA2NTQgMTg1LjcyTDY1Ni44OCAxODQuMTJRNjU2LjQyIDE4My4xNyA2NTUuNTggMTgyLjI4UTY1NC43NCAxODEuNCA2NTMuNSAxODAuODJRNjUyLjI1IDE4MC4yNCA2NTAuNTMgMTgwLjI0UTY0OC44NiAxODAuMjQgNjQ3LjUxIDE4MC44NFE2NDYuMTYgMTgxLjQ1IDY0NS4zNyAxODIuNTdRNjQ0LjU5IDE4My42OSA2NDQuNTkgMTg1LjIzUTY0NC41OSAxODYuNTEgNjQ1LjA4IDE4Ny40M1E2NDUuNTYgMTg4LjM0IDY0Ni4zMSAxODguOTdRNjQ3LjA2IDE4OS42IDY0Ny44OSAxOTBRNjQ4LjczIDE5MC40IDY0OS4zNyAxOTAuNjNRNjUwLjU4IDE5MS4wOSA2NTEuNDEgMTkxLjQ5UTY1Mi4yNSAxOTEuODkgNjUyLjY3IDE5Mi40UTY1My4xIDE5Mi45MiA2NTMuMSAxOTMuNzdRNjUzLjEgMTk0Ljc0IDY1Mi40IDE5NS4zMVE2NTEuNzEgMTk1Ljg3IDY1MC42IDE5NS44N1E2NDkuNjUgMTk1Ljg3IDY0OC44MyAxOTUuNDZRNjQ4LjAxIDE5NS4wNSA2NDcuMzMgMTk0LjMxUTY0Ni42NCAxOTMuNTYgNjQ2LjA4IDE5Mi41NlpNNjcyLjMzIDE5Mi41NiA2NjkuNzEgMTk0LjQxUTY3MC4zIDE5NS42NyA2NzEuMzYgMTk2Ljc1UTY3Mi40MSAxOTcuODMgNjczLjg0IDE5OC40NlE2NzUuMjYgMTk5LjA5IDY3Ni45MSAxOTkuMDlRNjc4LjE0IDE5OS4wOSA2NzkuMjYgMTk4LjcyUTY4MC4zOCAxOTguMzQgNjgxLjI4IDE5Ny42NFE2ODIuMTggMTk2LjkzIDY4Mi43IDE5NS45UTY4My4yMSAxOTQuODcgNjgzLjIxIDE5My41NlE2ODMuMjEgMTkyLjQgNjgyLjg0IDE5MS41MlE2ODIuNDYgMTkwLjYzIDY4MS44MSAxODkuOTdRNjgxLjE1IDE4OS4zMiA2ODAuMzQgMTg4Ljg1UTY3OS41MyAxODguMzkgNjc4LjY2IDE4OC4wOFE2NzcuMyAxODcuNjIgNjc2LjQgMTg3LjE3UTY3NS41IDE4Ni43MiA2NzUuMDYgMTg2LjIyUTY3NC42MiAxODUuNzIgNjc0LjYyIDE4NS4wNVE2NzQuNjIgMTg0LjM4IDY3NS4xNiAxODMuODhRNjc1LjcgMTgzLjM4IDY3Ni43OCAxODMuMzhRNjc3LjYgMTgzLjM4IDY3OC4yNSAxODMuN1E2NzguODkgMTg0LjAyIDY3OS4zOSAxODQuNTVRNjc5Ljg5IDE4NS4wNyA2ODAuMjUgMTg1LjcyTDY4My4xMyAxODQuMTJRNjgyLjY3IDE4My4xNyA2ODEuODMgMTgyLjI4UTY4MSAxODEuNCA2NzkuNzUgMTgwLjgyUTY3OC41IDE4MC4yNCA2NzYuNzggMTgwLjI0UTY3NS4xMSAxODAuMjQgNjczLjc2IDE4MC44NFE2NzIuNDEgMTgxLjQ1IDY3MS42MyAxODIuNTdRNjcwLjg0IDE4My42OSA2NzAuODQgMTg1LjIzUTY3MC44NCAxODYuNTEgNjcxLjMzIDE4Ny40M1E2NzEuODIgMTg4LjM0IDY3Mi41NiAxODguOTdRNjczLjMxIDE4OS42IDY3NC4xNSAxOTBRNjc0Ljk4IDE5MC40IDY3NS42MiAxOTAuNjNRNjc2LjgzIDE5MS4wOSA2NzcuNjcgMTkxLjQ5UTY3OC41IDE5MS44OSA2NzguOTMgMTkyLjRRNjc5LjM1IDE5Mi45MiA2NzkuMzUgMTkzLjc3UTY3OS4zNSAxOTQuNzQgNjc4LjY2IDE5NS4zMVE2NzcuOTYgMTk1Ljg3IDY3Ni44NiAxOTUuODdRNjc1LjkxIDE5NS44NyA2NzUuMDggMTk1LjQ2UTY3NC4yNiAxOTUuMDUgNjczLjU4IDE5NC4zMVE2NzIuOSAxOTMuNTYgNjcyLjMzIDE5Mi41NlpNNzM0LjA1IDE5MS45NFE3MzQuMDUgMTkyLjc2IDczNC42NSAxOTMuMzhRNzM1LjI2IDE5NCA3MzYuMTYgMTk0UTczNy4wOCAxOTQgNzM3LjY3IDE5My4zOFE3MzguMjYgMTkyLjc2IDczOC4yNiAxOTEuOTRRNzM4LjI2IDE5MS4wNyA3MzcuNjcgMTkwLjQ2UTczNy4wOCAxODkuODYgNzM2LjE2IDE4OS44NlE3MzUuMjYgMTg5Ljg2IDczNC42NSAxOTAuNDZRNzM0LjA1IDE5MS4wNyA3MzQuMDUgMTkxLjk0Wk03OTQuMDYgMTkwLjIyIDc5OS40NiAxOTguNkg4MDMuODFMNzk3Ljk1IDE5MC4yMlpNNzg5Ljk4IDE4MC42VjE5OC42SDc5My42NVYxODAuNlpNNzkyLjIxIDE4My43NEg3OTUuNzlRNzk2Ljc2IDE4My43NCA3OTcuNDcgMTg0LjA2UTc5OC4xOCAxODQuMzggNzk4LjU2IDE4NC45OFE3OTguOTUgMTg1LjU5IDc5OC45NSAxODYuNDRRNzk4Ljk1IDE4Ny4yOSA3OTguNTYgMTg3Ljg5UTc5OC4xOCAxODguNDkgNzk3LjQ3IDE4OC44MlE3OTYuNzYgMTg5LjE0IDc5NS43OSAxODkuMTRINzkyLjIxVjE5Mi4wN0g3OTYuMDJRNzk4LjE1IDE5Mi4wNyA3OTkuNjQgMTkxLjM1UTgwMS4xNCAxOTAuNjMgODAxLjkzIDE4OS4zM1E4MDIuNzMgMTg4LjAzIDgwMi43MyAxODYuMzNRODAyLjczIDE4NC42MSA4MDEuOTMgMTgzLjMzUTgwMS4xNCAxODIuMDQgNzk5LjY0IDE4MS4zMlE3OTguMTUgMTgwLjYgNzk2LjAyIDE4MC42SDc5Mi4yMVpNODE5LjU3IDE4OS42UTgxOS41NyAxODcuODggODIwLjI5IDE4Ni41NFE4MjEuMDEgMTg1LjIgODIyLjI3IDE4NC40M1E4MjMuNTMgMTgzLjY2IDgyNS4yIDE4My42NlE4MjYuOSAxODMuNjYgODI4LjE2IDE4NC40M1E4MjkuNDIgMTg1LjIgODMwLjEyIDE4Ni41NFE4MzAuODEgMTg3Ljg4IDgzMC44MSAxODkuNlE4MzAuODEgMTkxLjMyIDgzMC4xIDE5Mi42NlE4MjkuNCAxOTQgODI4LjE0IDE5NC43N1E4MjYuODggMTk1LjU0IDgyNS4yIDE5NS41NFE4MjMuNTMgMTk1LjU0IDgyMi4yNyAxOTQuNzdRODIxLjAxIDE5NCA4MjAuMjkgMTkyLjY2UTgxOS41NyAxOTEuMzIgODE5LjU3IDE4OS42Wk04MTUuNjkgMTg5LjZRODE1LjY5IDE5MS42MyA4MTYuMzggMTkzLjM3UTgxNy4wOCAxOTUuMSA4MTguMzYgMTk2LjM5UTgxOS42NSAxOTcuNjcgODIxLjM5IDE5OC4zOFE4MjMuMTIgMTk5LjA5IDgyNS4yIDE5OS4wOVE4MjcuMjkgMTk5LjA5IDgyOS4wMiAxOTguMzhRODMwLjc2IDE5Ny42NyA4MzIuMDMgMTk2LjM5UTgzMy4zIDE5NS4xIDgzNC4wMSAxOTMuMzdRODM0LjcyIDE5MS42MyA4MzQuNzIgMTg5LjZRODM0LjcyIDE4Ny41NCA4MzQuMDEgMTg1LjgzUTgzMy4zIDE4NC4xMiA4MzIuMDEgMTgyLjg2UTgzMC43MSAxODEuNiA4MjguOTggMTgwLjkyUTgyNy4yNiAxODAuMjQgODI1LjIgMTgwLjI0UTgyMy4xNyAxODAuMjQgODIxLjQ0IDE4MC45MlE4MTkuNyAxODEuNiA4MTguNDIgMTgyLjg2UTgxNy4xMyAxODQuMTIgODE2LjQxIDE4NS44M1E4MTUuNjkgMTg3LjU0IDgxNS42OSAxODkuNlpNODQ4LjI0IDE4MC42VjE5Mi42OVE4NDguMjQgMTk0LjI4IDg0OC43NiAxOTUuNDlRODQ5LjI3IDE5Ni43IDg1MC4yIDE5Ny41MlE4NTEuMTIgMTk4LjM0IDg1Mi4zOCAxOTguNzdRODUzLjY0IDE5OS4xOSA4NTUuMTQgMTk5LjE5UTg1Ni42IDE5OS4xOSA4NTcuODYgMTk4Ljc3UTg1OS4xMiAxOTguMzQgODYwLjA2IDE5Ny41MlE4NjEgMTk2LjcgODYxLjUxIDE5NS40OVE4NjIuMDMgMTk0LjI4IDg2Mi4wMyAxOTIuNjlWMTgwLjZIODU4LjM1VjE5Mi40NVE4NTguMzUgMTk0IDg1Ny41NCAxOTQuOTRRODU2LjczIDE5NS44NyA4NTUuMTQgMTk1Ljg3UTg1My41NCAxOTUuODcgODUyLjczIDE5NC45NFE4NTEuOTIgMTk0IDg1MS45MiAxOTIuNDVWMTgwLjZaTTg3NC43OCAxODMuOTJIODc5LjYyVjE5OC42SDg4My4yOVYxODMuOTJIODg4LjE1VjE4MC42SDg3NC43OFpNOTAzLjQgMTk4LjZIOTEyLjQ4VjE5NS40OUg5MDMuNFpNOTAzLjQgMTgzLjcxSDkxMi40OFYxODAuNkg5MDMuNFpNOTAzLjQgMTkwLjU4SDkxMS45NlYxODcuNTJIOTAzLjRaTTkwMS4wNCAxODAuNlYxOTguNkg5MDQuNThWMTgwLjZaIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+PC9zdmc+" alt="Team X-Riders" width="230" height="59"></div></header>
+
+<main class="wrap etroite adh-page">
+  <section class="tetevue" id="a-tete">
+    <p class="sur">Team X-Riders</p>
+    <h1>Adhérer à la team</h1>
+    <p class="muet" id="a-intro">Quelques informations suffisent. La demande part ensuite de votre messagerie, par e-mail ou par WhatsApp, directement à la team. Rien n'est envoyé ailleurs.</p>
+  </section>
+
+  <form class="pan adh-form" id="a-form" novalidate>
+    <div class="section-form">
+      <h2>Le rider</h2>
+      <div class="champs">
+        <label>Prénom <input type="text" id="a-prenom" maxlength="40" autocomplete="given-name" required></label>
+        <label>Nom <input type="text" id="a-nom" maxlength="60" autocomplete="family-name" required></label>
+        <label>Date de naissance <input type="date" id="a-naissance" required></label>
+      </div>
+      <p class="muet petit" id="a-age" aria-live="polite"></p>
+      <fieldset><legend>Disciplines</legend><div class="choix" id="a-disciplines"></div></fieldset>
+    </div>
+
+    <div class="section-form">
+      <h2 id="a-contact-titre">Responsable légal</h2>
+      <p class="aide" id="a-contact-aide">La personne que la team contacte pour le rider.</p>
+      <div class="champs deux">
+        <label>Nom et prénom <input type="text" id="a-k-nom" maxlength="80" autocomplete="name" required></label>
+        <label>Lien avec le rider <select id="a-k-lien"></select></label>
+        <label>Téléphone <input type="tel" id="a-k-tel" maxlength="30" autocomplete="tel"></label>
+        <label>E-mail <input type="email" id="a-k-email" maxlength="120" autocomplete="email"></label>
+      </div>
+    </div>
+
+    <div class="section-form">
+      <h2>Plans d'entraînement</h2>
+      <fieldset class="choix-plans" id="a-plans">
+        <legend>Le rider veut-il suivre les plans d'entraînement ?</legend>
+        <label><input type="radio" name="a-plans" value="non"><span><b>Adhésion seule</b><small>Le rider roule avec la team, sans plan d'entraînement.</small></span></label>
+        <label><input type="radio" name="a-plans" value="oui"><span><b>Avec les plans d'entraînement</b><small>Le rider reçoit ses plans dans l'appli « Mon espace rider » et y envoie ses sorties.</small></span></label>
+      </fieldset>
+      <label class="bascule accord" id="a-ia-bloc" hidden><input type="checkbox" id="a-ia"> J'ai compris que les plans d'entraînement sont rédigés par une IA à partir des séances, sans relecture, et qu'ils sont à adapter aux sensations du rider.</label>
+    </div>
+
+    <div class="section-form">
+      <h2>Autorisations</h2>
+      <label class="bascule accord"><input type="checkbox" id="a-photos"> J'autorise la publication de photos du rider sur les pages de la team (Facebook, Instagram).</label>
+      <label class="bascule accord"><input type="checkbox" id="a-donnees"> J'accepte que la Team X-Riders garde ces informations pour gérer l'adhésion et le suivi sportif du rider.</label>
+    </div>
+
+    <details class="adh-facultatif">
+      <summary>Autres informations, facultatives</summary>
+      <div class="section-form">
+        <div class="champs">
+          <label>Licence, si le rider en a une <input type="text" id="a-licence" maxlength="60" placeholder="Fédération et numéro"></label>
+          <label>Taille de tenue <select id="a-tenue"></select></label>
+        </div>
+        <label>Adresse postale <textarea id="a-adresse" maxlength="300" rows="2" autocomplete="street-address"></textarea></label>
+        <label>Message pour la team <textarea id="a-message" maxlength="1000" rows="3"></textarea></label>
+      </div>
+    </details>
+
+    <div class="lib" aria-hidden="true"><label>Laisser vide <input type="text" id="a-site" name="site" tabindex="-1" autocomplete="off"></label></div>
+    <p class="etat-alerte" id="a-erreur" role="alert" hidden></p>
+    <div class="rang"><button type="submit" class="prim" id="a-bouton">Préparer ma demande</button></div>
+  </form>
+
+  <section class="pan adh-form" id="a-envoi" hidden>
+    <h2>Envoyez votre demande à la team</h2>
+    <p class="etat-alerte" id="a-auto-echec" role="alert" hidden>L'envoi automatique n'a pas abouti : envoyez la demande vous-même, par e-mail ou par WhatsApp.</p>
+    <p class="aide">Votre demande est écrite. Choisissez comment l'envoyer : votre messagerie s'ouvre avec le message prêt, il ne reste qu'à appuyer sur « Envoyer ».</p>
+    <div class="envoi-choix">
+      <a class="btn" id="a-mail" href="mailto:">Envoyer par e-mail</a>
+      <a class="btn" id="a-wa" href="https://wa.me/" target="_blank" rel="noopener">Envoyer par WhatsApp</a>
+      <button type="button" id="a-partager" hidden>Autre application</button>
+      <button type="button" id="a-copier">Copier le message</button>
+    </div>
+    <p class="muet petit" id="a-dest"></p>
+    <label>Le message pour la team <textarea id="a-texte" readonly rows="12"></textarea></label>
+    <p class="muet petit">Quand le message est parti, touchez « C'est envoyé ».</p>
+    <div class="rang"><button type="button" id="a-modifier">Modifier ma demande</button><button type="button" class="prim" id="a-fait">C'est envoyé</button></div>
+  </section>
+
+  <section class="pan adh-form merci" id="a-merci" hidden>
+    <h2>Merci !</h2>
+    <p id="a-merci-texte"></p>
+    <div class="rang"><button type="button" id="a-nouvelle">Faire une autre demande</button></div>
+  </section>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+{
+/* ======================= Outils ======================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+const JOUR = 86400000;
+const somme = (l, f) => l.reduce((s, x) => s + (f(x) || 0), 0);
+const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
+const normaliser = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const entier = (v) => { const n = parseInt(String(v).trim(), 10); return Number.isFinite(n) ? n : null; };
+const slug = (s) => normaliser(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const decimal = (v) => { const n = parseFloat(String(v).trim().replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? n : null; };
+
+const PRATIQUES = [['vtt', 'VTT'], ['cx', 'Cyclo-cross'], ['route', 'Route'], ['gravel', 'Gravel'], ['ht', 'Home trainer'], ['autre', 'Autre']];
+const PRAT = Object.fromEntries(PRATIQUES);
+const OBJECTIFS = [['endurance', 'Endurance'], ['technique', 'Technique et maniabilité'], ['intensite', 'Fractionné, intensité'], ['groupe', 'Sortie de groupe'], ['recon', 'Reconnaissance de parcours'], ['course', 'Compétition'], ['recup', 'Récupération']];
+const OBJ = Object.fromEntries(OBJECTIFS);
+const RPE = ['', 'Très facile', 'Facile', 'Modéré', 'Un peu dur', 'Dur', 'Dur', 'Très dur', 'Très dur', 'Presque maximal', 'Maximal'];
+const RESSENTI = ['', 'Épuisé', 'Fatigué', 'Correct', 'Bien', 'Au top'];
+const COULEURS = ['#25B38E', '#9477DD', '#E36654', '#2D95D3', '#D0901E', '#DB509C'];
+const NOMS_COULEURS = ['Menthe', 'Violet', 'Corail', 'Ciel', 'Ambre', 'Magenta'];
+const GRIS = '#8B8FB5', EQUIPE = '#C8B6F2';
+const PERIODES = [['4s', '4 dernières semaines'], ['3m', '3 derniers mois'], ['saison', 'Saison en cours'], ['12m', '12 derniers mois'], ['tout', 'Tout l\'historique']];
+
+const nf0 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const dfCourt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
+const dfCourtAn = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+const dfJour = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+const dfLong = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const dfMois = new Intl.DateTimeFormat('fr-FR', { month: 'short' });
+const dfMoisAn = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
+const dfHeure = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' });
+const pl0 = (x, s, p) => `${nf0.format(x)} ${x > 1 ? p : s}`;
+
+function fDuree(s) {
+  if (s === null || s === undefined || !Number.isFinite(s)) return '—';
+  const m = Math.round(s / 60);
+  if (m < 60) return m + ' min';
+  const h = Math.floor(m / 60), r = m % 60;
+  return h + ' h' + (r ? ' ' + String(r).padStart(2, '0') : '');
+}
+const fKm = (m) => (m === null || m === undefined ? '—' : (m >= 100000 ? nf0 : nf1).format(m / 1000) + ' km');
+const fM = (m) => (m === null || m === undefined ? '—' : nf0.format(m) + ' m');
+const fKmh = (v) => (v ? nf1.format(v * 3.6) + ' km/h' : '—');
+const fPct = (x) => (x > 0.5 ? '+' : x < -0.5 ? '−' : '') + nf0.format(Math.abs(x)) + ' %';
+const fJourCourt = (t) => cap((new Date(t).getFullYear() === new Date().getFullYear() ? dfJour : dfCourtAn).format(t));
+
+const debutJour = (t) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+const lundi = (t) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)).getTime(); };
+const plusJours = (t, n) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n).getTime(); };
+const debutMois = (t) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), 1).getTime(); };
+const plusMois = (t, n) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth() + n, 1).getTime(); };
+const debutSaison = (t) => { const d = new Date(t); return new Date(d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1, 8, 1).getTime(); };
+const isoLocal = (t) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+/* séances et fiches : définitions communes */
+const DISCIPLINES = [['vtt', 'VTT'], ['cx', 'Cyclo-cross'], ['route', 'Route'], ['gravel', 'Gravel']];
+const DISC = Object.fromEntries(DISCIPLINES);
+const dateISO = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : null; };
+const fDateISO = (s) => { const t = dateISO(s); return t === null ? '' : cap(dfJour.format(t)); };
+const duree = (s) => s.dureeMouvement ?? s.dureeTotale ?? 0;
+const charge = (s) => (s.rpe && duree(s) ? Math.round((duree(s) / 60) * s.rpe) : 0);
+const TITRES = { vtt: 'Sortie VTT', cx: 'Séance de cyclo-cross', route: 'Sortie route', gravel: 'Sortie gravel', ht: 'Séance de home trainer', autre: 'Séance' };
+const titreSeance = (s) => s.titre || TITRES[s.pratique] || 'Séance';
+
+/* fiche et adhésion : définitions communes */
+const NIVEAUX = [['decouverte', 'Découverte'], ['loisir', 'Loisir'], ['regional', 'Compétition départementale ou régionale'], ['national', 'Compétition nationale']];
+const NIV = Object.fromEntries(NIVEAUX);
+const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+const JOURS_LONG = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+const LIENS = ['Mère', 'Père', 'Tuteur ou tutrice', 'Autre'];
+const nomComplet = (r) => (r ? [r.nom, r.nomFamille].filter(Boolean).join(' ') : '');
+// catégorie FFC selon l'âge atteint dans l'année de la saison (à partir de septembre : année suivante)
+function categorie(r, t = Date.now()) {
+  if (!r || !Number.isInteger(r.naissance)) return null;
+  const d = new Date(t), annee = d.getMonth() >= 8 ? d.getFullYear() + 1 : d.getFullYear(), age = annee - r.naissance;
+  const [code, nom] = age <= 4 ? ['Baby vélo', ''] : age <= 6 ? ['U7', 'prélicencié'] : age <= 8 ? ['U9', 'poussin'] : age <= 10 ? ['U11', 'pupille']
+    : age <= 12 ? ['U13', 'benjamin'] : age <= 14 ? ['U15', 'minime'] : age <= 16 ? ['U17', 'cadet'] : age <= 18 ? ['U19', 'junior'] : age <= 22 ? ['U23', 'espoir'] : ['Senior', ''];
+  return { code, nom, age, annee };
+}
+function libCategorie(r) {
+  if (r.categorie) return r.categorie;
+  const c = categorie(r);
+  return c ? (c.nom ? `${c.code} · ${c.nom}` : c.code) : '';
+}
+const telLien = (t) => { const v = String(t || '').replace(/[^\d+]/g, ''); return v.length >= 6 ? 'tel:' + v : ''; };
+// numéro WhatsApp au format international, sans signe ni espace (06 → 336)
+const numeroWhatsApp = (s) => { let n = String(s || '').replace(/[^\d+]/g, ''); if (n.startsWith('+')) n = n.slice(1); else if (n.startsWith('00')) n = n.slice(2); else if (/^0\d{9}$/.test(n)) n = '33' + n.slice(1); return n.replace(/\D/g, ''); };
+const mailLien = (m) => (/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(String(m || '').trim()) ? 'mailto:' + String(m).trim() : '');
+const TAILLES = ['8 ans', '10 ans', '12 ans', '14 ans', 'XS', 'S', 'M', 'L', 'XL', 'XXL'];
+const SEXES = [['F', 'Fille'], ['G', 'Garçon']];
+const SEXE = Object.fromEntries(SEXES);
+// âge révolu à une date, à partir d'une date de naissance AAAA-MM-JJ
+function ageA(naissance, t = Date.now()) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(naissance || '');
+  if (!m) return null;
+  const d = new Date(t);
+  let a = d.getFullYear() - +m[1];
+  if (d.getMonth() + 1 < +m[2] || (d.getMonth() + 1 === +m[2] && d.getDate() < +m[3])) a--;
+  return a;
+}
+const fDateNaissance = (s) => { const t = dateISO(s); return t === null ? '' : new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(t); };
+
+/* ======================= Validation des données reçues (sauvegardes, fichiers échangés) ======================= */
+const nombreOuNul = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+const texteCourt = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+const CHAMPS_SEANCE = ['dureeTotale', 'dureeMouvement', 'distance', 'denivPos', 'denivNeg', 'vitMoy', 'vitMax', 'fcMoy', 'fcMax', 'cadMoy', 'puisMoy', 'puisMax', 'altMin', 'altMax'];
+function nettoyerSeance(s) {
+  if (!s || typeof s.id !== 'string' || !nombreOuNul(s.debut)) return null;
+  const o = { id: s.id.slice(0, 40), riderId: typeof s.riderId === 'string' ? s.riderId.slice(0, 40) : null, debut: s.debut, pratique: PRAT[s.pratique] ? s.pratique : 'autre', objectif: OBJ[s.objectif] ? s.objectif : null };
+  for (const k of CHAMPS_SEANCE) o[k] = nombreOuNul(s[k]);
+  o.rpe = Number.isInteger(s.rpe) && s.rpe >= 1 && s.rpe <= 10 ? s.rpe : null;
+  o.ressenti = Number.isInteger(s.ressenti) && s.ressenti >= 1 && s.ressenti <= 5 ? s.ressenti : null;
+  o.titre = texteCourt(s.titre, 80); o.lieu = texteCourt(s.lieu, 80); o.notes = texteCourt(s.notes, 2000);
+  const src = s.source && typeof s.source === 'object' ? s.source : {};
+  o.source = { type: texteCourt(src.type, 10) || 'manuel', fichier: texteCourt(src.fichier, 120), appareil: texteCourt(src.appareil, 60) };
+  o.aTrace = !!s.aTrace; o.demo = !!s.demo; o.creeLe = nombreOuNul(s.creeLe) || Date.now(); o.majLe = nombreOuNul(s.majLe) || Date.now();
+  if (nombreOuNul(s.envoyeLe)) o.envoyeLe = s.envoyeLe;
+  return o;
+}
+function nettoyerTrace(t) {
+  if (!t || typeof t.id !== 'string' || !Number.isInteger(t.n) || t.n < 2 || t.n > 5000 || !Array.isArray(t.d) || t.d.length !== t.n) return null;
+  const o = { id: t.id.slice(0, 40), n: t.n };
+  for (const k of ['d', 'lat', 'lon', 'ele', 't', 'v', 'fc', 'pw']) if (Array.isArray(t[k]) && t[k].length === t.n) o[k] = t[k].map(nombreOuNul);
+  return o;
+}
+// séances et traces validées ensemble : aTrace suit les traces réellement présentes
+function nettoyerSeances(seances, traces) {
+  const ss = (Array.isArray(seances) ? seances : []).map(nettoyerSeance).filter(Boolean);
+  const sids = new Set(ss.map((s) => s.id));
+  const tt = (Array.isArray(traces) ? traces : []).map(nettoyerTrace).filter((t) => t && sids.has(t.id));
+  const avecTrace = new Set(tt.map((t) => t.id));
+  for (const s of ss) s.aTrace = avecTrace.has(s.id);
+  return { seances: ss, traces: tt };
+}
+function nettoyerAnalyse(a) {
+  if (!a || typeof a.id !== 'string' || !TYPES_IA[a.type]) return null;
+  try {
+    const p = a.periode && typeof a.periode === 'object' ? a.periode : {};
+    const ch = a.chiffres && typeof a.chiffres === 'object' ? Object.fromEntries(['seances', 'temps', 'distance', 'dplus', 'charge', 'ressenti'].map((k) => [k, nombreOuNul(a.chiffres[k]) ?? 0])) : null;
+    return { id: a.id.slice(0, 40), riderId: typeof a.riderId === 'string' ? a.riderId.slice(0, 40) : null, type: a.type, creeLe: nombreOuNul(a.creeLe) || Date.now(), demo: !!a.demo,
+      periode: { lib: texteCourt(p.lib, 80), debut: nombreOuNul(p.debut), fin: nombreOuNul(p.fin) }, chiffres: ch, contenu: nettoyerIA(a.type, a.contenu), fc: nettoyerFC(a.fc) };
+  } catch (e) { return null; }
+}
+// demande d'adhésion envoyée depuis Mon espace rider
+function nettoyerAdhesion(d) {
+  if (!d || typeof d !== 'object') return null;
+  const r = d.rider && typeof d.rider === 'object' ? d.rider : {};
+  const prenom = texteCourt(r.prenom, 40).trim().replace(/\s+/g, ' '), nom = texteCourt(r.nom, 60).trim().replace(/\s+/g, ' ');
+  if (!prenom) return null;
+  return {
+    prenom, nom, dateNaissance: typeof r.dateNaissance === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.dateNaissance) ? r.dateNaissance : '', sexe: SEXE[r.sexe] ? r.sexe : '',
+    disciplines: Array.isArray(r.disciplines) ? r.disciplines.filter((x) => DISC[x]) : [], niveau: NIV[r.niveau] ? r.niveau : null,
+    licence: texteCourt(r.licence, 60).trim(), objectifs: texteCourt(r.objectifs, 800).trim(), courses: texteCourt(r.courses, 600).trim(),
+    jours: Array.isArray(r.jours) ? [...new Set(r.jours.filter((j) => Number.isInteger(j) && j >= 0 && j <= 6))] : [],
+    dureeMax: Number.isInteger(r.dureeMax) && r.dureeMax >= 15 && r.dureeMax <= 600 ? r.dureeMax : null, tenue: TAILLES.includes(r.tenue) ? r.tenue : '',
+    contacts: (Array.isArray(d.contacts) ? d.contacts : []).filter((k) => k && typeof k === 'object').slice(0, 2)
+      .map((k) => ({ nom: texteCourt(k.nom, 80).trim(), lien: LIENS.includes(k.lien) ? k.lien : 'Autre', tel: texteCourt(k.tel, 30).trim(), email: texteCourt(k.email, 120).trim() }))
+      .filter((k) => k.nom || k.tel || k.email),
+    adresse: texteCourt(d.adresse, 300).trim(), droitImage: d.droitImage === true ? true : d.droitImage === false ? false : null,
+    accordIA: d.accordIA === true, accordDonnees: d.accordDonnees === true, message: texteCourt(d.message, 1000).trim(),
+    plans: d.plans === true ? true : d.plans === false ? false : null, envoyeeLe: Date.parse(d.exporteLe) || Date.now()
+  };
+}
+// rubrique Adhésion d'une fiche de l'appli de la team
+function nettoyerFicheAdhesion(a) {
+  if (!a || typeof a !== 'object') return null;
+  return {
+    dateNaissance: typeof a.dateNaissance === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(a.dateNaissance) ? a.dateNaissance : '', sexe: SEXE[a.sexe] ? a.sexe : '',
+    licence: texteCourt(a.licence, 60), adresse: texteCourt(a.adresse, 300), tenue: TAILLES.includes(a.tenue) ? a.tenue : '',
+    droitImage: a.droitImage === true ? true : a.droitImage === false ? false : null, demandeLe: nombreOuNul(a.demandeLe),
+    accordIA: a.accordIA === true, accordDonnees: a.accordDonnees === true, message: texteCourt(a.message, 1000)
+  };
+}
+
+/* ======================= Demande d'adhésion : message lisible et relecture ======================= */
+// La demande part de « Mon espace rider » comme un e-mail ou un message WhatsApp ordinaire.
+// L'appli de la team relit ce même texte, une fois collé, pour créer la fiche.
+const ADH_LIB = {
+  prenom: 'Prénom', nom: 'Nom', naissance: 'Date de naissance', age: 'Âge', sexe: 'Catégories de course',
+  disciplines: 'Disciplines', niveau: 'Niveau', licence: 'Licence', objectifs: 'Objectifs', courses: 'Courses visées',
+  jours: 'Jours possibles', dureeMax: 'Durée maximale d\'une séance',
+  contact1: 'Responsable légal', contact2: 'Second contact', lien: 'Lien', tel: 'Téléphone', email: 'E-mail',
+  adresse: 'Adresse', tenue: 'Taille de tenue', photos: 'Photos sur les pages de la team',
+  plans: 'Plans d\'entraînement', accordIA: 'Plans rédigés par une IA, sans relecture', accordDonnees: 'Conservation des données par la team',
+  message: 'Message', date: 'Date de la demande'
+};
+const cleAdh = (s) => normaliser(s).replace(/[’'`´‐-―\-_.]/g, ' ').replace(/\s+/g, ' ').trim();
+const ADH_CLES = new Map([
+  ...Object.entries(ADH_LIB).map(([k, v]) => [cleAdh(v), k]),
+  ['email', 'email'], ['mail', 'email'], ['courriel', 'email'], ['tel', 'tel'], ['portable', 'tel'], ['telephone portable', 'tel'],
+  ['date de naissance du rider', 'naissance'], ['responsable', 'contact1'], ['parent', 'contact1'], ['photos', 'photos'],
+  ['plans par ia, sans relecture', 'accordIA'], ['plans par ia sans relecture', 'accordIA'], ['donnees gardees par la team', 'accordDonnees']
+]);
+const jjmmaaaa = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : '');
+
+function messageAdhesion(ad) {
+  const L = ['Demande d\'adhésion à la Team X-Riders', ''];
+  const l = (k, v) => { const t = String(v === null || v === undefined ? '' : v).replace(/\s*\n\s*/g, ' / ').trim(); if (t) L.push(`${ADH_LIB[k]} : ${t}`); };
+  const age = ageA(ad.dateNaissance, ad.envoyeeLe), c = ad.dateNaissance ? categorie({ naissance: +ad.dateNaissance.slice(0, 4) }, ad.envoyeeLe) : null;
+  l('prenom', ad.prenom); l('nom', ad.nom); l('naissance', jjmmaaaa(ad.dateNaissance));
+  if (age !== null) l('age', `${age} ans${c ? `, ${c.code}${c.nom ? ' ' + c.nom : ''} en ${c.annee - 1}-${c.annee}` : ''}`);
+  l('sexe', SEXE[ad.sexe]); l('disciplines', ad.disciplines.map((x) => DISC[x]).join(', ')); l('niveau', NIV[ad.niveau]);
+  l('licence', ad.licence); l('objectifs', ad.objectifs); l('courses', ad.courses);
+  l('jours', ad.jours.slice().sort().map((j) => JOURS_LONG[j]).join(', ')); l('dureeMax', ad.dureeMax ? `${ad.dureeMax} min` : '');
+  ad.contacts.forEach((k, i) => { L.push(''); l(i ? 'contact2' : 'contact1', k.nom || '?'); l('lien', k.lien); l('tel', k.tel); l('email', k.email); });
+  L.push('');
+  l('adresse', ad.adresse.replace(/\s*\n\s*/g, ', ')); l('tenue', ad.tenue);
+  l('photos', ad.droitImage ? 'autorisées' : 'non autorisées');
+  if (ad.plans !== null && ad.plans !== undefined) l('plans', ad.plans ? 'oui, avec l\'appli Mon espace rider' : 'non, adhésion seule');
+  if (ad.plans !== false) l('accordIA', ad.accordIA ? 'compris' : 'non'); l('accordDonnees', ad.accordDonnees ? 'acceptée' : 'non');
+  if (ad.message) { L.push(''); l('message', ad.message); }
+  L.push(''); l('date', jjmmaaaa(isoLocal(ad.envoyeeLe)));
+  return L.join('\n');
+}
+
+// Demande à remplir directement dans WhatsApp ou dans un e-mail, sans page web : mêmes libellés que le message
+// de « Mon espace rider », relue de la même façon par l'appli de la team.
+function modeleAdhesion() {
+  return ['Demande d\'adhésion à la Team X-Riders', '', `${ADH_LIB.prenom} : `, `${ADH_LIB.nom} : `, `${ADH_LIB.naissance} : `, `${ADH_LIB.disciplines} (VTT, cyclo-cross, route) : `, '',
+    `${ADH_LIB.contact1} : `, `${ADH_LIB.tel} : `, `${ADH_LIB.email} : `, '',
+    `${ADH_LIB.plans} (oui ou non) : `, 'Photos (oui ou non) : ', 'Plans par IA, sans relecture : compris', 'Données gardées par la team : acceptées'].join('\n');
+}
+const MOIS_ADH = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
+// Relit le message collé (e-mail, WhatsApp, transfert « > ») et rend les données d'une demande.
+function lireMessageAdhesion(texte) {
+  const v = {}, contacts = [];
+  let suite = null, contact = null;
+  for (let ligne of String(texte || '').replace(/\r\n?/g, '\n').split('\n')) {
+    ligne = ligne.replace(/^[\s>]+/, '').replace(/[*_]/g, '').replace(/ /g, ' ').trim();
+    if (!ligne) { suite = null; continue; }
+    const m = ligne.match(/^([^:]{2,60}?)\s*:\s*(.*)$/), cle = m ? ADH_CLES.get(cleAdh(m[1].replace(/\([^)]*\)/g, ' '))) : null;
+    if (!cle) { if (suite) suite.o[suite.c] += ' ' + ligne; continue; }
+    const val = m[2].trim();
+    if (cle === 'contact1' || cle === 'contact2') {
+      contact = { nom: val === '?' ? '' : val, lien: '', tel: '', email: '' }; contacts.push(contact); suite = { o: contact, c: 'nom' };
+    } else if (cle === 'lien' || cle === 'tel' || cle === 'email') {
+      if (!contact) { contact = { nom: '', lien: '', tel: '', email: '' }; contacts.push(contact); }
+      contact[cle] = val; suite = { o: contact, c: cle };
+    } else { v[cle] = val; suite = { o: v, c: cle }; }
+  }
+  // 04/05/2012, 4.5.12, 2012-05-04 ou « 4 mai 2012 »
+  const date = (s) => {
+    const t = String(s || ''), iso = (an, mo, j) => (mo >= 1 && mo <= 12 && j >= 1 && j <= 31 ? `${an}-${String(mo).padStart(2, '0')}-${String(j).padStart(2, '0')}` : '');
+    const annee = (y) => (y.length === 4 ? +y : +y + (2000 + +y <= new Date().getFullYear() ? 2000 : 1900));
+    const a = t.match(/(\d{1,2})\s*[/.-]\s*(\d{1,2})\s*[/.-]\s*(\d{4}|\d{2})(?!\d)/);
+    if (a) return iso(annee(a[3]), +a[2], +a[1]);
+    const b = t.match(/\d{4}-\d{2}-\d{2}/);
+    if (b) return b[0];
+    const c = cleAdh(t).match(/(\d{1,2})(?:er)?\s+([a-z]{3,})\.?\s+(\d{4})/);
+    if (!c) return '';
+    const exact = MOIS_ADH.indexOf(c[2]), proches = MOIS_ADH.filter((x) => x.startsWith(c[2]));
+    const mo = exact >= 0 ? exact + 1 : proches.length === 1 ? MOIS_ADH.indexOf(proches[0]) + 1 : 0;
+    return iso(+c[3], mo, +c[1]);
+  };
+  const parmi = (s, liste) => { const n = cleAdh(s); const t = liste.find(([, lib]) => cleAdh(lib) === n); return t ? t[0] : ''; };
+  const morceaux = (s) => String(s || '').split(/\s*[,;/+]\s*|\s+et\s+/).map((x) => x.trim()).filter(Boolean);
+  const duree = (s) => { const h = String(s || '').match(/(\d+)\s*h\s*(\d+)?/i); if (h) return +h[1] * 60 + (+h[2] || 0); const m = String(s || '').match(/\d+/); return m ? +m[0] : null; };
+  // « oui ou non » laissé tel quel, ou rien : pas de réponse
+  const indecis = (s) => { const n = cleAdh(s || ''); return !n || (/\boui\b/.test(n) && /\bnon\b/.test(n)); };
+  const oui = (s) => !indecis(s) && !/^(non|refus|pas)/.test(cleAdh(s));
+  const photos = cleAdh(v.photos || '');
+  const lien = (s) => { const n = cleAdh(s); const t = LIENS.find((x) => cleAdh(x) === n || (n && cleAdh(x).startsWith(n))); return t || (s ? 'Autre' : ''); };
+  const jour = date(v.date);
+  return {
+    format: 'team-x-riders-adhesion', version: 1, exporteLe: jour ? new Date(jour + 'T12:00:00').toISOString() : new Date().toISOString(),
+    rider: {
+      prenom: v.prenom || '', nom: v.nom || '', dateNaissance: date(v.naissance), sexe: parmi(v.sexe, SEXES),
+      disciplines: morceaux(v.disciplines).map((x) => parmi(x, DISCIPLINES)).filter(Boolean), niveau: parmi(v.niveau, NIVEAUX) || null,
+      licence: v.licence || '', objectifs: v.objectifs || '', courses: v.courses || '',
+      jours: morceaux(v.jours).map((x) => JOURS_LONG.indexOf(cleAdh(x))).filter((i) => i >= 0), dureeMax: duree(v.dureeMax), tenue: v.tenue || ''
+    },
+    contacts: contacts.map((k) => ({ nom: k.nom, lien: lien(k.lien), tel: k.tel, email: k.email })),
+    adresse: v.adresse || '',
+    droitImage: indecis(v.photos) ? null : /^(oui|autoris|accept)/.test(photos) ? true : /^(non|refus|pas)/.test(photos) ? false : null,
+    accordIA: oui(v.accordIA), accordDonnees: oui(v.accordDonnees), message: v.message || '', plans: indecis(v.plans) ? null : oui(v.plans)
+  };
+}
+
+/* ======================= Demande d'adhésion en ligne ======================= */
+// Page publique, sans compte ni installation : le formulaire écrit la demande, la famille l'envoie depuis sa
+// messagerie. Le message a le même format que celui de « Mon espace rider » : l'appli de la team le relit.
+const TEAM = Object.assign({ email: '', whatsapp: '', cle: '' }, {"email":"ad.teamxriders@gmail.com","whatsapp":"06 40 37 57 98","cle":"","envoi":""});
+const AUTONOME = false; // page collée seule (Google Sites) : pas de team.json à côté
+// envoi automatique vers la boîte de la team, par le script Google de la team (application Web), si son adresse est réglée
+const adresseScript = (s) => { const v = String(s || '').trim(); return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v) ? v : ''; };
+let ADRESSE_ENVOI = adresseScript(window.ADRESSE_ENVOI_TXR) || adresseScript("");
+function majModeEnvoi() {
+  if (!ADRESSE_ENVOI) return;
+  if (!$('#a-bouton').disabled) $('#a-bouton').textContent = 'Envoyer ma demande';
+  $('#a-intro').textContent = 'Quelques informations suffisent : la demande arrive directement dans la boîte de la team, qui vous répond.';
+}
+const BROUILLON = 'txr-adhesion';
+function toast(msg) {
+  const t = document.createElement('div'), p = document.createElement('p');
+  t.className = 'toast'; p.textContent = msg; t.appendChild(p);
+  $('#toasts').appendChild(t);
+  setTimeout(() => t.remove(), 7000);
+}
+async function chargerTeam() {
+  if (AUTONOME || !/^https?:$/.test(location.protocol)) return;
+  try {
+    const r = await fetch('team.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const c = await r.json();
+    for (const k of ['email', 'whatsapp']) if (c && typeof c[k] === 'string') TEAM[k] = c[k].trim().slice(0, 120);
+    if (c && adresseScript(c.envoi)) { ADRESSE_ENVOI = adresseScript(c.envoi); majModeEnvoi(); }
+  } catch (e) { /* contacts intégrés */ }
+}
+let etapeCourante = 'a-form';
+const etape = (k) => { etapeCourante = k; for (const id of ['a-form', 'a-envoi', 'a-merci']) $('#' + id).hidden = id !== k; $('#a-tete').hidden = k === 'a-merci'; window.scrollTo(0, 0); };
+const choixPlans = () => { const i = $('input[name="a-plans"]:checked'); return i ? i.value : ''; };
+const CHAMPS = ['a-prenom', 'a-nom', 'a-naissance', 'a-k-nom', 'a-k-lien', 'a-k-tel', 'a-k-email', 'a-licence', 'a-tenue', 'a-adresse', 'a-message'];
+function valeurs() {
+  const v = Object.fromEntries(CHAMPS.map((k) => [k, $('#' + k).value]));
+  v.disciplines = $$('#a-disciplines input:checked').map((i) => i.value);
+  v.plans = choixPlans(); v.ia = $('#a-ia').checked; v.photos = $('#a-photos').checked; v.donnees = $('#a-donnees').checked;
+  return v;
+}
+function remettre(v) {
+  for (const k of CHAMPS) if (typeof v[k] === 'string') $('#' + k).value = v[k];
+  $$('#a-disciplines input').forEach((i) => { i.checked = (v.disciplines || []).includes(i.value); });
+  $$('input[name="a-plans"]').forEach((i) => { i.checked = i.value === v.plans; });
+  $('#a-ia').checked = !!v.ia; $('#a-photos').checked = !!v.photos; $('#a-donnees').checked = !!v.donnees;
+}
+function garder(e) { try { localStorage.setItem(BROUILLON, JSON.stringify(Object.assign({ valeurs: valeurs() }, e || {}))); } catch (x) { /* navigation privée */ } }
+function relire() { try { return JSON.parse(localStorage.getItem(BROUILLON) || 'null'); } catch (x) { return null; } }
+// âge et catégorie, puis responsable légal ou simple contact selon l'âge
+function majAge() {
+  const d = $('#a-naissance').value, age = ageA(d), c = d ? categorie({ naissance: +d.slice(0, 4) }) : null, mineur = age === null || age < 18;
+  $('#a-age').textContent = age !== null && age >= 0 ? `${age} ans${c ? ` · ${c.code}${c.nom ? ' ' + c.nom : ''} en ${c.annee - 1}-${c.annee}` : ''}` : '';
+  $('#a-contact-titre').textContent = mineur ? 'Responsable légal' : 'Contact';
+  $('#a-contact-aide').textContent = mineur ? 'La personne que la team contacte pour le rider.' : 'Le rider lui-même, ou la personne que la team peut contacter.';
+}
+function majPlans() { $('#a-ia-bloc').hidden = choixPlans() !== 'oui'; }
+async function preparer(e, envoyer = true) {
+  if (e) e.preventDefault();
+  const v = valeurs(), err = (m) => { const p = $('#a-erreur'); p.textContent = m; p.hidden = false; p.scrollIntoView({ block: 'center' }); };
+  $('#a-erreur').hidden = true;
+  const prenom = v['a-prenom'].trim().replace(/\s+/g, ' '), nom = v['a-nom'].trim().replace(/\s+/g, ' '), age = ageA(v['a-naissance']);
+  if (!prenom || !nom) return err('Indiquez le prénom et le nom du rider.');
+  if (age === null || age < 3 || age > 99) return err('Vérifiez la date de naissance du rider.');
+  if (!v['a-k-nom'].trim()) return err(age < 18 ? 'Indiquez le nom du responsable légal.' : 'Indiquez le nom du contact.');
+  if (!v['a-k-tel'].trim() && !v['a-k-email'].trim()) return err('Indiquez un téléphone ou un e-mail, pour que la team puisse vous répondre.');
+  if (v['a-k-email'].trim() && !mailLien(v['a-k-email'])) return err('Vérifiez l\'adresse e-mail.');
+  if (!v.plans) return err('Choisissez « Adhésion seule » ou « Avec les plans d\'entraînement ».');
+  if (v.plans === 'oui' && !v.ia) return err('Pour les plans d\'entraînement, cochez la case sur les plans rédigés par une IA.');
+  if (!v.donnees) return err('Cochez la case sur la conservation des informations par la team : elle est nécessaire pour l\'adhésion.');
+  const ad = nettoyerAdhesion({
+    format: 'team-x-riders-adhesion', version: 1, exporteLe: new Date().toISOString(),
+    rider: { prenom, nom, dateNaissance: v['a-naissance'], disciplines: v.disciplines, licence: v['a-licence'].trim(), tenue: v['a-tenue'], jours: [] },
+    contacts: [{ nom: v['a-k-nom'].trim(), lien: v['a-k-lien'] || 'Autre', tel: v['a-k-tel'].trim(), email: v['a-k-email'].trim() }],
+    adresse: v['a-adresse'].trim(), droitImage: v.photos, accordIA: v.plans === 'oui', accordDonnees: true, message: v['a-message'].trim(), plans: v.plans === 'oui'
+  });
+  const corps = messageAdhesion(ad), sujet = `Demande d'adhésion – ${ad.prenom} ${ad.nom}`;
+  $('#a-auto-echec').hidden = true;
+  if (ADRESSE_ENVOI && envoyer) {
+    const b = $('#a-bouton');
+    b.disabled = true; b.textContent = 'Envoi en cours…';
+    const ctl = new AbortController(), delai = setTimeout(() => ctl.abort(), 20000);
+    try {
+      await fetch(ADRESSE_ENVOI, { method: 'POST', mode: 'no-cors', signal: ctl.signal, body: JSON.stringify({ type: 'adhesion', sujet, corps, email: (ad.contacts[0] && ad.contacts[0].email) || '', piege: $('#a-site').value, demande: ad }) });
+      clearTimeout(delai);
+      b.disabled = false; b.textContent = 'Envoyer ma demande';
+      envoye(true);
+      return;
+    } catch (x) {
+      clearTimeout(delai);
+      $('#a-auto-echec').hidden = false;
+    }
+    b.disabled = false; b.textContent = 'Envoyer ma demande';
+  }
+  $('#a-texte').value = corps;
+  $('#a-mail').href = `mailto:${TEAM.email ? encodeURIComponent(TEAM.email).replace(/%40/gi, '@') : ''}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps.replace(/\n/g, '\r\n'))}`;
+  $('#a-wa').href = `https://wa.me/${numeroWhatsApp(TEAM.whatsapp)}?text=${encodeURIComponent(corps)}`;
+  $('#a-partager').hidden = !!window.claude || !navigator.share || !matchMedia('(pointer: coarse)').matches;
+  const aucun = !TEAM.email && !TEAM.whatsapp;
+  $('#a-mail').hidden = !aucun && !TEAM.email;
+  $('#a-wa').hidden = !aucun && !TEAM.whatsapp;
+  const dest = [TEAM.email ? `par e-mail à ${TEAM.email}` : '', TEAM.whatsapp ? `par WhatsApp au ${TEAM.whatsapp}` : ''].filter(Boolean);
+  $('#a-dest').textContent = dest.length ? `Si votre messagerie ne s'ouvre pas, copiez le message et envoyez-le ${dest.join(' ou ')}.` : 'Dans votre messagerie, choisissez la team comme destinataire.';
+  garder({ etape: 'a-envoi', sujet });
+  etape('a-envoi');
+}
+async function copier() {
+  const t = $('#a-texte');
+  try { await navigator.clipboard.writeText(t.value); toast('Message copié : collez-le dans un e-mail ou un message WhatsApp pour la team.'); }
+  catch (e) { t.focus(); t.select(); toast('Le message est sélectionné : copiez-le, puis collez-le dans un message pour la team.'); }
+}
+async function partager() {
+  try { await navigator.share({ title: (relire() || {}).sujet || 'Demande d\'adhésion', text: $('#a-texte').value }); }
+  catch (e) { if (!e || e.name !== 'AbortError') copier(); }
+}
+function envoye(auto) {
+  const v = valeurs(), suite = v.plans === 'oui' ? ', avec le lien de l\'appli « Mon espace rider » et le premier plan' : '';
+  $('#a-merci-texte').textContent = auto === true
+    ? `La demande pour ${v['a-prenom'].trim() || 'le rider'} est envoyée à la team. Elle vous répond${suite}.`
+    : `Dès que la team reçoit la demande pour ${v['a-prenom'].trim() || 'le rider'}, elle vous répond${suite}.`;
+  try { localStorage.removeItem(BROUILLON); } catch (e) { /* rien à effacer */ }
+  etape('a-merci');
+}
+function demarrer(d) {
+  $('#a-disciplines').innerHTML = DISCIPLINES.map(([k, l]) => `<label><input type="checkbox" value="${k}"><span>${esc(l)}</span></label>`).join('');
+  $('#a-k-lien').innerHTML = '<option value="">—</option>' + LIENS.map((l) => `<option>${esc(l)}</option>`).join('');
+  $('#a-tenue').innerHTML = '<option value="">Je ne sais pas encore</option>' + TAILLES.map((t) => `<option>${esc(t)}</option>`).join('');
+  // dans Claude, une nouvelle version de la page la recharge : ce qui était saisi revient
+  const b = d && d.valeurs ? d : relire();
+  if (b && b.valeurs) remettre(b.valeurs);
+  const h = window.claude && window.claude.hot;
+  if (h && h.snapshot) h.snapshot(() => (etapeCourante === 'a-merci' ? {} : { valeurs: valeurs(), etape: etapeCourante }));
+  majAge(); majPlans();
+  $('#a-naissance').addEventListener('input', majAge);
+  $$('input[name="a-plans"]').forEach((i) => i.addEventListener('change', () => { majPlans(); garder(); }));
+  $('#a-form').addEventListener('input', () => garder());
+  $('#a-form').addEventListener('submit', (e) => preparer(e, true));
+  majModeEnvoi();
+  $('#a-copier').addEventListener('click', copier);
+  $('#a-partager').addEventListener('click', partager);
+  $('#a-modifier').addEventListener('click', () => { garder({ etape: 'a-form' }); etape('a-form'); });
+  $('#a-fait').addEventListener('click', () => envoye(false));
+  $('#a-nouvelle').addEventListener('click', () => { $('#a-form').reset(); majAge(); majPlans(); etape('a-form'); });
+  // page rechargée à l'étape d'envoi : on la remontre, sans rien envoyer tout seul
+  chargerTeam().then(() => { if (b && b.etape === 'a-envoi') preparer(null, false); });
+}
+{
+  const h = window.claude && window.claude.hot;
+  if (h && h.ready) h.ready((d) => demarrer(d || {})); else demarrer((h && h.data) || {});
+}
+
+}
+</script>
+</body>
+</html>

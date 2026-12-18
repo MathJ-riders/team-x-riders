@@ -168,6 +168,19 @@ details.donnees{margin-top:10px}details.donnees summary{cursor:pointer;color:var
 .carte-rider .contacts{font-size:15px;display:grid;gap:6px;border-top:1px solid var(--trait);padding-top:12px}
 .carte-rider .contacts a{color:var(--lavande);text-underline-offset:3px}
 .carte-rider .actions{margin:0}
+.carte-rider .etiquettes{display:flex;flex-wrap:wrap;gap:6px}
+.carte-rider header i.vide{background:transparent;border:2px dashed rgba(200,182,242,.55)}
+.badge.plans{background:rgba(79,224,180,.16);color:#8FF0D2}.badge.seule{background:transparent;color:var(--lavande);border:1px solid rgba(200,182,242,.45)}
+.badge.nouveau{background:rgba(232,80,158,.18);color:#FBC3DF}
+.lien-adh{display:grid;gap:10px;margin-bottom:16px}.lien-adh h2{font-size:18px}.lien-adh p{margin:0;max-width:90ch}
+.lien-ligne{display:grid;gap:6px}.lien-ligne label{font-size:14px;color:var(--ink2)}
+.lien-ligne .rang input{flex:1 1 320px;min-width:0}.lien-ligne .aide{margin:0}
+.lien-ligne textarea{min-height:0;resize:vertical}.partage-adh>*{flex:1 1 190px}
+.outils-adh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:16px}
+.outils-adh input[type=search]{flex:0 1 340px;min-width:min(100%,240px)}
+.accord-plans{align-items:flex-start;padding:10px 14px;border-radius:14px;background:var(--creux);border:1px solid var(--trait)}
+.accord-plans input{margin-top:4px;flex:none}.accord-plans small{display:block;color:var(--ink3);font-size:13.5px;margin-top:2px}
+.accueil-adh{margin-top:10px;color:var(--lavande)}
 .sv{display:grid;gap:12px;align-content:start}
 .chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:4px 0}
 .chiffres div{background:var(--creux);border-radius:14px;padding:12px 14px}
@@ -266,6 +279,25 @@ details.aide-export div{display:grid;gap:8px;font-size:14px;color:var(--ink2);pa
 .r-res-semaine{font-weight:600}.r-resume.ok .r-res-semaine{color:var(--menthe)}
 .r-res-chiffres{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--ink2);font-size:14.5px}.r-res-chiffres b{color:var(--ink)}
 .r-res-voir{color:var(--lavande);font-size:14.5px;font-weight:500}
+.reception{display:grid;gap:12px;margin-bottom:18px}.reception p{margin:0}
+#rec-auto{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:var(--creux);border:1px solid var(--trait)}
+.rec-liste{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rec-liste li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:8px 12px;border-radius:12px;border:1px solid var(--trait);font-size:14.5px}
+.rec-liste li.ok{border-color:rgba(79,224,180,.35)}.rec-liste li.alerte{border-color:rgba(232,80,158,.45)}
+.rec-liste li span{color:var(--ink2);flex:1 1 220px}.rec-liste li small{color:var(--ink3);font-size:13px}
+.rec-associer{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}.rec-associer select{min-height:36px;padding:4px 10px;max-width:320px}
+.rec-cle{font-size:13.5px}
+.videos a.fait{border-color:rgba(79,224,180,.55);background:rgba(79,224,180,.12);color:var(--menthe)}
+.ex-etoiles{color:#FFD166;font-weight:600;white-space:nowrap}
+.ex-bloc{display:grid;gap:6px;margin-top:2px}
+.ex-liste,.ex-recap{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ex{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 6px 6px 12px;border-radius:14px;border:1px solid rgba(200,182,242,.3);background:rgba(200,182,242,.06)}
+.ex.fait{border-color:rgba(79,224,180,.55);background:rgba(79,224,180,.08)}
+.ex-titre{display:inline-flex;align-items:center;gap:8px;flex:1 1 180px;color:var(--lavande);text-decoration:none;font-weight:500;min-height:36px}
+.ex-btn{min-height:40px;padding:6px 14px;border-radius:999px;font-size:14.5px;white-space:nowrap}
+.ex-btn[aria-pressed="true"]{background:var(--menthe);border-color:var(--menthe);color:#0B1236;font-weight:600}
+.ex-recap li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 12px;border-radius:12px;border:1px solid var(--trait)}
+.ex-recap a{display:inline-flex;align-items:center;gap:8px;flex:1 1 200px;color:var(--lavande);text-decoration:none}.ex-recap small{color:var(--ink3)}.explication ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
 .zones-fc{border-collapse:collapse;width:100%;max-width:560px;font-size:14px}.zones-fc caption{text-align:left;font-weight:600;padding-bottom:6px}.zones-fc th,.zones-fc td{text-align:left;padding:6px 8px;border-top:1px solid var(--trait)}
 @media(max-width:480px){.zones-fc td:nth-child(3){display:none}}@media(max-width:560px){#dm-corps .nw{white-space:normal;overflow-wrap:anywhere}}
 .pied .espace{flex:1}.e-coller textarea{min-height:96px;font-size:14px}#dc-texte{min-height:240px;font-size:14px;line-height:1.5}
@@ -324,6 +356,11 @@ details.pan>summary h2{font-size:18px}
 .duree{display:flex;align-items:center;gap:8px}.duree input{width:5.5em}.duree span{color:var(--ink2)}
 .champs.trois{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .envoi-choix{display:flex;flex-wrap:wrap;gap:10px}.envoi-choix>*{flex:1 1 200px}.inactif{opacity:.45;pointer-events:none}
+.v-groupe{display:grid;gap:10px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(79,224,180,.12),rgba(200,182,242,.10));border:1px solid rgba(79,224,180,.4)}
+.v-groupe h2{margin:0;font-size:18px}.v-groupe .aide{margin:0}.v-groupe .rang>*{flex:1 1 220px}
+.v-auto{display:grid;gap:10px;margin-bottom:16px;border:1px solid rgba(79,224,180,.35)}.v-auto h2{font-size:18px;margin:0}.v-auto .aide{margin:0}
+.v-relier{display:grid;gap:6px}.accueil-lien{margin-top:18px;padding:14px;border-radius:14px;background:var(--creux);border:1px solid var(--trait)}.v-relier label{font-size:14px;color:var(--ink2)}.v-relier .rang input{flex:1 1 240px;min-width:0}
+.v-ou{margin:4px 0 0;color:var(--ink2);font-weight:600}
 .v-confirmer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--creux)}.v-confirmer p{margin:0;flex:1 1 160px;font-weight:600}
 .v-plus summary{cursor:pointer;color:var(--ink2);padding-block:4px}#v-texte{margin-top:10px;width:100%;min-height:180px;font-size:14px;line-height:1.5}
 #adh-texte{min-height:210px;font-size:14px;line-height:1.5}
@@ -364,12 +401,16 @@ details.pan>summary h2{font-size:18px}
       <button type="button" class="prim" data-action="fichier-team">Ouvrir le fichier de la team</button>
       <button type="button" data-action="sans-fichier">Commencer sans fichier</button>
     </div>
+    <form class="v-relier accueil-lien" id="a-relier" hidden novalidate>
+      <label for="a-relier-lien">Tu as reçu un lien de la team par e-mail ? Colle-le ici</label>
+      <div class="rang"><input type="url" id="a-relier-lien" placeholder="https://…/?code=…" autocomplete="off" spellcheck="false" inputmode="url"><button type="submit" class="prim">Relier mon espace</button></div>
+    </form>
     <div class="adherer-accueil">
       <p><b>Pas encore dans la team ?</b> Fais ta demande d'adhésion avec un parent : la team crée ta fiche et t'envoie ton premier plan.</p>
       <div class="rang"><button type="button" class="adherer" data-action="adherer">Adhérer à la team</button></div>
     </div>
     <p class="aide">La team t'envoie un fichier par WhatsApp ou par e-mail : enregistre-le sur ton téléphone ou ton ordinateur, puis ouvre-le ici.</p>
-    <p class="aide">Tes données restent sur cet appareil. Rien ne part tant que tu ne l'envoies pas toi-même.</p>
+    <p class="aide" id="a-donnees">Tes données restent sur cet appareil. Rien ne part tant que tu ne l'envoies pas toi-même.</p>
   </section>
 </main>
 
@@ -440,12 +481,28 @@ details.pan>summary h2{font-size:18px}
     <h1 id="v-titre"></h1>
     <p class="muet" id="v-sous"></p>
   </section>
+  <section class="pan envoi v-auto" id="v-auto" hidden aria-live="polite">
+    <h2 id="v-auto-titre"></h2>
+    <p class="aide" id="v-auto-texte"></p>
+    <div class="rang" id="v-auto-actions"><button type="button" class="prim" id="v-auto-btn" data-action="synchro">Envoyer maintenant</button></div>
+    <form class="v-relier" id="v-relier" hidden novalidate>
+      <label for="v-relier-lien">Le lien reçu par e-mail</label>
+      <div class="rang"><input type="url" id="v-relier-lien" placeholder="https://…/?code=…" autocomplete="off" spellcheck="false" inputmode="url"><button type="submit" class="prim">Relier mon espace</button></div>
+    </form>
+  </section>
   <section class="pan envoi" id="v-vide" hidden>
     <div class="rang"><button type="button" class="prim" data-action="import">Importer mes sorties</button><button type="button" data-action="ajout">Ajouter une séance</button></div>
   </section>
   <section class="pan envoi" id="v-panneau">
     <label class="bascule"><input type="checkbox" id="v-tout"> Renvoyer toutes mes séances <span class="muet" id="v-tout-n"></span></label>
     <p class="note-alerte" id="v-anoter" hidden></p>
+    <div class="v-groupe" id="v-groupe" hidden>
+      <h2>Dans le groupe WhatsApp de la team</h2>
+      <p class="aide">Un fichier chiffré : tout le groupe le voit passer, seule l'appli de la team peut l'ouvrir. La carte de tes sorties part avec.</p>
+      <div class="rang"><button type="button" class="prim" id="v-groupe-btn" data-action="groupe">Partager dans le groupe WhatsApp</button></div>
+      <p class="aide" id="v-groupe-aide"></p>
+    </div>
+    <p class="v-ou" id="v-ou" hidden>Ou par message, directement à la team :</p>
     <div class="envoi-choix">
       <a class="btn" id="v-mail" href="mailto:">Envoyer par e-mail</a>
       <a class="btn" id="v-wa" href="https://wa.me/" target="_blank" rel="noopener">Envoyer par WhatsApp</a>
@@ -1285,6 +1342,8 @@ function libCategorie(r) {
   return c ? (c.nom ? `${c.code} · ${c.nom}` : c.code) : '';
 }
 const telLien = (t) => { const v = String(t || '').replace(/[^\d+]/g, ''); return v.length >= 6 ? 'tel:' + v : ''; };
+// numéro WhatsApp au format international, sans signe ni espace (06 → 336)
+const numeroWhatsApp = (s) => { let n = String(s || '').replace(/[^\d+]/g, ''); if (n.startsWith('+')) n = n.slice(1); else if (n.startsWith('00')) n = n.slice(2); else if (/^0\d{9}$/.test(n)) n = '33' + n.slice(1); return n.replace(/\D/g, ''); };
 const mailLien = (m) => (/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(String(m || '').trim()) ? 'mailto:' + String(m).trim() : '');
 const TAILLES = ['8 ans', '10 ans', '12 ans', '14 ans', 'XS', 'S', 'M', 'L', 'XL', 'XXL'];
 const SEXES = [['F', 'Fille'], ['G', 'Garçon']];
@@ -1632,7 +1691,7 @@ function nettoyerAdhesion(d) {
       .filter((k) => k.nom || k.tel || k.email),
     adresse: texteCourt(d.adresse, 300).trim(), droitImage: d.droitImage === true ? true : d.droitImage === false ? false : null,
     accordIA: d.accordIA === true, accordDonnees: d.accordDonnees === true, message: texteCourt(d.message, 1000).trim(),
-    envoyeeLe: Date.parse(d.exporteLe) || Date.now()
+    plans: d.plans === true ? true : d.plans === false ? false : null, envoyeeLe: Date.parse(d.exporteLe) || Date.now()
   };
 }
 // rubrique Adhésion d'une fiche de l'appli de la team
@@ -1655,14 +1714,15 @@ const ADH_LIB = {
   jours: 'Jours possibles', dureeMax: 'Durée maximale d\'une séance',
   contact1: 'Responsable légal', contact2: 'Second contact', lien: 'Lien', tel: 'Téléphone', email: 'E-mail',
   adresse: 'Adresse', tenue: 'Taille de tenue', photos: 'Photos sur les pages de la team',
-  accordIA: 'Plans rédigés par une IA, sans relecture', accordDonnees: 'Conservation des données par la team',
+  plans: 'Plans d\'entraînement', accordIA: 'Plans rédigés par une IA, sans relecture', accordDonnees: 'Conservation des données par la team',
   message: 'Message', date: 'Date de la demande'
 };
 const cleAdh = (s) => normaliser(s).replace(/[’'`´‐-―\-_.]/g, ' ').replace(/\s+/g, ' ').trim();
 const ADH_CLES = new Map([
   ...Object.entries(ADH_LIB).map(([k, v]) => [cleAdh(v), k]),
   ['email', 'email'], ['mail', 'email'], ['courriel', 'email'], ['tel', 'tel'], ['portable', 'tel'], ['telephone portable', 'tel'],
-  ['date de naissance du rider', 'naissance'], ['responsable', 'contact1'], ['parent', 'contact1'], ['photos', 'photos']
+  ['date de naissance du rider', 'naissance'], ['responsable', 'contact1'], ['parent', 'contact1'], ['photos', 'photos'],
+  ['plans par ia, sans relecture', 'accordIA'], ['plans par ia sans relecture', 'accordIA'], ['donnees gardees par la team', 'accordDonnees']
 ]);
 const jjmmaaaa = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : '');
 
@@ -1679,12 +1739,21 @@ function messageAdhesion(ad) {
   L.push('');
   l('adresse', ad.adresse.replace(/\s*\n\s*/g, ', ')); l('tenue', ad.tenue);
   l('photos', ad.droitImage ? 'autorisées' : 'non autorisées');
-  l('accordIA', ad.accordIA ? 'compris' : 'non'); l('accordDonnees', ad.accordDonnees ? 'acceptée' : 'non');
+  if (ad.plans !== null && ad.plans !== undefined) l('plans', ad.plans ? 'oui, avec l\'appli Mon espace rider' : 'non, adhésion seule');
+  if (ad.plans !== false) l('accordIA', ad.accordIA ? 'compris' : 'non'); l('accordDonnees', ad.accordDonnees ? 'acceptée' : 'non');
   if (ad.message) { L.push(''); l('message', ad.message); }
   L.push(''); l('date', jjmmaaaa(isoLocal(ad.envoyeeLe)));
   return L.join('\n');
 }
 
+// Demande à remplir directement dans WhatsApp ou dans un e-mail, sans page web : mêmes libellés que le message
+// de « Mon espace rider », relue de la même façon par l'appli de la team.
+function modeleAdhesion() {
+  return ['Demande d\'adhésion à la Team X-Riders', '', `${ADH_LIB.prenom} : `, `${ADH_LIB.nom} : `, `${ADH_LIB.naissance} : `, `${ADH_LIB.disciplines} (VTT, cyclo-cross, route) : `, '',
+    `${ADH_LIB.contact1} : `, `${ADH_LIB.tel} : `, `${ADH_LIB.email} : `, '',
+    `${ADH_LIB.plans} (oui ou non) : `, 'Photos (oui ou non) : ', 'Plans par IA, sans relecture : compris', 'Données gardées par la team : acceptées'].join('\n');
+}
+const MOIS_ADH = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
 // Relit le message collé (e-mail, WhatsApp, transfert « > ») et rend les données d'une demande.
 function lireMessageAdhesion(texte) {
   const v = {}, contacts = [];
@@ -1692,7 +1761,7 @@ function lireMessageAdhesion(texte) {
   for (let ligne of String(texte || '').replace(/\r\n?/g, '\n').split('\n')) {
     ligne = ligne.replace(/^[\s>]+/, '').replace(/[*_]/g, '').replace(/ /g, ' ').trim();
     if (!ligne) { suite = null; continue; }
-    const m = ligne.match(/^([^:]{2,60}?)\s*:\s*(.*)$/), cle = m ? ADH_CLES.get(cleAdh(m[1])) : null;
+    const m = ligne.match(/^([^:]{2,60}?)\s*:\s*(.*)$/), cle = m ? ADH_CLES.get(cleAdh(m[1].replace(/\([^)]*\)/g, ' '))) : null;
     if (!cle) { if (suite) suite.o[suite.c] += ' ' + ligne; continue; }
     const val = m[2].trim();
     if (cle === 'contact1' || cle === 'contact2') {
@@ -1702,16 +1771,26 @@ function lireMessageAdhesion(texte) {
       contact[cle] = val; suite = { o: contact, c: cle };
     } else { v[cle] = val; suite = { o: v, c: cle }; }
   }
+  // 04/05/2012, 4.5.12, 2012-05-04 ou « 4 mai 2012 »
   const date = (s) => {
-    const a = String(s || '').match(/(\d{1,2})\s*[/.-]\s*(\d{1,2})\s*[/.-]\s*(\d{4})/);
-    if (a) return `${a[3]}-${a[2].padStart(2, '0')}-${a[1].padStart(2, '0')}`;
-    const b = String(s || '').match(/\d{4}-\d{2}-\d{2}/);
-    return b ? b[0] : '';
+    const t = String(s || ''), iso = (an, mo, j) => (mo >= 1 && mo <= 12 && j >= 1 && j <= 31 ? `${an}-${String(mo).padStart(2, '0')}-${String(j).padStart(2, '0')}` : '');
+    const annee = (y) => (y.length === 4 ? +y : +y + (2000 + +y <= new Date().getFullYear() ? 2000 : 1900));
+    const a = t.match(/(\d{1,2})\s*[/.-]\s*(\d{1,2})\s*[/.-]\s*(\d{4}|\d{2})(?!\d)/);
+    if (a) return iso(annee(a[3]), +a[2], +a[1]);
+    const b = t.match(/\d{4}-\d{2}-\d{2}/);
+    if (b) return b[0];
+    const c = cleAdh(t).match(/(\d{1,2})(?:er)?\s+([a-z]{3,})\.?\s+(\d{4})/);
+    if (!c) return '';
+    const exact = MOIS_ADH.indexOf(c[2]), proches = MOIS_ADH.filter((x) => x.startsWith(c[2]));
+    const mo = exact >= 0 ? exact + 1 : proches.length === 1 ? MOIS_ADH.indexOf(proches[0]) + 1 : 0;
+    return iso(+c[3], mo, +c[1]);
   };
   const parmi = (s, liste) => { const n = cleAdh(s); const t = liste.find(([, lib]) => cleAdh(lib) === n); return t ? t[0] : ''; };
   const morceaux = (s) => String(s || '').split(/\s*[,;/+]\s*|\s+et\s+/).map((x) => x.trim()).filter(Boolean);
   const duree = (s) => { const h = String(s || '').match(/(\d+)\s*h\s*(\d+)?/i); if (h) return +h[1] * 60 + (+h[2] || 0); const m = String(s || '').match(/\d+/); return m ? +m[0] : null; };
-  const oui = (s) => !!s && !/^(non|refus|pas)/.test(cleAdh(s));
+  // « oui ou non » laissé tel quel, ou rien : pas de réponse
+  const indecis = (s) => { const n = cleAdh(s || ''); return !n || (/\boui\b/.test(n) && /\bnon\b/.test(n)); };
+  const oui = (s) => !indecis(s) && !/^(non|refus|pas)/.test(cleAdh(s));
   const photos = cleAdh(v.photos || '');
   const lien = (s) => { const n = cleAdh(s); const t = LIENS.find((x) => cleAdh(x) === n || (n && cleAdh(x).startsWith(n))); return t || (s ? 'Autre' : ''); };
   const jour = date(v.date);
@@ -1725,8 +1804,8 @@ function lireMessageAdhesion(texte) {
     },
     contacts: contacts.map((k) => ({ nom: k.nom, lien: lien(k.lien), tel: k.tel, email: k.email })),
     adresse: v.adresse || '',
-    droitImage: /^(oui|autoris|accept)/.test(photos) ? true : /^(non|refus|pas)/.test(photos) ? false : null,
-    accordIA: oui(v.accordIA), accordDonnees: oui(v.accordDonnees), message: v.message || ''
+    droitImage: indecis(v.photos) ? null : /^(oui|autoris|accept)/.test(photos) ? true : /^(non|refus|pas)/.test(photos) ? false : null,
+    accordIA: oui(v.accordIA), accordDonnees: oui(v.accordDonnees), message: v.message || '', plans: indecis(v.plans) ? null : oui(v.plans)
   };
 }
 
@@ -1758,10 +1837,13 @@ async function encoderTXR(data) {
   if (typeof CompressionStream === 'function') { try { u8 = await fluxTXR(u8, CompressionStream); z = 'z'; } catch (e) { /* message sans compression */ } }
   return `[TXR1${z}.${b64url.depuis(u8)}]`;
 }
-// null : aucun code dans le texte ; undefined : un code abîmé ou coupé
-async function decoderTXR(texte) {
-  const m = String(texte || '').match(/\[\s*TXR1(z?)\.([A-Za-z0-9_\-\s>]+)\]/);
-  if (!m) return /\[\s*TXR1/.test(String(texte || '')) ? undefined : null;
+// null : aucun code dans le texte ; undefined : un code abîmé ou coupé ; { erreurTXR } : code chiffré illisible avec ces clés
+async function decoderTXR(texte, cles) {
+  const t = String(texte || ''), c2 = t.match(/\[\s*TXR2\.([A-Za-z0-9_\-\s>]+)\]/);
+  if (c2) { try { return await dechiffrerTXR2(b64url.vers(c2[1].replace(/[\s>]/g, '')), cles || null); } catch (e) { return undefined; } }
+  if (/\[\s*TXR2/.test(t)) return undefined;
+  const m = t.match(/\[\s*TXR1(z?)\.([A-Za-z0-9_\-\s>]+)\]/);
+  if (!m) return /\[\s*TXR1/.test(t) ? undefined : null;
   try {
     let u8 = b64url.vers(m[2].replace(/[\s>]/g, ''));
     if (m[1]) u8 = await fluxTXR(u8, DecompressionStream);
@@ -1844,6 +1926,7 @@ ${li(['Une zone se calcule à partir de la fréquence cardiaque maximale. Chez l
 ${zones}
 <h4>Les vidéos de technique, avant 15 ans</h4>
 <p>Pour les riders de moins de 15 ans, les séances de technique ou d'adresse du plan des 4 semaines et les blocs du plan de saison renvoient vers de courtes vidéos de démonstration. Chaque lien ouvre une fiche de ${esc(SOURCE_VIDEOS)} : la vidéo, puis les points clés, en français. Ces fiches forment une liste fixe, vérifiée à l'avance et classée par âge : l'IA choisit dans cette liste, elle n'écrit jamais de lien elle-même. Pour les plus jeunes, mieux vaut regarder la vidéo avec un adulte, avant la séance.</p>
+<p>Chaque vidéo correspond à un exercice. Dans son appli, le rider le valide quand il l'a fait : une étoile la première fois, puis +1 à chaque nouvelle séance où il le refait. La team voit ces validations, et l'IA en tient compte pour faire progresser les exercices suivants.</p>
 <details class="videos-tout"><summary>Les ${VIDEOS.length} vidéos de la liste</summary>${htmlListeVideos()}</details>
 <h4>Pour de meilleurs plans</h4>
 ${li(['Noter l\'intensité et le ressenti après chaque séance : une séance sans intensité ne compte pas dans la charge d\'entraînement (durée multipliée par l\'intensité).',
@@ -1904,6 +1987,34 @@ function htmlVideos(ids) {
 // la liste complète, pour l'explication des plans
 function htmlListeVideos() {
   return `<ul class="videos-liste">${VIDEOS.map((v) => `<li><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.titre)}</a> <span class="muet">· ${v.de} à ${v.a} ans</span></li>`).join('')}</ul>`;
+}
+
+/* ---------- exercices validés par le rider ---------- */
+// Une validation par exercice et par séance du plan (clé : plan, semaine, séance). Une étoile la première fois,
+// puis +1 à chaque nouvelle séance où l'exercice est validé ; chaque validation vaut un point.
+const cleSeancePlan = (aId, wi, si) => `${aId}:${wi}:${si}`;
+const cleEx = (e) => `${e.k}|${e.ex}`;
+function nettoyerExercices(l) {
+  const m = new Map();
+  for (const e of Array.isArray(l) ? l : []) {
+    if (!e || typeof e.k !== 'string' || !/^[\w-]{1,60}:\d{1,2}:\d{1,2}$/.test(e.k) || !VIDEO[e.ex]) continue;
+    const o = { k: e.k, ex: e.ex, le: Number.isFinite(e.le) ? e.le : 0 };
+    if (!m.has(cleEx(o))) m.set(cleEx(o), o);
+  }
+  return [...m.values()].sort((a, b) => a.le - b.le).slice(-2000);
+}
+const fusionExercices = (a, b) => nettoyerExercices([...(a || []), ...(b || [])]);
+const etoilesExercice = (n) => (n ? `★${n > 1 ? ` +${n - 1}` : ''}` : '');
+const libEtoiles = (n) => (n === 1 ? 'une étoile, validé une fois' : `une étoile plus ${n - 1}, validé ${n} fois`);
+const comptesExercices = (l) => { const m = new Map(); for (const e of l || []) m.set(e.ex, (m.get(e.ex) || 0) + 1); return m; };
+// plan vu par la team : exercices de la séance, cochés quand le rider les a validés
+function htmlExercicesTeam(ids, k, faits, comptes) {
+  const l = (ids || []).map((x) => VIDEO[x]).filter(Boolean);
+  if (!l.length) return '';
+  return `<p class="videos"><span class="videos-l">Exercice${l.length > 1 ? 's' : ''}</span>${l.map((v) => {
+    const fait = faits.has(`${k}|${v.id}`), n = comptes.get(v.id) || 0;
+    return `<a class="${fait ? 'fait' : ''}" href="${esc(v.url)}" target="_blank" rel="noopener" title="${esc(fait ? `Validé par le rider (${libEtoiles(n)})` : 'Pas encore validé par le rider')}">${fait ? '<span aria-hidden="true">✓</span>' : ICONE_VIDEO}${esc(v.titre)}${n ? ` <span class="ex-etoiles">${etoilesExercice(n)}</span>` : ''}</a>`;
+  }).join('')}</p>`;
 }
 
 /* ======================= Assiduité et récompenses ======================= */
@@ -1995,12 +2106,12 @@ const joursSeances = (seances) => {
 };
 
 /* ---------- calcul ---------- */
-function calculRecompenses({ seances = [], plans = [], pauses = [], maintenant = Date.now() } = {}) {
+function calculRecompenses({ seances = [], plans = [], pauses = [], exercices = [], maintenant = Date.now() } = {}) {
   const lun0 = lundi(maintenant), saison = debutSaison(maintenant), auj = isoLocal(maintenant), demain = plusJours(debutJour(maintenant), 1);
   const ok = seances.filter((s) => s && Number.isFinite(s.debut) && s.debut < demain && duree(s) >= SEC_MIN_JOUR).sort((a, b) => a.debut - b.debut);
   const parJour = joursSeances(ok), pp = plansParSemaine(plans), ps = nettoyerPauses(pauses);
   const debut = Math.max(ok.length ? lundi(ok[0].debut) : lun0, plusJours(lun0, -7 * 156));
-  const semaines = [], techniques = new Map();
+  const semaines = [];
   for (let L = debut; L <= lun0; L = plusJours(L, 7)) {
     const cle = isoLocal(L), dim = isoLocal(plusJours(L, 6)), p = pp.get(L) || null, enCours = L === lun0;
     const jours = Array.from({ length: 7 }, (_, i) => isoLocal(plusJours(L, i))).filter((k) => parJour.has(k));
@@ -2009,9 +2120,7 @@ function calculRecompenses({ seances = [], plans = [], pauses = [], maintenant =
     const pause = ps.some((x) => x.debut <= dim && (!x.fin || x.fin >= cle));
     const s = { lundi: L, cle, prevues, requis, faits: jours.length, plan: !!p, pause, statut: valide ? 'validee' : requis === 0 ? 'repos' : enCours ? 'en-cours' : pause ? 'pause' : 'manquee' };
     if (p) {
-      const app = apparierSemaine(p.w.seances, jours, auj);
-      s.faitesPlan = app.size;
-      for (const [x, j] of app) for (const v of x.videos || []) if (VIDEO[v] && !techniques.has(v)) techniques.set(v, j);
+      s.faitesPlan = apparierSemaine(p.w.seances, jours, auj).size;
       const minutes = somme(jours.flatMap((k) => parJour.get(k)), duree) / 60;
       s.legereRespectee = !enCours && valide && p.legere && p.minutes > 0 && minutes <= p.minutes * 1.15;
     }
@@ -2046,18 +2155,19 @@ function calculRecompenses({ seances = [], plans = [], pauses = [], maintenant =
   };
   badges.carnet.gagne = badges.carnet.n > 0;
   badges.legere.gagne = badges.legere.n > 0;
-  const cour = semaines[semaines.length - 1];
+  const cour = semaines[semaines.length - 1], ex = nettoyerExercices(exercices), comptes = comptesExercices(ex);
+  const derniers = new Map(ex.map((e) => [e.ex, e.le]));
   return {
     semaines, cour, serie: cour ? cour.serie : 0, meilleure, meilleureSaison: Math.max(0, ...dsSaison.map((s) => s.serie)),
     semainesSaison: nbSaison, niveau, suivant: NIVEAUX_R.find((n) => n.semaines > nbSaison) || null,
     jokerDispo: !jokers.has(moisSemaine(lun0)), pause: pauseEnCours(ps, auj), badges, saison,
-    techniques: [...techniques].sort((a, b) => a[1].localeCompare(b[1])).map(([id, le]) => ({ ...VIDEO[id], le }))
+    exercices: [...comptes].map(([id, n]) => ({ ...VIDEO[id], n, le: derniers.get(id) })).sort((a, b) => b.n - a.n || b.le - a.le), points: ex.length
   };
 }
 // état résumé, pour repérer ce qui est nouveau depuis la dernière visite
 const instantaneRecompenses = (R) => ({
   semaines: R.semaines.filter((s) => s.statut === 'validee').map((s) => s.cle).slice(-60), niveau: R.niveau ? R.niveau.id : null,
-  badges: { course: R.badges.course.n, carnet: R.badges.carnet.total, legere: R.badges.legere.total }, techniques: R.techniques.map((t) => t.id)
+  badges: { course: R.badges.course.n, carnet: R.badges.carnet.total, legere: R.badges.legere.total }, exercices: Object.fromEntries(R.exercices.map((e) => [e.id, e.n]))
 });
 function nouveautesRecompenses(avant, R) {
   if (!avant || !Array.isArray(avant.semaines)) return [];
@@ -2067,8 +2177,7 @@ function nouveautesRecompenses(avant, R) {
   if (R.niveau && rang(R.niveau.id) > rang(avant.niveau)) l.push(`nouveau niveau : ${R.niveau.nom}`);
   const b = avant.badges || {};
   for (const x of BADGES_R) if ((x.id === 'course' ? R.badges.course.n : R.badges[x.id].total) > (b[x.id] || 0)) l.push(`badge « ${x.nom} »`);
-  const tech = R.techniques.filter((t) => !(avant.techniques || []).includes(t.id));
-  if (tech.length) l.push(`technique${tech.length > 1 ? 's' : ''} travaillée${tech.length > 1 ? 's' : ''} : ${tech.map((t) => t.titre.toLowerCase()).join(', ')}`);
+  for (const e of R.exercices) if (e.n > ((avant.exercices || {})[e.id] || 0)) l.push(`${etoilesExercice(e.n)} pour « ${e.titre} »`);
   return l;
 }
 
@@ -2124,7 +2233,7 @@ function htmlRecompenses(R) {
   </div>
   <div class="r-bloc"><span class="r-lib">${R.semaines.length > 1 ? `Les ${Math.min(12, R.semaines.length)} dernières semaines` : 'La semaine en cours'}</span>${htmlBandeSemaines(R.semaines)}</div>
   <div class="r-bloc"><span class="r-lib">Badges de la saison</span><ul class="r-badges">${badges}</ul></div>
-  ${R.techniques.length ? `<div class="r-bloc"><span class="r-lib">Techniques travaillées (${R.techniques.length})</span><p class="videos">${R.techniques.map((v) => `<a href="${esc(v.url)}" target="_blank" rel="noopener" title="Revoir la vidéo">${ICONE_VIDEO}${esc(v.titre)}</a>`).join('')}</p></div>` : ''}`;
+  ${R.exercices.length ? `<div class="r-bloc"><span class="r-lib">Exercices validés (${R.exercices.length}) · ${pl0(R.points, 'point', 'points')}</span><ul class="ex-recap">${R.exercices.map((v) => `<li><a href="${esc(v.url)}" target="_blank" rel="noopener" title="Revoir la vidéo">${ICONE_VIDEO}${esc(v.titre)}</a><span class="ex-etoiles" aria-label="${esc(libEtoiles(v.n))}">${etoilesExercice(v.n)}</span><small>${pl0(v.n, 'fois', 'fois')}</small></li>`).join('')}</ul></div>` : ''}`;
 }
 function htmlExplicationRecompenses() {
   const li = (l) => `<ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul>`;
@@ -2142,11 +2251,70 @@ ${li(['La série compte les semaines validées d\'affilée.',
 <h4>Les niveaux de la saison</h4>
 <p>${NIVEAUX_R.map((n) => `<b>${esc(n.nom)}</b> à ${pl0(n.semaines, 'semaine validée', 'semaines validées')}`).join(', ')}. Ils repartent de zéro chaque 1<sup>er</sup> septembre.</p>
 <h4>Les badges</h4>
-${li([...BADGES_R.map((b) => `<b>${esc(b.nom)}</b> : ${esc(b.aide)}`), '<b>Techniques travaillées</b> : avant 15 ans, chaque technique d\'une séance du plan faite, avec sa vidéo.'])}
+${li([...BADGES_R.map((b) => `<b>${esc(b.nom)}</b> : ${esc(b.aide)}`), '<b>Exercices</b> : avant 15 ans, les séances de technique proposent des exercices, avec leur vidéo. Le rider valide chaque exercice fait : une étoile la première fois, puis +1 à chaque nouvelle séance où il le refait. Chaque validation vaut un point.'])}
 <h4>Le défi de la team</h4>
 <p>Chaque mois, les semaines validées de tous les riders s'additionnent. L'objectif : ${Math.round(PART_DEFI * 100)} % des semaines possibles. Personne n'est classé : chaque semaine validée compte pour toute la team.</p>
 </div>`;
 }
+
+/* ======================= Fichier chiffré pour la team ======================= */
+// Les séances partent dans le groupe WhatsApp de la team : tout le groupe voit passer le fichier, seule l'appli
+// de la team peut le lire. Clé de la team : une paire ECDH P-256 créée dans son appli, dont la partie publique
+// part dans les fichiers envoyés aux riders. À chaque envoi : une clé éphémère, HKDF-SHA-256, puis AES-GCM 256,
+// l'en-tête (version, empreinte de la clé, clé éphémère, vecteur) étant authentifié avec le contenu.
+const TXR2_VERSION = 1, TXR2_TETE = 87;
+const TXR2_INFO = new TextEncoder().encode('team-x-riders txr2');
+const estClePublique = (v) => typeof v === 'string' && /^[A-Za-z0-9_-]{87}$/.test(v) && v[0] === 'B';
+const concatOctets = (l) => { const o = new Uint8Array(l.reduce((a, x) => a + x.length, 0)); let i = 0; for (const x of l) { o.set(x, i); i += x.length; } return o; };
+const empreinteCle = async (brute) => new Uint8Array(await crypto.subtle.digest('SHA-256', brute)).slice(0, 8);
+async function cleAESTXR2(secret, sel) {
+  const base = await crypto.subtle.importKey('raw', secret, 'HKDF', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: sel, info: TXR2_INFO }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+// appli rider : chiffre les données pour la clé publique de la team
+async function chiffrerPourTeam(data, clePublique) {
+  const brute = b64url.vers(clePublique);
+  const pub = await crypto.subtle.importKey('raw', brute, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const eph = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const ephBrute = new Uint8Array(await crypto.subtle.exportKey('raw', eph.publicKey));
+  const secret = await crypto.subtle.deriveBits({ name: 'ECDH', public: pub }, eph.privateKey, 256);
+  let clair = new TextEncoder().encode(JSON.stringify(data)), drapeaux = 0;
+  if (typeof CompressionStream === 'function') { try { clair = await fluxTXR(clair, CompressionStream); drapeaux = 1; } catch (e) { /* sans compression */ } }
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const tete = concatOctets([Uint8Array.of(TXR2_VERSION, drapeaux), await empreinteCle(brute), ephBrute, iv]);
+  const chiffre = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: tete }, await cleAESTXR2(secret, ephBrute), clair));
+  return `[TXR2.${b64url.depuis(concatOctets([tete, chiffre]))}]`;
+}
+// appli team : { prive: CryptoKey, kid: Uint8Array }. Renvoie les données, { erreurTXR: 'cle' | 'sans-cle' }, ou undefined (abîmé)
+async function dechiffrerTXR2(u8, cles) {
+  if (u8.length < TXR2_TETE + 16 || u8[0] !== TXR2_VERSION) return undefined;
+  const tete = u8.subarray(0, TXR2_TETE), kid = u8.subarray(2, 10), ephBrute = u8.subarray(10, 75), iv = u8.subarray(75, TXR2_TETE);
+  if (!cles) return { erreurTXR: 'sans-cle' };
+  if (!kid.every((x, i) => x === cles.kid[i])) return { erreurTXR: 'cle' };
+  try {
+    const eph = await crypto.subtle.importKey('raw', ephBrute, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+    const secret = await crypto.subtle.deriveBits({ name: 'ECDH', public: eph }, cles.prive, 256);
+    let clair = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: tete }, await cleAESTXR2(secret, ephBrute), u8.subarray(TXR2_TETE)));
+    if (u8[1] & 1) clair = await fluxTXR(clair, DecompressionStream);
+    const d = JSON.parse(new TextDecoder().decode(clair));
+    return d && typeof d === 'object' ? d : undefined;
+  } catch (e) { return undefined; }
+}
+// clé de la team gardée dans son appli (et dans ses sauvegardes)
+async function creerCleTeam() {
+  const p = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  return { publique: b64url.depuis(new Uint8Array(await crypto.subtle.exportKey('raw', p.publicKey))), prive: await crypto.subtle.exportKey('jwk', p.privateKey), creeLe: Date.now() };
+}
+function nettoyerCleTeam(c) {
+  const b = (v) => typeof v === 'string' && /^[A-Za-z0-9_-]{43}$/.test(v), j = c && c.prive;
+  if (!c || !estClePublique(c.publique) || !j || j.kty !== 'EC' || j.crv !== 'P-256' || !b(j.d) || !b(j.x) || !b(j.y)) return null;
+  return { publique: c.publique, prive: { kty: 'EC', crv: 'P-256', d: j.d, x: j.x, y: j.y, ext: true }, creeLe: Number.isFinite(c.creeLe) ? c.creeLe : Date.now() };
+}
+async function importerCleTeam(c) {
+  const prive = await crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', d: c.prive.d, x: c.prive.x, y: c.prive.y }, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
+  return { prive, kid: await empreinteCle(b64url.vers(c.publique)) };
+}
+const empreinteLisible = async (publique) => [...(await empreinteCle(b64url.vers(publique))).slice(0, 4)].map((x) => x.toString(16).padStart(2, '0')).join('').toUpperCase().replace(/(.{4})/, '$1-');
 
 /* ======================= Mon espace rider : stockage de l'appareil ======================= */
 const Stock = (() => {
@@ -2255,7 +2423,7 @@ function nettoyerIdentite(i) {
     dureeMax: Number.isInteger(i.dureeMax) && i.dureeMax >= 15 && i.dureeMax <= 600 ? i.dureeMax : null,
     courses: (Array.isArray(i.courses) ? i.courses : []).filter((k) => k && /^\d{4}-\d{2}-\d{2}$/.test(k.date)).slice(0, 40)
       .map((k) => ({ date: k.date, nom: texteCourt(k.nom, 80), discipline: DISC[k.discipline] ? k.discipline : 'vtt', priorite: ['A', 'B', 'C'].includes(k.priorite) ? k.priorite : 'B' })),
-    fichierLe: nombreOuNul(i.fichierLe), defi: nettoyerDefi(i.defi)
+    fichierLe: nombreOuNul(i.fichierLe), defi: nettoyerDefi(i.defi), cleTeam: estClePublique(i.cleTeam) ? i.cleTeam : null
   };
 }
 async function enregistrerIdentite(i) {
@@ -2280,7 +2448,7 @@ function rendre() {
     $('#moi-cat').textContent = id.categorie || (id.riderId ? 'Team X-Riders' : 'Pas encore relié à la team');
     $('#moi-pastille').style.setProperty('--c', couleurMoi());
   }
-  const n = etat.seances.filter(aEnvoyer).length;
+  const n = etat.seances.filter(aEnvoyer).length + exercicesAEnvoyer().length;
   $('#compte-envoi').hidden = !n;
   $('#compte-envoi').textContent = n;
   rendreBandeaux();
@@ -2358,14 +2526,14 @@ function rendrePlan() {
   $('#p-mot').innerHTML = se ? `<article class="ia-res"><header><div><h3>${esc(se.contenu.titre || 'Le mot de la team')}</h3><p class="quand">Bilan de la semaine · ${esc((se.periode && se.periode.lib) || '')} · le ${esc(dfCourt.format(se.creeLe))}</p></div></header>${htmlBilan(se)}</article>` : '';
   // plan des 4 semaines
   if (p4) {
-    const c = p4.contenu;
+    const c = p4.contenu, ouvertAvant = isoLocal(plusJours(lundi(Date.now()), 7));
     $('#p-plan4').innerHTML = (c.intention ? `<p class="muet">${esc(c.intention)}</p>` : '') + c.semaines.map((w, i) => {
       const courante = w.debut ? w.debut <= auj && auj < isoLocal(plusJours(dateISO(w.debut), 7)) : false;
       return `<section class="pan semaine${courante ? ' courante' : ''}"><header><h2>Semaine ${i + 1}${courante ? ' · en cours' : ''}</h2><span>${esc([w.debut ? 'du ' + fDateISO(w.debut).toLowerCase() : '', w.theme].filter(Boolean).join(' · '))}</span></header>${w.seances.map((x, j) => {
         const e = etatPrevue(x, auj, app);
         const fait = e.faites ? e.faites.map((s) => `<span>✓ ${esc([titreSeance(s), fDuree(duree(s)), s.distance ? fKm(s.distance) : '', s.rpe ? `intensité ${s.rpe}/10` : ''].filter(Boolean).join(' · '))}</span>${s.rpe ? '' : `<button type="button" class="lien" data-seance="${esc(s.id)}">Noter mon intensité</button>`}`).join('') : '';
         const bouton = e.cls === 'auj' || e.cls === 'manquee' ? `<div class="rang"><button type="button" data-faite="${i}.${j}">Je l'ai faite</button></div>` : '';
-        return `<article class="ps ${e.cls}"><div class="ps-d"><b>${esc(x.date ? fDateISO(x.date) : 'Date libre')}</b>${e.lib ? `<span class="etiq">${esc(e.lib)}</span>` : ''}</div><div class="ps-c"><h3>${esc(x.titre)}</h3><span class="q">${esc([x.pratique, x.duree_min ? fDuree(x.duree_min * 60) : '', x.intensite ? `intensité ${x.intensite} sur 10` : '', libZone(x.zone, p4.fc)].filter(Boolean).join(' · '))}</span>${x.contenu ? `<p>${esc(x.contenu)}</p>` : ''}${x.consigne ? `<p class="q">À retenir : ${esc(x.consigne)}</p>` : ''}${htmlVideos(x.videos)}${fait ? `<p class="ps-fait">${fait}</p>` : ''}${bouton}</div></article>`;
+        return `<article class="ps ${e.cls}"><div class="ps-d"><b>${esc(x.date ? fDateISO(x.date) : 'Date libre')}</b>${e.lib ? `<span class="etiq">${esc(e.lib)}</span>` : ''}</div><div class="ps-c"><h3>${esc(x.titre)}</h3><span class="q">${esc([x.pratique, x.duree_min ? fDuree(x.duree_min * 60) : '', x.intensite ? `intensité ${x.intensite} sur 10` : '', libZone(x.zone, p4.fc)].filter(Boolean).join(' · '))}</span>${x.contenu ? `<p>${esc(x.contenu)}</p>` : ''}${x.consigne ? `<p class="q">À retenir : ${esc(x.consigne)}</p>` : ''}${htmlExercicesRider(x, cleSeancePlan(p4.id, i, j), !x.date || x.date < ouvertAvant)}${fait ? `<p class="ps-fait">${fait}</p>` : ''}${bouton}</div></article>`;
       }).join('') || '<p class="muet">Pas de séance prévue cette semaine.</p>'}</section>`;
     }).join('') + (c.conseils.length ? `<section class="pan">${liste('Conseils', c.conseils).replace('<h4>', '<h2>').replace('</h4>', '</h2>')}</section>` : '');
   } else $('#p-plan4').innerHTML = '';
@@ -2418,18 +2586,25 @@ function rendreSorties() {
 
 /* ---------- Envoyer ---------- */
 function rendreEnvoyer() {
-  const tout = $('#v-tout').checked, l = etat.seances.filter((s) => tout || aEnvoyer(s)), d = etat.meta.dernierEnvoi, vide = !etat.seances.length;
+  const tout = $('#v-tout').checked, l = etat.seances.filter((s) => tout || aEnvoyer(s)), d = etat.meta.dernierEnvoi, exN = exercicesAEnvoyer().length, vide = !etat.seances.length && !exN;
   $('#v-vide').hidden = !vide;
   $('#v-panneau').hidden = vide;
   $('#v-confirmer').hidden = true;
-  $('#v-titre').textContent = vide ? 'Aucune séance pour l\'instant' : l.length ? `${pl0(l.length, 'séance', 'séances')} à envoyer` : 'Tout est envoyé';
+  $('#v-titre').textContent = vide ? 'Aucune séance pour l\'instant' : l.length || exN ? [l.length ? pl0(l.length, 'séance', 'séances') : '', exN ? pl0(exN, 'exercice validé', 'exercices validés') : ''].filter(Boolean).join(' et ') + ' à envoyer' : 'Tout est envoyé';
   $('#v-sous').textContent = vide ? 'Importe tes sorties ou ajoute une séance : elles apparaîtront ici, prêtes à partir pour la team.'
-    : (d ? `Dernier envoi le ${dfCourtAn.format(d)}.` : 'Aucun envoi pour l\'instant.') + (l.length ? ' La team les reçoit dans un message et les ajoute à son appli pour préparer tes prochains plans.' : ' Les nouvelles sorties et les séances que tu complètes apparaîtront ici.');
+    : (d ? `Dernier envoi le ${dfCourtAn.format(d)}.` : 'Aucun envoi pour l\'instant.') + (l.length ? ' La team les ajoute à son appli pour préparer tes prochains plans.' : ' Les nouvelles sorties et les séances que tu complètes apparaîtront ici.');
   $('#v-tout-n').textContent = `(${pl0(etat.seances.length, 'séance', 'séances')})`;
+  const cle = !!cleTeamConnue(), tactile = matchMedia('(pointer: coarse)').matches && !etat.dl && !window.claude;
+  $('#v-groupe').hidden = !cle;
+  $('#v-groupe-btn').textContent = tactile ? 'Partager dans le groupe WhatsApp' : 'Enregistrer le fichier pour le groupe';
+  $('#v-groupe-aide').textContent = tactile ? 'Choisis WhatsApp, puis le groupe de la team.' : 'Puis envoie-le dans le groupe WhatsApp de la team, depuis ton téléphone ou WhatsApp sur ordinateur.';
+  $('#v-ou').hidden = !cle;
+  $('#v-gps-bloc').hidden = cle;
   const sansRpe = l.filter((s) => !s.rpe).length;
   $('#v-anoter').hidden = !sansRpe;
   $('#v-anoter').textContent = `${pl0(sansRpe, 'séance n\'a pas', 'séances n\'ont pas')} d'intensité notée. Tu peux d'abord ${sansRpe > 1 ? 'les' : 'la'} compléter dans « Mes sorties », ou envoyer tel quel.`;
   preparerEnvoi();
+  rendreSynchro();
 }
 
 /* ---------- Réglages ---------- */
@@ -2450,17 +2625,45 @@ function rendreReglages() {
 
 /* ======================= Mes récompenses ======================= */
 const pausesMoi = () => nettoyerPauses(etat.meta.pauses);
-const recompensesMoi = () => calculRecompenses({ seances: etat.seances, plans: etat.analyses, pauses: pausesMoi() });
+const exercicesMoi = () => nettoyerExercices(etat.meta.exercices);
+const recompensesMoi = () => calculRecompenses({ seances: etat.seances, plans: etat.analyses, pauses: pausesMoi(), exercices: exercicesMoi() });
+// exercices d'une séance du plan, à valider une fois faits (pendant la semaine de la séance, ou après)
+function htmlExercicesRider(x, k, ouvert) {
+  const l = (x.videos || []).map((id) => VIDEO[id]).filter(Boolean);
+  if (!l.length) return '';
+  const faits = exercicesMoi(), comptes = comptesExercices(faits);
+  return `<div class="ex-bloc"><span class="videos-l">Exercice${l.length > 1 ? 's' : ''}</span><ul class="ex-liste">${l.map((v) => {
+    const fait = faits.some((e) => e.k === k && e.ex === v.id), n = comptes.get(v.id) || 0;
+    return `<li class="ex${fait ? ' fait' : ''}"><a class="ex-titre" href="${esc(v.url)}" target="_blank" rel="noopener" title="Voir la vidéo">${ICONE_VIDEO}${esc(v.titre)}</a>${n ? `<span class="ex-etoiles" aria-label="${esc(libEtoiles(n))}">${etoilesExercice(n)}</span>` : ''}<button type="button" class="ex-btn" data-ex="${esc(v.id)}" data-k="${esc(k)}" aria-pressed="${fait}"${ouvert || fait ? '' : ' disabled title="À valider pendant la semaine de la séance"'}>${fait ? '✓ Validé' : ouvert ? 'Valider' : 'À venir'}</button></li>`;
+  }).join('')}</ul></div>`;
+}
+async function basculerExercice(k, ex) {
+  const v = VIDEO[ex];
+  if (!v) return;
+  const l = exercicesMoi(), i = l.findIndex((e) => e.k === k && e.ex === ex);
+  let msg;
+  if (i >= 0) { l.splice(i, 1); msg = `Validation retirée pour « ${v.titre} ».`; }
+  else {
+    l.push({ k, ex, le: Date.now() });
+    const n = l.filter((e) => e.ex === ex).length;
+    msg = n === 1 ? `★ Première étoile pour « ${v.titre} » !` : `★ +${n - 1} pour « ${v.titre} » : ${n} fois validé !`;
+  }
+  await ecrireMeta('exercices', l);
+  await ecrireMeta('recompVu', instantaneRecompenses(recompensesMoi()));
+  rendre();
+  programmerSynchro();
+  toast(i >= 0 || synchroActive() ? msg : `${msg} Pense à l'envoyer à la team.`);
+}
 // résumé cliquable en haut de « Mon plan »
 function rendreResumeRecompenses() {
   const el = $('#p-recomp');
   if (!etat.seances.length && !etat.analyses.length) { el.hidden = true; return; }
-  const R = recompensesMoi(), c = R.cour, gagnes = BADGES_R.filter((b) => R.badges[b.id].gagne).length;
+  const R = recompensesMoi(), c = R.cour, gagnes = BADGES_R.filter((b) => R.badges[b.id].gagne).length + R.exercices.length;
   const semaine = !c ? '' : c.statut === 'validee' ? 'Semaine validée' : c.statut === 'repos' ? 'Semaine de repos' : `Encore ${pl0(Math.max(0, c.requis - c.faits), 'séance', 'séances')} pour valider la semaine`;
   el.hidden = false;
   el.innerHTML = `<a class="r-resume${c && c.statut === 'validee' ? ' ok' : ''}" href="#recompenses">
     <span class="r-res-semaine">${esc(semaine)}</span>
-    <span class="r-res-chiffres"><span><b>${R.serie}</b> semaine${R.serie > 1 ? 's' : ''} d'affilée</span><span><b>${R.niveau ? esc(R.niveau.nom) : 'Pas encore de niveau'}</b>${R.niveau ? ' · niveau' : ''}</span><span><b>${gagnes + R.techniques.length}</b> badge${gagnes + R.techniques.length > 1 ? 's' : ''}</span></span>
+    <span class="r-res-chiffres"><span><b>${R.serie}</b> semaine${R.serie > 1 ? 's' : ''} d'affilée</span><span><b>${R.niveau ? esc(R.niveau.nom) : 'Pas encore de niveau'}</b>${R.niveau ? ' · niveau' : ''}</span><span><b>${gagnes}</b> badge${gagnes > 1 ? 's' : ''}</span>${R.points ? `<span><b>★ ${R.points}</b> point${R.points > 1 ? 's' : ''} d'exercices</span>` : ''}</span>
     <span class="r-res-voir">Mes récompenses ›</span></a>`;
 }
 function rendreRecompenses() {
@@ -2492,12 +2695,14 @@ async function faireUnePause() {
   await ecrireMeta('pauses', fusionPauses(pausesMoi(), [{ debut, fin: null }]));
   await ecrireMeta('pausesMajLe', Date.now());
   rendre();
+  programmerSynchro();
   toast('Pause enregistrée. Prends soin de toi.');
 }
 async function reprendre() {
   await ecrireMeta('pauses', terminerPauses(pausesMoi()));
   await ecrireMeta('pausesMajLe', Date.now());
   rendre();
+  programmerSynchro();
   toast('Bon retour ! Ta série reprend.');
 }
 
@@ -2609,8 +2814,9 @@ async function enregistrerSeance(e) {
   trierSeances();
   $('#dlg-seance').close();
   rendre();
-  const fete = await feterRecompenses();
-  toast(fete ? `${fete} Pense à envoyer ta séance à la team.` : ancien ? 'Séance enregistrée.' : 'Séance ajoutée. Pense à l\'envoyer à la team.', { duree: fete ? 9000 : 6000 });
+  const fete = await feterRecompenses(), auto = synchroActive();
+  programmerSynchro();
+  toast(fete ? `${fete}${auto ? '' : ' Pense à envoyer ta séance à la team.'}` : ancien ? 'Séance enregistrée.' : auto ? 'Séance ajoutée : elle part toute seule vers la team.' : 'Séance ajoutée. Pense à l\'envoyer à la team.', { duree: fete ? 9000 : 6000 });
 }
 async function supprimerSeance(id) {
   const s = etat.seances.find((x) => x.id === id);
@@ -2621,8 +2827,9 @@ async function supprimerSeance(id) {
   etat.traces.delete(id);
   $('#dlg-seance').close();
   await ecrireMeta('recompVu', instantaneRecompenses(recompensesMoi()));
+  await noterSuppression(id);
   rendre();
-  toast('Séance supprimée.', { action: ['Annuler', async () => { await ecrireSur('seances', s); if (t) await ecrireSur('traces', t); etat.seances.push(s); trierSeances(); rendre(); }] });
+  toast('Séance supprimée.', { action: ['Annuler', async () => { await ecrireSur('seances', s); if (t) await ecrireSur('traces', t); await annulerSuppression(id); etat.seances.push(s); trierSeances(); rendre(); }] });
 }
 
 /* ======================= Import des sorties ======================= */
@@ -2728,6 +2935,7 @@ async function enregistrerImport(elements) {
   if (!(await ecrireSur('seances', seances))) return null;
   etat.seances.push(...seances);
   trierSeances();
+  programmerSynchro();
   return seances;
 }
 async function importer() {
@@ -2841,17 +3049,19 @@ async function ouvrirJSON(f) {
   if (format === 'team-x-riders-entrainements') { toast('Ce fichier est une sauvegarde de l\'appli de la team : il ne s\'ouvre pas ici.'); return; }
   toast('Ce fichier n\'a pas été préparé par l\'appli de la Team X-Riders.');
 }
-async function ouvrirFichierTeam(data) {
+async function ouvrirFichierTeam(data, { auto = false, bienvenue = false } = {}) {
   const rr = data.rider && typeof data.rider === 'object' ? data.rider : {};
-  const neuve = nettoyerIdentite({ ...rr, riderId: typeof rr.id === 'string' ? rr.id : null, fichierLe: Date.parse(data.exporteLe) || Date.now(), defi: data.defi });
-  if (!neuve || !neuve.riderId) { toast('Ce fichier de la team est incomplet : demande à la team de le renvoyer.'); return; }
+  const neuve = nettoyerIdentite({ ...rr, riderId: typeof rr.id === 'string' ? rr.id : null, fichierLe: Date.parse(data.exporteLe) || Date.now(), defi: data.defi,
+    cleTeam: estClePublique(data.cle) ? data.cle : etat.identite && etat.identite.cleTeam });
+  if (!neuve || !neuve.riderId) { toast('Ce fichier de la team est incomplet : demande à la team de le renvoyer.'); return false; }
   const id = etat.identite;
   if (id && id.riderId && id.riderId !== neuve.riderId) {
-    toast(`Ce fichier est destiné à ${neuve.prenom}, pas à ${id.prenom}. Ouvre-le dans l'espace rider de ${neuve.prenom}, sur son appareil ou dans un autre navigateur.`, { duree: 10000 });
-    return;
+    toast(auto ? `Ce lien est celui de l'espace de ${neuve.prenom}, pas de ${id.prenom}. Ouvre-le sur l'appareil de ${neuve.prenom}.`
+      : `Ce fichier est destiné à ${neuve.prenom}, pas à ${id.prenom}. Ouvre-le dans l'espace rider de ${neuve.prenom}, sur son appareil ou dans un autre navigateur.`, { duree: 10000 });
+    return false;
   }
   if (id && !id.riderId && normaliser(id.prenom) !== normaliser(neuve.prenom)) {
-    if (!(await confirmer(`Ce fichier est au nom de ${neuve.prenom}`, `Ton espace est au nom de ${id.prenom}. Si c'est bien toi, ton espace prendra le nom ${neuve.prenom} et sera relié à la team.`, 'C\'est bien moi', 'prim'))) return;
+    if (!(await confirmer(auto ? `Ce lien est celui de ${neuve.prenom}` : `Ce fichier est au nom de ${neuve.prenom}`, `Ton espace est au nom de ${id.prenom}. Si c'est bien toi, ton espace prendra le nom ${neuve.prenom} et sera relié à la team.`, 'C\'est bien moi', 'prim'))) return false;
   }
   const recues = (Array.isArray(data.analyses) ? data.analyses : []).map(nettoyerAnalyse).filter(Boolean).map((a) => Object.assign(a, { riderId: null }));
   const parId = new Map(etat.analyses.map((a) => [a.id, a]));
@@ -2862,10 +3072,15 @@ async function ouvrirFichierTeam(data) {
   if (Array.isArray(rr.pauses)) await ecrireMeta('pauses', fusionPauses(pausesMoi(), rr.pauses));
   const fete = await feterRecompenses();
   const types = recues.map((a) => TYPES_IA[a.type].lib.toLowerCase());
+  if (auto && !recues.length && !bienvenue) { rendre(); return true; }
   if (location.hash !== '#plan') location.hash = '#plan'; else { etat.vue = 'plan'; rendre(); }
   rendre();
   window.scrollTo(0, 0);
-  toast((recues.length ? `Fichier de la team ouvert : ${types.join(', ')}.` : 'Fichier de la team ouvert : ta fiche et tes courses sont à jour.') + (fete ? ' ' + fete : ''), { duree: fete ? 9000 : 6000 });
+  const msg = auto
+    ? (bienvenue ? `Bienvenue ${neuve.prenom} : ton espace est relié à la team.` : '') + (recues.length ? `${bienvenue ? ' ' : ''}Nouveau de la team : ${types.join(', ')}.` : bienvenue ? ' Ton plan arrivera ici tout seul.' : '')
+    : recues.length ? `Fichier de la team ouvert : ${types.join(', ')}.` : 'Fichier de la team ouvert : ta fiche et tes courses sont à jour.';
+  toast(msg + (fete ? ' ' + fete : ''), { duree: fete || auto ? 9000 : 6000 });
+  return true;
 }
 
 /* ---------- envoi à la team ---------- */
@@ -2878,26 +3093,31 @@ function resumeSeanceTexte(s) {
   return [`${cap(jour)} ${dfHeure.format(d)}`, PRAT[s.pratique] || '', fDuree(duree(s)), s.distance ? fKm(s.distance) : '', s.rpe ? `intensité ${s.rpe}/10` : ''].filter(Boolean).join(' · ');
 }
 function canauxSeances(actifs) {
-  for (const c of ['#v-mail', '#v-wa', '#v-copier', '#v-partager', '#v-envoyer']) { $(c).classList.toggle('inactif', !actifs); $(c).setAttribute('aria-disabled', actifs ? 'false' : 'true'); }
+  for (const c of ['#v-mail', '#v-wa', '#v-copier', '#v-partager', '#v-envoyer', '#v-groupe-btn']) { $(c).classList.toggle('inactif', !actifs); $(c).setAttribute('aria-disabled', actifs ? 'false' : 'true'); }
 }
 async function preparerEnvoi() {
   const n = ++prepa, tout = $('#v-tout').checked, id = etat.identite;
-  const ss = etat.seances.filter((s) => tout || aEnvoyer(s)).sort((a, b) => a.debut - b.debut);
+  const ss = etat.seances.filter((s) => tout || aEnvoyer(s)).sort((a, b) => a.debut - b.debut), exs = exercicesMoi(), exNeufs = tout ? exs : exercicesAEnvoyer();
   etat.envoi = null;
   canauxSeances(false);
-  $('#v-gps-bloc').hidden = !ss.some((s) => s.aTrace);
-  if (!ss.length || !id) { $('#v-texte').value = ''; $('#v-long').hidden = true; return; }
+  $('#v-gps-bloc').hidden = !!cleTeamConnue() || !ss.some((s) => s.aTrace);
+  if ((!ss.length && !exNeufs.length) || !id) { $('#v-texte').value = ''; $('#v-long').hidden = true; return; }
   const data = {
     format: 'team-x-riders-seances', version: 1, exporteLe: new Date().toISOString(), rider: compacter({ id: id.riderId, prenom: id.prenom }),
     seances: ss.map((s) => { const o = compacter(Object.assign({}, s)); delete o.envoyeLe; delete o.riderId; delete o.aTrace; return o; }), traces: []
   };
   if (pausesMoi().length) data.pauses = pausesMoi();
-  const code = await encoderTXR(data);
+  if (exs.length) data.exercices = exs;
+  const cle = cleTeamConnue();
+  let code;
+  try { code = cle ? await chiffrerPourTeam(data, cle) : await encoderTXR(data); } catch (e) { code = await encoderTXR(data); }
   if (n !== prepa) return;
   const pc = pauseEnCours(pausesMoi());
-  const corps = [`Séances de ${id.prenom} pour la Team X-Riders (${ss.length})`, '', ...ss.map((s) => '– ' + resumeSeanceTexte(s)), '', ...(pc ? [`En pause depuis le ${dfCourt.format(dateISO(pc.debut))}`, ''] : []),
+  const parEx = [...comptesExercices(exNeufs)].map(([x, n]) => VIDEO[x].titre + (n > 1 ? ` (${n} fois)` : ''));
+  const corps = [ss.length ? `Séances de ${id.prenom} pour la Team X-Riders (${ss.length})` : `Exercices de ${id.prenom} pour la Team X-Riders`, '', ...ss.map((s) => '– ' + resumeSeanceTexte(s)), ...(ss.length ? [''] : []),
+    ...(exNeufs.length ? [`Exercices validés : ${parEx.join(', ')}`, ''] : []), ...(pc ? [`En pause depuis le ${dfCourt.format(dateISO(pc.debut))}`, ''] : []),
     'À coller dans l\'appli de la team, « Appli du rider » :', code].join('\n');
-  const sujet = `Séances de ${id.prenom} : ${pl0(ss.length, 'séance', 'séances')}`;
+  const sujet = `Séances de ${id.prenom} : ${[ss.length ? pl0(ss.length, 'séance', 'séances') : '', exNeufs.length ? pl0(exNeufs.length, 'exercice validé', 'exercices validés') : ''].filter(Boolean).join(', ')}`;
   const mail = `mailto:${TEAM.email ? encodeURIComponent(TEAM.email).replace(/%40/gi, '@') : ''}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps.replace(/\n/g, '\r\n'))}`;
   const wa = `https://wa.me/${numeroWhatsApp(TEAM.whatsapp)}?text=${encodeURIComponent(corps)}`;
   const long = mail.length > LIMITE_LIEN || wa.length > LIMITE_LIEN;
@@ -2934,10 +3154,11 @@ async function confirmerSeances() {
   const t = e.prepareLe, maj = e.seances.map((s) => Object.assign(s, { envoyeLe: t }));
   await ecrireSur('seances', maj);
   await ecrireMeta('dernierEnvoi', Date.now());
+  await ecrireMeta('exercicesEnvoyesLe', t);
   $('#v-tout').checked = false;
   $('#v-confirmer').hidden = true;
   rendre();
-  toast(`C'est noté : ${pl0(maj.length, 'séance envoyée', 'séances envoyées')} à la team.`);
+  toast(maj.length ? `C'est noté : ${pl0(maj.length, 'séance envoyée', 'séances envoyées')} à la team.` : 'C\'est noté : tes exercices sont envoyés à la team.');
 }
 // variante avec la carte des sorties : un fichier, trop lourd pour un message
 async function envoyerFichier() {
@@ -2959,6 +3180,35 @@ async function envoyerFichier() {
   if (!ok) return;
   montrerConfirmation();
   toast(etat.dl || !matchMedia('(pointer: coarse)').matches ? 'Fichier enregistré : joins-le à un message pour la team, puis touche « C\'est envoyé ».' : 'Quand le fichier est parti, touche « C\'est envoyé ».', { duree: 9000 });
+}
+
+const exercicesAEnvoyer = () => exercicesMoi().filter((e) => e.le > (etat.meta.exercicesEnvoyesLe || 0));
+/* ---------- fichier chiffré pour le groupe WhatsApp de la team ---------- */
+// Tout le groupe voit passer le fichier ; seule l'appli de la team peut l'ouvrir. Il emporte aussi les tracés GPS.
+const cleTeamConnue = () => (etat.identite && etat.identite.cleTeam) || (estClePublique(TEAM.cle) ? TEAM.cle : null);
+async function partagerGroupe() {
+  const e = etat.envoi, id = etat.identite, cle = cleTeamConnue();
+  if (!e || !id || !cle) return;
+  $('#v-groupe-btn').disabled = true;
+  try {
+    const traces = [];
+    for (const s of e.seances) if (s.aTrace) { const t = await chargerTrace(s.id); if (t) traces.push(t); }
+    const avecTrace = new Set(traces.map((t) => t.id));
+    const data = {
+      format: 'team-x-riders-seances', version: 1, exporteLe: new Date().toISOString(), rider: compacter({ id: id.riderId, prenom: id.prenom }),
+      seances: e.seances.map((s) => { const o = compacter(Object.assign({}, s, { aTrace: avecTrace.has(s.id) })); delete o.envoyeLe; delete o.riderId; return o; }), traces
+    };
+    if (pausesMoi().length) data.pauses = pausesMoi();
+    if (exercicesMoi().length) data.exercices = exercicesMoi();
+    const code = await chiffrerPourTeam(data, cle), maintenant = new Date();
+    const texte = [`Team X-Riders · séances de ${id.prenom} (${e.seances.length})`, 'Fichier chiffré pour la team : seule son appli peut l\'ouvrir.', '', code, ''].join('\r\n');
+    const nom = `TXR-seances-${slug(id.prenom) || 'rider'}-${isoLocal(maintenant)}-${String(maintenant.getHours()).padStart(2, '0')}${String(maintenant.getMinutes()).padStart(2, '0')}.txt`;
+    const ok = await partager(nom, new Blob([texte], { type: 'text/plain' }), `Séances de ${id.prenom}`);
+    if (!ok) return;
+    montrerConfirmation();
+    toast(etat.dl || !matchMedia('(pointer: coarse)').matches ? 'Fichier enregistré : envoie-le dans le groupe WhatsApp de la team, puis touche « C\'est envoyé ».' : 'Quand le fichier est dans le groupe, touche « C\'est envoyé ».', { duree: 9000 });
+  } catch (x) { toast('Le fichier n\'a pas pu être préparé. Envoie tes séances par message, plus bas.'); }
+  finally { $('#v-groupe-btn').disabled = false; }
 }
 
 /* ---------- prénom ---------- */
@@ -2983,7 +3233,7 @@ async function enregistrerPrenom(e) {
 async function sauvegarder() {
   let traces = [];
   try { traces = await Stock.tout('traces'); } catch (e) { traces = []; }
-  const data = { format: 'team-x-riders-espace-rider', version: 1, exporteLe: new Date().toISOString(), identite: etat.identite, analyses: etat.analyses, seances: etat.seances, traces, dernierEnvoi: etat.meta.dernierEnvoi || null, pauses: pausesMoi() };
+  const data = { format: 'team-x-riders-espace-rider', version: 1, exporteLe: new Date().toISOString(), identite: etat.identite, analyses: etat.analyses, seances: etat.seances, traces, dernierEnvoi: etat.meta.dernierEnvoi || null, pauses: pausesMoi(), exercices: exercicesMoi(), exercicesEnvoyesLe: etat.meta.exercicesEnvoyesLe || 0 };
   const nom = `mon-espace-rider-${slug(etat.identite.prenom) || 'rider'}-sauvegarde-${isoLocal(Date.now())}.json`;
   if (!(await partager(nom, new Blob([JSON.stringify(data)], { type: 'application/json' }), 'Sauvegarde de mon espace rider'))) return;
   await ecrireMeta('sauvegarde', Date.now());
@@ -3008,6 +3258,8 @@ async function restaurer(data) {
   await enregistrerAnalyses(analyses);
   if (nombreOuNul(data.dernierEnvoi)) await ecrireMeta('dernierEnvoi', data.dernierEnvoi);
   if (Array.isArray(data.pauses)) await ecrireMeta('pauses', nettoyerPauses(data.pauses));
+  if (Array.isArray(data.exercices)) await ecrireMeta('exercices', nettoyerExercices(data.exercices));
+  if (nombreOuNul(data.exercicesEnvoyesLe)) await ecrireMeta('exercicesEnvoyesLe', data.exercicesEnvoyesLe);
   await recharger();
   await initialiserRecompenses();
   location.hash = '#plan';
@@ -3084,17 +3336,16 @@ function lierInstallation() {
 
 /* ======================= Demande d'adhésion à la team ======================= */
 // Contacts de la team : ceux intégrés à la page, remplacés par team.json quand la page est en ligne.
-const TEAM = Object.assign({ email: '', whatsapp: '' }, {"email":"","whatsapp":""});
+const TEAM = Object.assign({ email: '', whatsapp: '', cle: '', envoi: '' }, {"email":"ad.teamxriders@gmail.com","whatsapp":"06 40 37 57 98","cle":"","envoi":""});
 async function chargerTeam() {
   if (!/^https?:$/.test(location.protocol) || window.claude) return;
   try {
     const r = await fetch('team.json', { cache: 'no-cache' });
     if (!r.ok) return;
     const c = await r.json();
-    for (const k of ['email', 'whatsapp']) if (c && typeof c[k] === 'string') TEAM[k] = c[k].trim().slice(0, 120);
+    for (const k of ['email', 'whatsapp', 'cle', 'envoi']) if (c && typeof c[k] === 'string') TEAM[k] = c[k].trim().slice(0, 200);
   } catch (e) { /* hors connexion ou fichier absent : on garde les contacts intégrés */ }
 }
-const numeroWhatsApp = (s) => { let n = String(s || '').replace(/[^\d+]/g, ''); if (n.startsWith('+')) n = n.slice(1); else if (n.startsWith('00')) n = n.slice(2); else if (/^0\d{9}$/.test(n)) n = '33' + n.slice(1); return n.replace(/\D/g, ''); };
 
 const membre = () => !!(etat.identite && etat.identite.riderId);
 // Une demande est « préparée » quand le formulaire est rempli, « envoyée » quand le parent confirme qu'il a envoyé le message.
@@ -3179,7 +3430,7 @@ async function continuerAdhesion(e) {
       jours: $$('#ad-jours input:checked').map((i) => +i.value), dureeMax: dmax && dmax >= 15 ? dmax : null, tenue: $('#ad-tenue').value
     },
     contacts, adresse: $('#ad-adresse').value.trim().slice(0, 300), droitImage: $('#ad-photos').checked,
-    accordIA: true, accordDonnees: true, message: $('#ad-message').value.trim().slice(0, 1000)
+    accordIA: true, accordDonnees: true, message: $('#ad-message').value.trim().slice(0, 1000), plans: true
   };
   await ecrireMeta('adhesion', { donnees: data, prepareeLe: Date.now(), confirmeeLe: null });
   if (!etat.identite) {
@@ -3224,6 +3475,174 @@ async function confirmerAdhesion() {
   toast('C\'est noté. La team va créer ta fiche et t\'envoyer ton premier fichier.', { duree: 8000 });
 }
 
+/* ======================= Échange automatique avec le script de la team ======================= */
+// Avec le lien personnel reçu par e-mail (…/?code=…) et l'adresse du script de la team (team.json, « envoi ») :
+// les séances, exercices et pauses partent tout seuls, et le plan le plus récent arrive tout seul.
+// Sans réseau, tout attend le retour du réseau. L'envoi par message reste possible.
+const adresseScript = (s) => { const v = String(s || '').trim(); return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v) ? v : ''; };
+const SYNCHRO = { enCours: false, minuteur: 0, erreur: '', dernierEssai: 0 };
+const lienMoi = () => { const l = etat.meta.lien; return l && /^[a-f0-9]{32}$/.test(l.code) ? l : null; };
+const serveurTeam = () => adresseScript(TEAM.envoi);
+const synchroActive = () => !!(lienMoi() && serveurTeam());
+const codeDuLien = (t) => { const m = String(t || '').trim().toLowerCase().match(/(?:[?&#]code=)?([a-f0-9]{32})(?![a-f0-9])/); return m ? m[1] : ''; };
+
+async function majLien(o) { await ecrireMeta('lien', Object.assign({}, lienMoi() || {}, o)); }
+
+// lien personnel ouvert : le code est gardé dans l'espace, puis retiré de l'adresse affichée
+async function lireLienPersonnel() {
+  const u = new URL(location.href), code = codeDuLien(u.searchParams.get('code'));
+  if (!code) return false;
+  u.searchParams.delete('code');
+  history.replaceState(null, '', u.pathname + u.search + u.hash);
+  await relierCode(code);
+  return true;
+}
+async function relierCode(code) {
+  const l = lienMoi();
+  if (l && l.code === code) return;
+  await ecrireMeta('lien', { code, depuis: 0, toutEnvoye: false, relieLe: Date.now() });
+  SYNCHRO.erreur = '';
+}
+
+async function appelScript(params, corps) {
+  const ctl = new AbortController(), delai = setTimeout(() => ctl.abort(), 25000);
+  try {
+    const url = serveurTeam() + (params ? '?' + new URLSearchParams(params).toString() : '');
+    const r = await fetch(url, corps ? { method: 'POST', body: JSON.stringify(corps), signal: ctl.signal } : { cache: 'no-store', signal: ctl.signal });
+    const j = await r.json();
+    if (!j || j.ok !== true) throw new Error((j && j.erreur) || 'serveur');
+    return j;
+  } finally { clearTimeout(delai); }
+}
+
+async function synchroniser({ manuel = false } = {}) {
+  if (!synchroActive() || SYNCHRO.enCours) return;
+  if (!navigator.onLine) { SYNCHRO.erreur = 'reseau'; rendreSynchro(); if (manuel) toast('Pas de réseau : tout partira dès que tu en auras.'); return; }
+  SYNCHRO.enCours = true; SYNCHRO.dernierEssai = Date.now();
+  rendreSynchro();
+  let bilan = null;
+  try {
+    await recupererPlan();
+    bilan = await envoyerAuto();
+    SYNCHRO.erreur = '';
+    await majLien({ synchroLe: Date.now() });
+  } catch (e) {
+    SYNCHRO.erreur = e && e.message === 'code' ? 'code' : e && e.message === 'limite' ? 'limite' : 'reseau';
+  } finally {
+    SYNCHRO.enCours = false;
+    rendreSynchro();
+    if (etat.vue === 'envoyer') rendre();
+  }
+  if (manuel) toast(SYNCHRO.erreur === 'code' ? 'Le lien de ton espace n\'est plus valable : demande un nouveau lien à la team.'
+    : SYNCHRO.erreur ? 'Envoi impossible pour l\'instant : nouvel essai au retour du réseau.'
+      : bilan && bilan.n ? `${pl0(bilan.n, 'séance envoyée', 'séances envoyées')} à la team.` : 'Tout est à jour avec la team.');
+}
+
+// le plan le plus récent ; au premier lien, la fiche du rider suffit à relier l'espace
+async function recupererPlan() {
+  const l = lienMoi(), j = await appelScript({ action: 'rider', code: l.code, depuis: String(l.depuis || 0) });
+  const id = etat.identite, rider = j.rider || {};
+  if (j.paquet && typeof j.paquet === 'object') {
+    const relie = await ouvrirFichierTeam(j.paquet, { auto: true, bienvenue: !id || id.riderId !== rider.id });
+    if (relie !== false) await majLien({ depuis: Number(j.version) || 0 });
+  } else if (rider.id && (!id || id.riderId !== rider.id)) {
+    await ouvrirFichierTeam({ format: 'team-x-riders-plan', version: 1, exporteLe: new Date().toISOString(), rider: { id: rider.id, prenom: rider.prenom }, analyses: [] }, { auto: true, bienvenue: true });
+  }
+}
+
+async function envoyerAuto() {
+  const l = lienMoi(), id = etat.identite;
+  if (!id || !id.riderId) return { n: 0 };
+  const ss = etat.seances.filter((s) => !s.demo && (!l.toutEnvoye || aEnvoyer(s))).sort((a, b) => a.debut - b.debut);
+  const sup = Array.isArray(etat.meta.supprimees) ? etat.meta.supprimees.slice() : [];
+  const exs = exercicesMoi(), ps = pausesMoi(), sig = JSON.stringify([exs.length, exs.length ? exs[exs.length - 1].le : 0, ps]);
+  const exChange = sig !== etat.meta.synchroSig;
+  if (!ss.length && !sup.length && !exChange) return { n: 0 };
+  let n = 0;
+  for (let i = 0; i < Math.max(ss.length, 1); i += 200) {
+    const lot = ss.slice(i, i + 200), premier = i === 0;
+    const corps = { type: 'seances', code: l.code, seances: lot.map((s) => { const o = Object.assign({}, s); delete o.envoyeLe; return o; }) };
+    if (premier) Object.assign(corps, { supprimees: sup, exercices: exs, pauses: ps });
+    const j = await appelScript(null, corps), recues = new Set(j.recues || []), t = Date.now();
+    const maj = lot.filter((s) => recues.has(s.id)).map((s) => Object.assign(s, { envoyeLe: Math.max(t, s.majLe || 0) }));
+    if (maj.length) await ecrireSur('seances', maj);
+    n += maj.length;
+    if (premier) {
+      const parties = new Set(j.supprimees || []);
+      await ecrireMeta('supprimees', (etat.meta.supprimees || []).filter((x) => !parties.has(x)));
+      await ecrireMeta('synchroSig', sig);
+      await ecrireMeta('exercicesEnvoyesLe', t);
+    }
+  }
+  await majLien({ toutEnvoye: true });
+  return { n };
+}
+
+// après une séance enregistrée, importée ou supprimée, un exercice validé, une pause : envoi deux secondes plus tard
+function programmerSynchro() {
+  if (!synchroActive()) return;
+  clearTimeout(SYNCHRO.minuteur);
+  SYNCHRO.minuteur = setTimeout(() => synchroniser(), 2000);
+}
+async function noterSuppression(id) {
+  if (!lienMoi()) return;
+  const l = Array.isArray(etat.meta.supprimees) ? etat.meta.supprimees : [];
+  if (!l.includes(id)) await ecrireMeta('supprimees', l.concat(id).slice(-500));
+  programmerSynchro();
+}
+async function annulerSuppression(id) {
+  if (Array.isArray(etat.meta.supprimees) && etat.meta.supprimees.includes(id)) await ecrireMeta('supprimees', etat.meta.supprimees.filter((x) => x !== id));
+}
+
+function initialiserSynchro() {
+  if (!serveurTeam()) return;
+  window.addEventListener('online', () => synchroniser());
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - SYNCHRO.dernierEssai > 60000) synchroniser(); });
+  rendreSynchro();
+  synchroniser();
+}
+
+const dfSynchro = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+function rendreSynchro() {
+  const bloc = $('#v-auto');
+  if (!bloc) return;
+  const srv = !!serveurTeam(), l = lienMoi();
+  $('#a-relier').hidden = !srv || !!l;
+  if (srv) $('#a-donnees').textContent = 'Tes données restent sur cet appareil. Une fois ton espace relié avec le lien de la team, tes séances partent toutes seules vers la team, et ton plan arrive tout seul.';
+  bloc.hidden = !srv;
+  if (!srv) return;
+  const attente = l ? etat.seances.filter((s) => !s.demo && (!l.toutEnvoye || aEnvoyer(s))).length : 0;
+  $('#v-relier').hidden = !!l && SYNCHRO.erreur !== 'code';
+  $('#v-auto-actions').hidden = !l;
+  $('#v-auto-btn').disabled = SYNCHRO.enCours;
+  $('#v-auto-btn').textContent = SYNCHRO.enCours ? 'Envoi en cours…' : 'Envoyer maintenant';
+  if (!l) {
+    $('#v-auto-titre').textContent = 'Relie ton espace à la team';
+    $('#v-auto-texte').textContent = 'Colle ici le lien personnel reçu par e-mail : tes séances partiront toutes seules et ton plan arrivera tout seul.';
+  } else if (SYNCHRO.erreur === 'code') {
+    $('#v-auto-titre').textContent = 'Lien à renouveler';
+    $('#v-auto-texte').textContent = 'Le lien de ton espace n\'est plus valable. Demande un nouveau lien à la team, puis colle-le ici.';
+  } else {
+    $('#v-auto-titre').textContent = 'Envoi automatique à la team';
+    $('#v-auto-texte').textContent = [
+      'Tes séances, tes exercices et tes pauses partent tout seuls, et ton plan arrive tout seul.',
+      attente ? `${pl0(attente, 'séance attend', 'séances attendent')} le réseau.` : 'Tout est envoyé.',
+      l.synchroLe ? `Dernier échange : ${dfSynchro.format(l.synchroLe)}.` : '',
+      SYNCHRO.erreur === 'reseau' ? 'Pas de réseau pour l\'instant.' : SYNCHRO.erreur === 'limite' ? 'Beaucoup d\'envois d\'un coup : nouvel essai plus tard.' : ''
+    ].filter(Boolean).join(' ');
+  }
+}
+
+async function relierDepuisChamp(e) {
+  e.preventDefault();
+  const champ = e.target.querySelector('input'), code = codeDuLien(champ.value);
+  if (!code) { toast('Ce lien ne contient pas de code d\'espace : copie tout le lien reçu par e-mail.'); return; }
+  await relierCode(code);
+  champ.value = '';
+  rendreSynchro();
+  await synchroniser({ manuel: true });
+}
+
 /* ======================= Navigation et événements ======================= */
 function route() {
   const h = location.hash.replace('#', ''), avant = etat.vue;
@@ -3240,7 +3659,9 @@ function action(nom) {
   else if (nom === 'sante') ouvrirImport(null, 'sante');
   else if (nom === 'adherer-envoi') ouvrirAdhesion(true);
   else if (nom === 'pause') faireUnePause();
+  else if (nom === 'groupe') partagerGroupe();
   else if (nom === 'reprendre') reprendre();
+  else if (nom === 'synchro') synchroniser({ manuel: true });
 }
 function prevueDe(cle) {
   const p4 = dernierPlan('plan4'), [i, j] = String(cle).split('.').map(Number);
@@ -3249,8 +3670,12 @@ function prevueDe(cle) {
 function lier() {
   lierInstallation();
   window.addEventListener('hashchange', route);
+  $('#v-relier').addEventListener('submit', relierDepuisChamp);
+  $('#a-relier').addEventListener('submit', relierDepuisChamp);
   document.addEventListener('click', (e) => {
     const t = e.target;
+    const ex = t.closest('button[data-ex]');
+    if (ex) { if (!ex.disabled) basculerExercice(ex.dataset.k, ex.dataset.ex); return; }
     const a = t.closest('[data-action]');
     if (a) { action(a.dataset.action); return; }
     const f = t.closest('[data-fermer]');
@@ -3359,11 +3784,13 @@ function preparer() {
 async function demarrer() {
   preparer();
   lier();
-  chargerTeam();
+  const equipe = chargerTeam();
   await Stock.ouvrir();
   await recharger();
+  await lireLienPersonnel();
   await initialiserRecompenses();
   route();
+  equipe.then(initialiserSynchro);
   try { etat.persiste = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null; } catch (e) { etat.persiste = null; }
   if (window.claude && typeof window.claude.use === 'function') {
     try { etat.dl = (await window.claude.use('downloads')) || null; } catch (e) { etat.dl = null; }

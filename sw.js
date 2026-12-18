@@ -1,5 +1,5 @@
 // Mon espace rider : garde l'appli disponible sans connexion. La page est toujours reprise en ligne quand le réseau répond.
-const VERSION = 'txr-rider-4cf97fbb7582';
+const VERSION = 'txr-rider-3bebe116fff5';
 const POLICES = 'txr-rider-polices';
 const COQUILLE = ['./', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png', 'icone-maskable-512.png'];
 
@@ -15,7 +15,9 @@ self.addEventListener('fetch', (e) => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const url = new URL(r.url);
-  if (r.mode === 'navigate' && url.origin === self.location.origin) e.respondWith(page(r));
+  // seule la page de l'appli (racine du dossier) est servie hors ligne ; adherer.html, adhesion/… passent au réseau
+  const racine = new URL(self.registration.scope).pathname;
+  if (r.mode === 'navigate' && url.origin === self.location.origin) { if (url.pathname === racine || url.pathname === racine + 'index.html') e.respondWith(page(r)); return; }
   else if (url.origin === self.location.origin && url.pathname.endsWith('/team.json')) e.respondWith(contacts(r));
   else if (url.origin === self.location.origin) e.respondWith(caches.match(r, { ignoreSearch: true }).then((m) => m || fetch(r)));
   else if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') e.respondWith(police(r));
