@@ -766,11 +766,11 @@ function lireMessageAdhesion(texte) {
 /* ======================= Demande d'adhésion en ligne ======================= */
 // Page publique, sans compte ni installation : le formulaire écrit la demande, la famille l'envoie depuis sa
 // messagerie. Le message a le même format que celui de « Mon espace rider » : l'appli de la team le relit.
-const TEAM = Object.assign({ email: '', whatsapp: '', cle: '' }, {"email":"ad.teamxriders@gmail.com","whatsapp":"06 40 37 57 98","cle":"","envoi":""});
+const TEAM = Object.assign({ email: '', whatsapp: '', cle: '' }, {"email":"ad.teamxriders@gmail.com","whatsapp":"06 40 37 57 98","cle":"","envoi":"https://script.google.com/macros/s/AKfycbw6NVi7Cj2PjkoKIjkYVYrYK-PxkakyAwYl8HbshiNFd8cHF4hmvjllKFLapHrNhL5-/exec"});
 const AUTONOME = false; // page collée seule (Google Sites) : pas de team.json à côté
 // envoi automatique vers la boîte de la team, par le script Google de la team (application Web), si son adresse est réglée
 const adresseScript = (s) => { const v = String(s || '').trim(); return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v) ? v : ''; };
-let ADRESSE_ENVOI = adresseScript(window.ADRESSE_ENVOI_TXR) || adresseScript("");
+let ADRESSE_ENVOI = adresseScript(window.ADRESSE_ENVOI_TXR) || adresseScript("https://script.google.com/macros/s/AKfycbw6NVi7Cj2PjkoKIjkYVYrYK-PxkakyAwYl8HbshiNFd8cHF4hmvjllKFLapHrNhL5-/exec");
 function majModeEnvoi() {
   if (!ADRESSE_ENVOI) return;
   if (!$('#a-bouton').disabled) $('#a-bouton').textContent = 'Envoyer ma demande';
